@@ -88,7 +88,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "El personal de datos del hospital depura los archivos originales una vez. Después, los investigadores preguntan con palabras comunes y obtienen un número, dividido por sexo y edad cuando los grupos son lo bastante grandes.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Se eliminan nombres, direcciones, números de identificación y fechas de nacimiento, y las demás fechas se desplazan. Los datos se quedan en este ordenador y no se guarda nada de lo que escribe.",
    "Where AI helps": "Dónde ayuda la IA",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "La IA ayuda a relacionar sus palabras con nombres médicos, por ejemplo «sugar disease» con diabetes. Nunca depura los datos ni cuenta pacientes."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "La IA ayuda a relacionar sus palabras con nombres médicos, por ejemplo «sugar disease» con diabetes. Nunca depura los datos ni cuenta pacientes.",
+   "Each mark is one patient.": "Cada marca es un paciente.",
+   "Each mark is about # patients.": "Cada marca son unos # pacientes.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "Al menos un grupo de la división por sexo tiene menos de # pacientes, así que no se muestra ningún número para un solo sexo.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Contar también las pruebas anteriores añade menos de # pacientes, así que solo se pueden contar las pruebas después de la primera dosis."
   }
  },
  "中文": {
@@ -180,7 +184,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "医院数据人员把原始文件清理一次。之后研究人员用日常词语提问，得到一个数字；如果各组人数足够多，还会按性别和年龄细分。",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "姓名、地址、证件号码和出生日期都会被删除，其他日期会被平移。数据只留在这台电脑上，您输入的内容不会保存。",
    "Where AI helps": "AI 用在哪里",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI 帮助把您的用词对应到医学名称，例如把“sugar disease”对应到糖尿病。它从不清理数据，也不统计患者。"
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI 帮助把您的用词对应到医学名称，例如把“sugar disease”对应到糖尿病。它从不清理数据，也不统计患者。",
+   "Each mark is one patient.": "每一划代表一名患者。",
+   "Each mark is about # patients.": "每一划约代表 # 名患者。",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "按性别划分后，至少有一组少于 # 名患者，因此不显示任何单一性别的人数。",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "若把更早的检查也计入，只会增加不到 # 名患者，因此只能统计首次用药之后的检查。"
   }
  },
  "العربية": {
@@ -272,7 +280,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "ينقّح موظفو بيانات المستشفى الملفات الأصلية مرة واحدة. ثم يسأل الباحثون بكلمات يومية ويحصلون على رقم، موزّعًا حسب الجنس والعمر عندما تكون المجموعات كبيرة بما يكفي.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "تُحذف الأسماء والعناوين وأرقام الهوية وتواريخ الميلاد، وتُزاح التواريخ الأخرى. تبقى البيانات على هذا الحاسوب، ولا يُحفظ شيء مما تكتبه.",
    "Where AI helps": "أين يساعد الذكاء الاصطناعي",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "يساعد الذكاء الاصطناعي في مطابقة كلماتك مع الأسماء الطبية، مثل مطابقة «sugar disease» مع السكري. لكنه لا ينقّح البيانات ولا يعدّ المرضى أبدًا."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "يساعد الذكاء الاصطناعي في مطابقة كلماتك مع الأسماء الطبية، مثل مطابقة «sugar disease» مع السكري. لكنه لا ينقّح البيانات ولا يعدّ المرضى أبدًا.",
+   "Each mark is one patient.": "كل علامة تمثل مريضًا واحدًا.",
+   "Each mark is about # patients.": "كل علامة تمثل نحو # من المرضى.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "مجموعة واحدة على الأقل في التقسيم حسب الجنس تضم أقل من # مرضى، لذلك لا يُعرض أي عدد لجنس واحد.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "احتساب الفحوص الأقدم أيضًا يضيف أقل من # مرضى، لذلك لا يمكن احتساب إلا الفحوص التي بعد أول جرعة."
   }
  },
  "Français": {
@@ -364,7 +376,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "Le personnel chargé des données de l'hôpital nettoie les fichiers bruts une fois. Les chercheurs posent ensuite leurs questions avec des mots courants et obtiennent un nombre, réparti par sexe et par âge quand les groupes sont assez grands.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Les noms, adresses, numéros d'identité et dates de naissance sont supprimés, et les autres dates sont décalées. Les données restent sur cet ordinateur, et rien de ce que vous tapez n'est enregistré.",
    "Where AI helps": "Là où l'IA aide",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "L'IA aide à relier vos mots aux noms médicaux, par exemple « sugar disease » au diabète. Elle ne nettoie jamais les données et ne compte jamais les patients."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "L'IA aide à relier vos mots aux noms médicaux, par exemple « sugar disease » au diabète. Elle ne nettoie jamais les données et ne compte jamais les patients.",
+   "Each mark is one patient.": "Chaque trait représente un patient.",
+   "Each mark is about # patients.": "Chaque trait représente environ # patients.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "Au moins un groupe de la répartition par sexe compte moins de # patients, donc aucun nombre n'est affiché pour un seul sexe.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Compter aussi les tests antérieurs ajoute moins de # patients, donc seuls les tests après la première dose peuvent être comptés."
   }
  },
  "Русский": {
@@ -456,7 +472,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "Сотрудники больницы, работающие с данными, один раз очищают исходные файлы. Затем исследователи задают вопросы обычными словами и получают число с разбивкой по полу и возрасту, если группы достаточно большие.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Имена, адреса, номера документов и даты рождения удаляются, а остальные даты сдвигаются. Данные остаются на этом компьютере, и ничего из введённого не сохраняется.",
    "Where AI helps": "Где помогает ИИ",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "ИИ помогает сопоставить ваши слова с медицинскими названиями, например «sugar disease» с диабетом. Он никогда не очищает данные и не считает пациентов."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "ИИ помогает сопоставить ваши слова с медицинскими названиями, например «sugar disease» с диабетом. Он никогда не очищает данные и не считает пациентов.",
+   "Each mark is one patient.": "Каждая черта — один пациент.",
+   "Each mark is about # patients.": "Каждая черта — примерно # пациентов.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "Хотя бы в одной группе при разбивке по полу меньше # пациентов, поэтому число для одного пола не показывается.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Если учитывать и более ранние анализы, добавится меньше # пациентов, поэтому можно считать только анализы после первой дозы."
   }
  },
  "Português": {
@@ -548,7 +568,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "A equipe de dados do hospital limpa os arquivos originais uma vez. Depois, os pesquisadores perguntam com palavras comuns e recebem um número, dividido por sexo e idade quando os grupos são grandes o bastante.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Nomes, endereços, números de documentos e datas de nascimento são removidos, e as outras datas são deslocadas. Os dados ficam neste computador, e nada do que você digita é salvo.",
    "Where AI helps": "Onde a IA ajuda",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "A IA ajuda a ligar suas palavras aos nomes médicos, como “sugar disease” a diabetes. Ela nunca limpa os dados nem conta pacientes."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "A IA ajuda a ligar suas palavras aos nomes médicos, como “sugar disease” a diabetes. Ela nunca limpa os dados nem conta pacientes.",
+   "Each mark is one patient.": "Cada traço é um paciente.",
+   "Each mark is about # patients.": "Cada traço são cerca de # pacientes.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "Pelo menos um grupo na divisão por sexo tem menos de # pacientes, por isso nenhum número para um só sexo é mostrado.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Contar também os exames anteriores acrescenta menos de # pacientes, por isso só podem ser contados os exames após a primeira dose."
   }
  },
  "हिन्दी": {
@@ -640,7 +664,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "अस्पताल का डेटा स्टाफ़ मूल फ़ाइलों को एक बार साफ़ करता है। फिर शोधकर्ता आम शब्दों में सवाल पूछते हैं और एक संख्या पाते हैं, जो समूह काफ़ी बड़े होने पर लिंग और उम्र के हिसाब से बँटी होती है।",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "नाम, पते, पहचान संख्या और जन्मतिथि हटा दी जाती हैं, और बाकी तारीख़ें खिसका दी जाती हैं। डेटा इसी कंप्यूटर पर रहता है, और आपका लिखा कुछ भी सेव नहीं होता।",
    "Where AI helps": "AI कहाँ मदद करता है",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI आपके शब्दों को चिकित्सा नामों से मिलाने में मदद करता है, जैसे “sugar disease” को मधुमेह से। यह कभी डेटा साफ़ नहीं करता और न ही मरीज़ गिनता है।"
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI आपके शब्दों को चिकित्सा नामों से मिलाने में मदद करता है, जैसे “sugar disease” को मधुमेह से। यह कभी डेटा साफ़ नहीं करता और न ही मरीज़ गिनता है।",
+   "Each mark is one patient.": "हर निशान एक मरीज़ है।",
+   "Each mark is about # patients.": "हर निशान लगभग # मरीज़ों के बराबर है।",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "लिंग के अनुसार बँटवारे में कम से कम एक समूह में # से कम मरीज़ हैं, इसलिए किसी एक लिंग की संख्या नहीं दिखाई जाती।",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "पहले की जाँचें भी गिनने पर # से कम मरीज़ जुड़ते हैं, इसलिए केवल पहली खुराक के बाद की जाँचें गिनी जा सकती हैं।"
   }
  },
  "Deutsch": {
@@ -732,7 +760,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "Das Datenteam des Krankenhauses bereinigt die Rohdaten einmal. Danach fragen Forschende in Alltagswörtern und erhalten eine Zahl, aufgeteilt nach Geschlecht und Alter, wenn die Gruppen groß genug sind.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Namen, Adressen, Ausweisnummern und Geburtsdaten werden entfernt, alle übrigen Datumsangaben verschoben. Die Daten bleiben auf diesem Computer, und nichts, was Sie eingeben, wird gespeichert.",
    "Where AI helps": "Wo KI hilft",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "KI hilft, Ihre Wörter medizinischen Namen zuzuordnen, zum Beispiel „sugar disease“ zu Diabetes. Sie bereinigt nie die Daten und zählt nie Patienten."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "KI hilft, Ihre Wörter medizinischen Namen zuzuordnen, zum Beispiel „sugar disease“ zu Diabetes. Sie bereinigt nie die Daten und zählt nie Patienten.",
+   "Each mark is one patient.": "Jeder Strich steht für einen Patienten.",
+   "Each mark is about # patients.": "Jeder Strich steht für etwa # Patienten.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "Mindestens eine Gruppe in der Aufteilung nach Geschlecht hat weniger als # Patienten, daher wird keine Zahl für nur ein Geschlecht gezeigt.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Zählt man auch frühere Tests mit, kommen weniger als # Patienten hinzu. Daher können nur Tests nach der ersten Dosis gezählt werden."
   }
  },
  "日本語": {
@@ -824,7 +856,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "病院のデータ担当者が元のファイルを一度整理します。その後、研究者が日常の言葉で質問すると人数が分かり、グループが十分に大きければ性別と年齢の内訳も表示されます。",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "氏名、住所、ID番号、生年月日は削除し、その他の日付はずらします。データはこのコンピューターから出ず、入力した内容は保存しません。",
    "Where AI helps": "AI の役割",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI は、入力した言葉を医学的な名称に結びつける手助けをします。たとえば「sugar disease」を糖尿病に結びつけます。データの整理や患者数の計算は行いません。"
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI は、入力した言葉を医学的な名称に結びつける手助けをします。たとえば「sugar disease」を糖尿病に結びつけます。データの整理や患者数の計算は行いません。",
+   "Each mark is one patient.": "線1本が患者1人を表します。",
+   "Each mark is about # patients.": "線1本が患者約#人を表します。",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "性別ごとの内訳に#人未満のグループがあるため、片方の性別だけの人数は表示しません。",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "それ以前の検査も含めると増える患者が#人未満のため、初回投与後の検査だけを数えられます。"
   }
  },
  "Bahasa Indonesia": {
@@ -916,7 +952,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "Staf data rumah sakit membersihkan file mentah satu kali. Peneliti lalu bertanya dengan kata sehari-hari dan mendapat angka, yang dibagi menurut jenis kelamin dan usia jika kelompoknya cukup besar.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Nama, alamat, nomor identitas, dan tanggal lahir dihapus, dan tanggal lain digeser. Data tetap di komputer ini, dan tidak ada yang Anda ketik disimpan.",
    "Where AI helps": "Di mana AI membantu",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI membantu mencocokkan kata Anda dengan nama medis, misalnya “sugar disease” dengan diabetes. AI tidak pernah membersihkan data atau menghitung pasien."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "AI membantu mencocokkan kata Anda dengan nama medis, misalnya “sugar disease” dengan diabetes. AI tidak pernah membersihkan data atau menghitung pasien.",
+   "Each mark is one patient.": "Setiap garis mewakili satu pasien.",
+   "Each mark is about # patients.": "Setiap garis mewakili sekitar # pasien.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "Setidaknya satu kelompok dalam pembagian jenis kelamin memiliki kurang dari # pasien, jadi angka untuk satu jenis kelamin tidak ditampilkan.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Jika tes yang lebih awal ikut dihitung, tambahannya kurang dari # pasien, jadi hanya tes setelah dosis pertama yang dapat dihitung."
   }
  },
  "Filipino": {
@@ -1008,7 +1048,11 @@
    "The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.": "Isang beses nililinis ng data staff ng ospital ang mga raw file. Pagkatapos, nagtatanong ang mga researcher gamit ang karaniwang salita at nakakakuha ng bilang, na hinahati ayon sa kasarian at edad kapag sapat ang laki ng mga grupo.",
    "Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.": "Inaalis ang mga pangalan, tirahan, ID number at petsa ng kapanganakan, at inuusog ang ibang petsa. Nananatili ang data sa computer na ito, at walang sine-save sa mga tina-type mo.",
    "Where AI helps": "Saan tumutulong ang AI",
-   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "Tumutulong ang AI na itugma ang mga salita mo sa mga medikal na pangalan, gaya ng “sugar disease” sa diabetes. Hindi nito kailanman nililinis ang data o binibilang ang mga pasyente."
+   "AI helps match your words to medical names, such as \"sugar disease\" to diabetes. It never cleans the data or counts patients.": "Tumutulong ang AI na itugma ang mga salita mo sa mga medikal na pangalan, gaya ng “sugar disease” sa diabetes. Hindi nito kailanman nililinis ang data o binibilang ang mga pasyente.",
+   "Each mark is one patient.": "Bawat guhit ay isang pasyente.",
+   "Each mark is about # patients.": "Bawat guhit ay mga # pasyente.",
+   "At least one group in the split by sex has fewer than # patients, so no number for one sex is shown.": "May kahit isang grupo sa hati ayon sa kasarian na kulang sa # pasyente, kaya walang ipinapakitang bilang para sa iisang kasarian.",
+   "Counting earlier tests too adds fewer than # patients, so only tests after the first dose can be counted.": "Kung isasama ang mga naunang test, kulang sa # pasyente ang madadagdag, kaya mga test lang pagkatapos ng unang dose ang mabibilang."
   }
  }
 }

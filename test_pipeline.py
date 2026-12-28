@@ -19,6 +19,7 @@ from pathlib import Path
 from unittest import mock
 
 import app
+import attack
 import break_it
 import check_answer
 import find
@@ -174,9 +175,11 @@ class Tests(unittest.TestCase):
 
             rare = db.execute("SELECT code FROM conditions GROUP BY code HAVING count(DISTINCT pid) < 10").fetchall()
             self.assertEqual({refusal(code) for (code,) in rare}, {refusal("not in the data")})
-            few = query.count_patients(db, **break_it.one_patient(db))
-            none = query.count_patients(db, diagnosis=["Diabetes"], lab=["4548-4 above 9999"])
-            self.assertEqual((few["refused"], set(few)), (none["refused"], {"question", "refused"}))
+            one_person = break_it.one_patient(db)
+            for sex in (None, "F"):
+                few = query.count_patients(db, **one_person | {"sex": sex})
+                none = query.count_patients(db, diagnosis=["Diabetes"], lab=["4548-4 above 9999"], sex=sex)
+                self.assertEqual((few["refused"], set(few)), (none["refused"], {"question", "refused"}))
             self.assertTrue(all(row["patients"] >= 10 for kind in ("diagnosis", "drug", "lab") for row in query.codes(db, kind)))
 
     def test_nonsense_questions_are_turned_away(self):
@@ -255,6 +258,186 @@ class Tests(unittest.TestCase):
                 self.assertNotIn("john", (folder.path / "out" / file).read_text(encoding="utf-8").lower())
             self.assertGreater(db.execute("SELECT count(*) FROM observations WHERE code = 'QALY'").fetchone()[0], 0)
 
+    def test_extra_columns_cannot_change_anything(self):
+        names = ["reason", "unit", "pid", "line", "code", "Height (5'10\")", 'z", (SELECT 1) AS "q']
+        tables = {file: [r | {name: "Seen for Zelda Quimby" for name in names} for r in rows] for file, rows in copy(self.first).items()}
+        plain, folder = Folder(self.first), Folder(tables)
+        with plain as before, folder as after:
+            for table in pipeline.FILES:
+                rows = f"SELECT * FROM {table} ORDER BY ALL"
+                self.assertEqual(before.execute(rows).fetchall(), after.execute(rows).fetchall(), table)
+            for file in ("report.md", "rejected_rows.csv"):
+                self.assertNotIn("zelda", (folder.path / "out" / file).read_text(encoding="utf-8").lower())
+
+    def test_old_mac_line_endings_lose_nothing(self):
+        folder = Folder(self.first)
+        with Folder(self.first) as before:
+            for name in pipeline.FILES:
+                path = folder.path / f"{name}.csv"
+                path.write_bytes(path.read_bytes().replace(b"\n", b"\r"))
+            with folder as after:
+                for table in pipeline.FILES:
+                    rows = f"SELECT count(*) FROM {table}"
+                    self.assertEqual(before.execute(rows).fetchone(), after.execute(rows).fetchone(), table)
+
+    def test_a_line_break_inside_a_value_loses_nothing(self):
+        patient, _ = one_answer_patient(self.first)
+        tables = copy(self.first)
+        for r in tables["patients"]:
+            r["ADDRESS"] = '12 "Old" Street,\n\nFloor 2' if r["Id"] == patient else r["ADDRESS"]
+        folder = Folder(tables)
+        path = folder.path / "patients.csv"
+        path.write_text(path.read_text(encoding="utf-8") + 'x,"never closed\n' + "a,broken,line\n", encoding="utf-8")
+        with folder as db, Folder(self.first) as before:
+            self.assertEqual(exact(db, **QUESTION), exact(before, **QUESTION))
+            self.assertEqual(db.execute("SELECT count(*) FROM patients").fetchone(), before.execute("SELECT count(*) FROM patients").fetchone())
+            with open(folder.path / "out" / "rejected_rows.csv", encoding="utf-8") as f:
+                self.assertEqual(sum(row["file"] == "patients" for row in csv.DictReader(f)), 2)
+            self.assertIn("| patients | FIXED: a value with a line break inside was put back together | 1 |",
+                          (folder.path / "out" / "report.md").read_text(encoding="utf-8"))
+
+    def test_blank_drug_name_is_filled_from_its_code(self):
+        patient, _ = one_answer_patient(self.first)
+        tables = copy(self.first)
+        for r in tables["medications"]:
+            if r["PATIENT"] == patient:
+                r["DESCRIPTION"] = ""
+        before, folder = Folder(self.first), Folder(tables)
+        expected = check_answer.answer(before.path)
+        self.assertEqual(check_answer.answer(folder.path), expected)
+        with before, folder as db:
+            self.assertEqual(exact(db, **QUESTION), expected)
+
+    def test_a_new_address_does_not_remove_the_patient(self):
+        patient, _ = one_answer_patient(self.first)
+        tables = alone(self.first, patient)
+        tables["patients"].append(tables["patients"][0] | {"ADDRESS": "1 New Street"})
+        folder = Folder(tables)
+        self.assertEqual(check_answer.answer(folder.path), 1)
+        with folder as db:
+            self.assertEqual(exact(db, **QUESTION), 1)
+
+    def test_one_sex_cannot_be_subtracted_from_the_total(self):
+        tables = copy(self.first)
+        have = {r["PATIENT"] for r in tables["conditions"] if r["CODE"] == "44054006"}
+        for n, p in enumerate(p for p in tables["patients"] if p["Id"] in have):
+            p["GENDER"] = "F" if n < 3 else "M"
+        with Folder(tables) as db:
+            self.assertIn("count", query.count_patients(db, diagnosis=["diabetes"]))
+            for sex in "FM":
+                answer = query.count_patients(db, diagnosis=["diabetes"], sex=sex)
+                self.assertEqual((answer.get("count"), answer["refused"]), (None, query.ONE_SEX))
+
+    def test_refusals_do_not_reveal_one_patient_with_no_sex_recorded(self):
+        tables = copy(self.first)
+        have = sorted({r["PATIENT"] for r in tables["conditions"] if r["CODE"] == "44054006"})[:21]
+        tables["conditions"] = [r for r in tables["conditions"] if r["CODE"] != "44054006" or r["PATIENT"] in have]
+        for p in tables["patients"]:
+            p["GENDER"] = "U" if p["Id"] == have[0] else "F" if p["Id"] in have[:11] else "M"
+        with Folder(tables) as db:
+            both = [query.count_patients(db, diagnosis=["44054006"], sex=sex) for sex in "FM"]
+            self.assertEqual([a["refused"] for a in both], [query.ONE_SEX] * 2)
+            self.assertNotIn("other sex", query.ONE_SEX)
+
+    def test_blank_type_brand_name_date_in_text_and_equal_units(self):
+        tables = copy(self.first)
+        base = next(r for r in tables["observations"] if r["CODE"] == "4548-4")
+        people = [p["Id"] for p in tables["patients"]][:24]
+        def lab(n, **values):
+            return base | {"PATIENT": people[n], "DATE": "2015-06-01", "TYPE": "numeric", **values}
+        tables["observations"] += [lab(n, CODE="777-7", VALUE="55", UNITS="u", TYPE="") for n in range(12)]
+        tables["observations"] += [lab(n, CODE="888-8", VALUE="5", UNITS="mmol/L" if n % 2 else "mg/dL") for n in range(24)]
+        tables["observations"] += [lab(n, CODE="999-9", VALUE="2020-03-17", UNITS="", TYPE="text") for n in range(24)]
+        pill = tables["medications"][0]
+        tables["medications"] += [pill | {"PATIENT": people[n], "START": "2016-01-01", "CODE": "1", "DESCRIPTION": "Janumet 50/1000 Oral Tablet"} for n in range(12)]
+        with Folder(tables) as db:
+            self.assertEqual(db.execute("SELECT count(value) FROM observations WHERE code = '777-7'").fetchone()[0], 12)
+            self.assertEqual(db.execute("SELECT DISTINCT unit FROM observations WHERE code = '888-8'").fetchall(), [("mmol/L",)])
+            self.assertEqual(db.execute("SELECT count(*), count(text_value) FROM observations WHERE code = '999-9'").fetchone(), (24, 0))
+            self.assertEqual(db.execute("SELECT DISTINCT drug FROM medications WHERE code = '1'").fetchall(), [("metformin + sitagliptin",)])
+
+    def test_both_programs_agree_on_odd_values(self):
+        patient, started = one_answer_patient(self.first)
+        test = next(r for r in self.first["observations"] if r["CODE"] == "4548-4") | {
+            "PATIENT": patient, "DATE": (started + timedelta(30)).isoformat(), "VALUE": "8.0", "UNITS": "%"}
+        for change, expected in (({}, 1), ({"VALUE": "220", "UNITS": "mmol/mol"}, 0), ({"PATIENT": patient + " "}, 1), ({"DATE": test["DATE"] + "xyz"}, 0)):
+            tables = alone(self.first, patient)
+            tables["observations"] = [test | change]
+            folder = Folder(tables)
+            self.assertEqual(check_answer.answer(folder.path), expected, change)
+            with folder as db:
+                self.assertEqual(exact(db, **QUESTION), expected, change)
+
+    def test_earlier_tests_cannot_be_subtracted(self):
+        question = {"diagnosis": ["44054006"], "drug": ["metformin"], "lab": ["4548-4 above 5.7"]}
+        with Folder(self.first) as db:
+            added = exact(db, **question) - exact(db, **question, lab_after_drug=True)
+            self.assertTrue(0 < added < 10)   # this folder has the weakness
+            self.assertEqual(query.count_patients(db, **question)["refused"], query.EARLIER_TESTS)
+            self.assertIn("count", query.count_patients(db, **question, lab_after_drug=True))
+
+    def test_other_spellings_work_and_a_useless_folder_warns(self):
+        tables = copy(self.first)
+        for p in tables["patients"]:
+            p["GENDER"] = {"F": "Female", "M": "male"}[p["GENDER"]]
+        for n, r in enumerate(r for r in tables["observations"] if r["CODE"] == "4548-4"):
+            r["UNITS"] = ("percent", "%{Hb}")[n % 2]
+        folder, wrong = Folder(tables), copy(self.first)
+        for r in wrong["observations"]:
+            r["UNITS"] = "apples" if r["CODE"] == "4548-4" else r["UNITS"]
+        for r in wrong["conditions"]:
+            r["CODE"] += ".0"
+        expected = check_answer.answer(folder.path)
+        with folder as db, Folder(self.first) as same:
+            self.assertEqual((exact(db, **QUESTION), exact(same, **QUESTION)), (expected, expected))
+            self.assertEqual(db.execute("SELECT count(*) FROM patients WHERE sex = 'unknown'").fetchone()[0], 0)
+            self.assertNotIn("CHECK THIS", (folder.path / "out" / "report.md").read_text(encoding="utf-8"))
+        folder = Folder(wrong)
+        with folder:
+            report = (folder.path / "out" / "report.md").read_text(encoding="utf-8")
+            self.assertIn("most rows of the lab test Hemoglobin A1c were removed", report)
+            self.assertIn("codes in conditions end in .0", report)
+
+    def test_a_folder_name_with_brackets_reads_that_folder(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for name, keep in (("run1", 30), ("run[1]", 12)):
+                (Path(temp) / name).mkdir()
+                break_it.write({**self.first, "patients": self.first["patients"][:keep]}, Path(temp) / name)
+            (Path(temp) / "key").write_text("0" * 64)
+            db = query.open_clean(pipeline.run(Path(temp) / "run[1]", Path(temp) / "out", Path(temp) / "key"))
+            self.assertEqual(db.execute("SELECT count(*) FROM patients").fetchone()[0], 12)
+            db.close()
+            with self.assertRaises(pipeline.DataError):
+                pipeline.run(Path(temp) / "run1", Path(temp) / "key", Path(temp) / "key")
+
+    def test_no_number_for_one_sex_gives_the_other_away(self):
+        with Folder(self.first) as db:
+            self.assertEqual(attack.subtract_one_sex(db)[1], 0)
+            self.assertNotIn("Age", query.count_patients(db, drug=["metformin"], sex="F").get("summary", {}))
+        tables = copy(self.first)
+        have = {r["PATIENT"] for r in tables["conditions"] if r["CODE"] == "44054006"}
+        for n, p in enumerate(p for p in tables["patients"] if p["Id"] in have):
+            p["GENDER"] = "" if n < 3 else "FM"[n % 2]
+        with Folder(tables) as db:  # three patients with no sex recorded
+            for sex in "FM":
+                self.assertIn("refused", query.count_patients(db, diagnosis=["diabetes"], sex=sex))
+
+    def test_id_numbers_typed_as_a_code_are_removed(self):
+        tables = copy(self.first)
+        for row, typed in zip(tables["conditions"], ("S99912345", "X12345678X", "999-12-3456")):
+            row["CODE"] = typed
+        with Folder(tables) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM conditions WHERE code IN ('S99912345', 'X12345678X', '999-12-3456')").fetchone(), (0,))
+
+    def test_two_rows_that_disagree_about_a_patient_count_nowhere(self):
+        patient, _ = one_answer_patient(self.first)
+        tables = alone(self.first, patient)
+        tables["patients"].append(tables["patients"][0] | {"BIRTHDATE": "1930-01-01"})
+        folder = Folder(tables)
+        self.assertEqual(check_answer.answer(folder.path), 0)
+        with folder as db:
+            self.assertEqual(exact(db, **QUESTION), 0)
+
     def test_one_odd_row_never_hides_a_known_drug(self):
         tables = copy(self.first)
         tables["patients"] = [r | {"BIRTHDATE": "1950-01-01", "DEATHDATE": ""} for r in tables["patients"][:11]]
@@ -273,7 +456,7 @@ class Tests(unittest.TestCase):
             with Folder(tables) as db:
                 self.assertEqual(db.execute("SELECT DISTINCT drug FROM medications").fetchall(), [(f"metformin + {name}",)])
                 self.assertEqual((exact(db, drug=[name]), exact(db, drug=["metformin"])), (people, people))
-                self.assertEqual(db.execute("SELECT rows_affected FROM rules_report WHERE rule LIKE '%not in rules/drugs.csv%'").fetchall(), [(people,)])
+                self.assertEqual(db.execute("SELECT rows_affected FROM rules_report WHERE rule LIKE '%a drug not in our lists%'").fetchall(), [(people,)])
 
     def test_first_metformin_with_a_blank_code_still_counts_as_first(self):
         patient, started = one_answer_patient(self.first)
@@ -336,6 +519,7 @@ class Tests(unittest.TestCase):
         page = app.PAGE.read_text(encoding="utf-8")
         used = re.findall(r'data-t>([^<]+)<', page) + [json.loads(f'"{text}"') for text in re.findall(r'\bt\("((?:[^"\\]|\\.)*)"', page)]
         used += [text for step in re.findall(r'^  \["[^"]*", "(.*?)", "(.*?)"\],$', page, re.M) for text in step]
+        used += [query.REFUSED, query.ONE_SEX, query.EARLIER_TESTS]
         self.assertGreater(len(used), 40)
         for name, language in json.loads(app.LANGUAGES.read_text(encoding="utf-8")).items():
             self.assertEqual([text for text in used if re.sub(r"\d+", "#", text) not in language["words"]], [], name)
@@ -376,7 +560,7 @@ class Tests(unittest.TestCase):
 
     def test_small_age_groups_join_their_neighbour(self):
         ages = lambda *groups: [("F", age) for age, n in groups for _ in range(n)]
-        q = {"sex": "F", "age_at": "drug", "min_age": None, "max_age": None}
+        q = {"sex": None, "age_at": "drug", "from_age": 0, "to_age": 90}
         for rows, expected in ((ages((20, 30), (50, 30), (70, 6)), [("39 or under", 30), ("40 or over", 36)]),
                                (ages((5, 1), (20, 30), (50, 12), (70, 12)), [("39 or under", 31), ("40 to 64", 12), ("65 or over", 12)]),
                                (ages((20, 9), (50, 9)), None), (ages((20, 40)), None)):

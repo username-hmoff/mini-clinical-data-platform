@@ -32,7 +32,8 @@ FILES = {
 }
 EVENTS = {"conditions": "START", "medications": "START", "observations": "DATE"}
 LONGEST_TEXT = 200  # longer text values are pictures or free notes, which can hide identities
-ENOUGH_PEOPLE = 10  # a text answer held by fewer patients than this is removed
+DATE_INSIDE = r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{4}"  # a real date typed into text would escape the date shift
+ENOUGH_PEOPLE = query.SMALLEST  # typed text shared by fewer patients than this is removed
 
 
 class DataError(Exception):
@@ -43,6 +44,32 @@ class DataError(Exception):
 
 # One value in a line: either "quoted, with commas" or plain text with no quotes or commas.
 VALUE = r'"(?:[^"]|"")*"|[^",]*'
+WELL_FORMED = f"(?:{VALUE})(?:,(?:{VALUE}))*"  # values with commas between: a,"b, c",d fits, but a,"b does not
+
+
+def join_split_records(db, width):
+    """A quoted value may hold a line break, so one record sits on two or more broken lines. Put it back together.
+
+    Only broken lines that follow each other are tried, so one stray quote can never swallow good lines.
+    Returns how many records were put back together.
+    """
+    joined = 0
+    parts = []  # the lines of a record whose quote is still open
+    for line, text in db.execute("SELECT line, text FROM split WHERE v IS NULL OR len(v) <> ? ORDER BY line", [width]).fetchall():
+        odd_quotes = text.count('"') % 2 == 1  # a quote opens or closes on this line
+        if parts and line != parts[-1][0] + 1:
+            parts = []
+        if not parts and not odd_quotes:
+            continue  # broken in some other way
+        parts.append((line, text))
+        if len(parts) > 1 and odd_quotes:  # the quote closes here
+            values = next(csv.reader(["\n".join(t for _, t in parts)]))
+            if len(values) == width:
+                db.execute("UPDATE split SET v = ? WHERE line = ?", [values, parts[0][0]])
+                db.execute("DELETE FROM split WHERE line BETWEEN ? AND ?", [parts[1][0], line])
+                joined += 1
+            parts = []
+    return joined
 
 
 def load(db, folder):
@@ -58,28 +85,35 @@ def load(db, folder):
             with open(path, encoding="utf-8-sig", newline="") as f:
                 header = next(csv.reader(f), [])
             db.execute("""CREATE TABLE lines AS SELECT unnest(parts) AS text, generate_subscripts(parts, 1) AS line
-                          FROM (SELECT string_split(content, chr(10)) AS parts FROM read_text(?))""", [str(path)])
+                          FROM (SELECT string_split(replace(replace(content, chr(13) || chr(10), chr(10)), chr(13), chr(10)), chr(10))
+                                AS parts FROM read_text(?))""", [exact_path(path)])
         except (UnicodeDecodeError, duckdb.InvalidInputException):
             raise DataError(f"{name}.csv is not a UTF-8 text file") from None
+        except csv.Error:
+            raise DataError(f"The first line of {name}.csv cannot be read") from None
         missing = [c for c in needed if c not in header]
         if missing:
             raise DataError(f"{name}.csv has no column named {', '.join(missing)}")
+        if any(header.count(c) > 1 for c in needed):
+            raise DataError(f"{name}.csv has two columns with the same name")
 
         db.execute("DELETE FROM lines WHERE line = 1 OR (text = '' AND line = (SELECT max(line) FROM lines))")
         db.execute(f"""CREATE TABLE split AS
-            SELECT line, CASE
+            SELECT line, text, CASE
                 WHEN NOT contains(text, '"') THEN string_split(text, ',')
-                WHEN regexp_full_match(text, '(?:{VALUE})(?:,(?:{VALUE}))*') THEN
+                WHEN regexp_full_match(text, '{WELL_FORMED}') THEN
                     list_transform(regexp_extract_all(',' || text, ',({VALUE})', 1), lambda v:
                         CASE WHEN v[1] = '"' THEN replace(v[2:-2], '""', '"') ELSE v END)
                 END AS v
-            FROM (SELECT line, rtrim(text, chr(13)) AS text FROM lines)""")
+            FROM lines""")
+        joined = join_split_records(db, len(header))
         good = f"coalesce(len(v), 0) = {len(header)}"
-        columns = ", ".join(f'v[{i}] AS "{c}"' for i, c in enumerate(header, 1))
+        # Columns we do not need only help to spot repeats. Their own names could clash with ours, or hold typed text.
+        columns = ", ".join(f'v[{i}] AS "{c if c in needed else f"extra_{i}"}"' for i, c in enumerate(header, 1))
         db.execute(f"CREATE TABLE raw_{name} AS SELECT line, {columns} FROM split WHERE {good}")
         db.execute(f"INSERT INTO rejects SELECT '{name}', line, 'Broken line: wrong number of columns or a stray quote' "
                    f"FROM split WHERE NOT ({good})")
-        db.execute("INSERT INTO lines_read SELECT ?, count(*) FROM lines", [name])
+        db.execute("INSERT INTO lines_read SELECT ?, count(*), ? FROM split", [name, joined])
         db.execute("DROP TABLE lines; DROP TABLE split")
 
 
@@ -99,10 +133,14 @@ def make_helpers(db, key):
     # Keyed double hash: the same person always gets the same ID, and without the key it cannot be redone.
     db.execute(f"CREATE MACRO keyed(kind, x) AS sha256('{key}' || sha256('{key}' || kind || ':' || x))")
     db.execute("CREATE MACRO made_up_id(prefix, x) AS prefix || upper(left(keyed(prefix, x), 12))")
-    # One shift per patient, 1 to 365 days earlier or later, never 0.
-    db.execute("""CREATE MACRO shift_days(x) AS
-                  (('0x' || left(keyed('shift', x), 8))::UINTEGER % 730)::INT
-                  - CASE WHEN ('0x' || left(keyed('shift', x), 8))::UINTEGER % 730 < 365 THEN 365 ELSE 364 END""")
+    # One shift per patient. The draw is 0 to 729, always the same for one person, and becomes -365 to 365, never 0.
+    db.execute("CREATE MACRO draw(x) AS (('0x' || left(keyed('shift', x), 8))::UINTEGER % 730)::INT")
+    db.execute("CREATE MACRO shift_days(x) AS CASE WHEN draw(x) < 365 THEN draw(x) - 365 ELSE draw(x) - 364 END")
+
+
+def exact_path(path):
+    """DuckDB reads * ? and [ in a file name as wildcards. In brackets they mean themselves."""
+    return re.sub(r"([*?\[])", r"[\1]", str(path))
 
 
 def quote(text):
@@ -120,9 +158,9 @@ def split_rejects(db, name, reason_sql, source):
     db.execute(f"CREATE VIEW good_{name} AS SELECT * FROM checked_{name} WHERE reason IS NULL")
 
 
-def repeat_number(db, name):
-    """1 for the first copy of a row, 2 and up for exact repeats."""
-    columns = [r[0] for r in db.execute(f"DESCRIBE raw_{name}").fetchall() if r[0] != "line"]
+def repeat_number(db, name, columns=None):
+    """1 for the first copy of a row, 2 and up for repeats. Compares every column unless told which."""
+    columns = columns or [r[0] for r in db.execute(f"DESCRIBE raw_{name}").fetchall() if r[0] != "line"]
     return "row_number() OVER (PARTITION BY " + ", ".join(f'"{c}"' for c in columns) + " ORDER BY line)"
 
 
@@ -130,16 +168,16 @@ def repeat_number(db, name):
 
 def check_patients(db):
     split_rejects(db, "patients", """CASE
-            WHEN copy > 1 THEN 'Repeated row: exact copy of an earlier row'
+            WHEN copy > 1 THEN 'Repeated row: same ID, birth date, death date and sex as an earlier row'
             WHEN id IS NULL THEN 'Patient ID is blank'
             WHEN versions > 1 THEN 'Same patient ID on rows that disagree'
             WHEN born IS NULL THEN 'Birth date is blank or impossible'
             WHEN born > current_date THEN 'Birth date is in the future'
         END""", f"""(
             SELECT *, count(*) FILTER (WHERE copy = 1) OVER (PARTITION BY id) AS versions
-            FROM (SELECT line, filled("Id") AS id, as_day("BIRTHDATE") AS born, as_day("DEATHDATE") AS died,
-                         CASE upper(filled("GENDER")) WHEN 'F' THEN 'F' WHEN 'M' THEN 'M' ELSE 'unknown' END AS sex,
-                         {repeat_number(db, "patients")} AS copy
+            FROM (SELECT line, filled("Id") AS id, as_day("BIRTHDATE") AS born, as_day("DEATHDATE") AS died, filled("DEATHDATE") AS died_written,
+                         CASE WHEN upper(filled("GENDER")) IN ('F', 'FEMALE') THEN 'F' WHEN upper(filled("GENDER")) IN ('M', 'MALE') THEN 'M' ELSE 'unknown' END AS sex,
+                         {repeat_number(db, "patients", FILES["patients"])} AS copy
                   FROM raw_patients))""")
     db.execute("""CREATE TABLE people AS
         SELECT id, born, died, sex, made_up_id('PT-', id) AS pid, shift_days(id) AS shift FROM good_patients""")
@@ -147,12 +185,21 @@ def check_patients(db):
         raise DataError("Two patients got the same made-up ID. Delete the secret key and run again.")
 
 
-def check_events(db, name, extra="", source=None, no_code="""WHEN typed_code IS NULL THEN 'Code is blank'
-                WHEN code IS NULL THEN 'Code is not a code: it could be typed text'"""):
+NO_CODE = """WHEN typed_code IS NULL THEN 'Code is blank'
+            WHEN code IS NULL THEN 'Code is not a code: it could be typed text'"""
+# A drug is found by its name, so a blank code alone is no reason to lose a first metformin date.
+NO_CODE_OR_DRUG_NAME = """WHEN code IS NULL AND filled("DESCRIPTION") IS NULL THEN 'Code and drug name are both blank'"""
+
+
+def check_events(db, name):
     """Rules shared by conditions, medications and observations. The first rule that fails is the reason."""
     when = EVENTS[name]
-    # A name could be typed into the code too. Keep what looks like a code (44054006, 4548-4, E11.9) or what enough known patients share (QALY).
-    safe_code = f"""CASE WHEN regexp_full_match(filled("CODE"), '[A-Za-z]?[0-9][0-9A-Za-z.]{{0,17}}(-[0-9]{{1,2}})?') OR filled("CODE") IN (
+    no_code = NO_CODE_OR_DRUG_NAME if name == "medications" else NO_CODE
+    extra, source = (LAB_RULES, "in_labs") if name == "observations" else ("", f"raw_{name}")
+    # A name or passport number could be typed into the code too. Keep what looks like a code (44054006, 4548-4, E11.9)
+    # or what enough known patients share (QALY).
+    looks_like_code = "[0-9]{1,18}|[0-9]{1,7}-[0-9]|[A-Za-z][0-9][0-9A-Za-z]([.][0-9A-Za-z]{1,4})?"
+    safe_code = f"""CASE WHEN regexp_full_match(filled("CODE"), '{looks_like_code}') OR filled("CODE") IN (
         SELECT filled("CODE") FROM raw_{name} JOIN people ON id = filled("PATIENT") GROUP BY ALL HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE})
         THEN filled("CODE") END"""
     split_rejects(db, name, f"""CASE
@@ -170,7 +217,7 @@ def check_events(db, name, extra="", source=None, no_code="""WHEN typed_code IS 
         END""", f"""(
             SELECT r.*, p.*, filled(r."{when}") AS date_written, as_day(r."{when}") AS d
             FROM (SELECT * EXCLUDE ("PATIENT", "CODE"), filled("PATIENT") AS patient, filled("CODE") AS typed_code, {safe_code} AS code,
-                         {repeat_number(db, name)} AS copy FROM {source or "raw_" + name}) r
+                         {repeat_number(db, name)} AS copy FROM {source}) r
             LEFT JOIN people p ON p.id = r.patient)""")
 
 
@@ -187,27 +234,37 @@ def load_rules(db):
 
 
 def clean_drug_names(db):
-    """Match each drug description to its generic ingredients using rules/drugs.csv."""
+    """Match each drug description to its generic ingredients: rules/drugs.csv first, then the official brand names."""
     with open(RULES / "drugs.csv", encoding="utf-8", newline="") as f:
         rules = [(re.compile(rf"\b{re.escape(r['word'])}\b"), r["generic"]) for r in csv.DictReader(f)]
+    brands = {}  # one brand can hold two drugs: janumet is metformin and sitagliptin
+    for (kind, generic), others in find.read_words("dictionary.csv").items():
+        for brand in others if kind == "drug" else []:
+            brands.setdefault(brand, set()).add(generic)
+    brand = re.compile(r"\b(" + "|".join(re.escape(b) for b in sorted(brands, key=len, reverse=True)) + r")\b")
     db.execute("CREATE TABLE drug_names (written VARCHAR, drug VARCHAR, known BOOLEAN)")
-    real_drugs = {generic for _, generic in rules}
+    real_drugs = {generic for _, generic in rules}.union(*brands.values())
     names, people = [], {}  # people: who takes each drug that is not in the rules
     for written, patients in db.execute('SELECT "DESCRIPTION", list(DISTINCT pid) FROM good_medications '
                                         'WHERE filled("DESCRIPTION") IS NOT NULL GROUP BY ALL').fetchall():
         text = " ".join(written.lower().split())
-        found, known, parts = set(), True, text.split(" / ")  # "a 5 MG / b 20 MG" is one pill with two drugs
+        found, unknown, parts = set(), set(), text.split(" / ")  # "a 5 MG / b 20 MG" is one pill with two drugs
         for part in parts:
             generics = {generic for pattern, generic in rules if pattern.search(part)}
-            if not generics:  # keep the unknown ingredient's own name, without its strength
-                known = False
-                generics = {re.sub(r"\s[\d.].*", "", part) if len(parts) > 1 else text}
-                people.setdefault(*generics, set()).update(patients)
-            found |= generics
-        names.append((written, found, known))
-    for written, found, known in names:  # free text again: an unknown name needs enough patients behind it
-        found = {name if name in real_drugs or len(people[name]) >= ENOUGH_PEOPLE else "not named" for name in found}
-        db.execute("INSERT INTO drug_names VALUES (?, ?, ?)", [written, " + ".join(sorted(found)), known])
+            if not generics and brand.search(part):
+                generics = brands[brand.search(part)[1]]
+            if generics:
+                found |= generics
+            else:  # keep the unknown ingredient's own name, without its strength
+                own = re.sub(r"\s[\d.].*", "", part) if len(parts) > 1 else text
+                unknown.add(own)
+                people.setdefault(own, set()).update(patients)
+        names.append((written, found, unknown))
+    for written, found, unknown in names:  # free text again: an unknown name needs enough patients behind it
+        for own in unknown:
+            shared = len(people[own]) >= ENOUGH_PEOPLE and not re.search(DATE_INSIDE, own)
+            found.add(own if shared or own in real_drugs else "not named")
+        db.execute("INSERT INTO drug_names VALUES (?, ?, ?)", [written, " + ".join(sorted(found)), not unknown])
 
 
 def clean_labs(db):
@@ -217,8 +274,9 @@ def clean_labs(db):
         WITH spelled AS (
             SELECT o.line, filled(o."CODE") AS code, filled(o."VALUE") AS written, filled(o."UNITS") AS written_unit,
                    CASE WHEN s.code IS NULL THEN filled(o."UNITS") ELSE s.to_unit END AS unit, s.why AS spelling,
-                   (lower(trim(o."TYPE")) = 'numeric' OR l.code IS NOT NULL) AS numeric,
-                   try_cast(filled(o."VALUE") AS DOUBLE) AS number
+                   try_cast(filled(o."VALUE") AS DOUBLE) AS number,
+                   -- With no type written, a value that is a number is treated as one.
+                   l.code IS NOT NULL OR coalesce(lower(filled(o."TYPE")) = 'numeric', number IS NOT NULL) AS numeric
             FROM raw_observations o
             LEFT JOIN unit_rules s ON s.code = '*' AND s.from_unit = filled(o."UNITS")
             LEFT JOIN labs l ON l.code = filled(o."CODE")),
@@ -234,7 +292,7 @@ def clean_labs(db):
     # 2. The one unit each test must end up in: from rules/labs.csv, else the most common one in this folder.
     db.execute("""CREATE TABLE one_unit AS
         SELECT code, unit FROM labs UNION ALL
-        SELECT code, arg_max(unit, n) FROM (SELECT code, unit, count(*) AS n FROM lab_values
+        SELECT code, arg_max(unit, (n, unit)) FROM (SELECT code, unit, count(*) AS n FROM lab_values
             WHERE numeric AND unit IS NOT NULL AND code NOT IN (SELECT code FROM labs) GROUP BY ALL) GROUP BY code""")
     db.execute("""CREATE VIEW in_labs AS SELECT o.*, v.* EXCLUDE (line, code, written), u.unit AS right_unit,
             l.min AS lowest, l.max AS highest, l.flag_below, l.flag_above
@@ -256,10 +314,13 @@ def write_clean(db, out_file):
     db.execute(f"ATTACH {quote(str(out_file))} AS clean")
     db.execute("""CREATE TABLE clean.patients AS SELECT pid, sex FROM people ORDER BY pid""")
 
-    # One name per code: the longest wording, then alphabetical, so every run picks the same one.
+    # One name per code: the longest wording, then the last by alphabet, so every run picks the same one.
     # Someone may have typed a patient's name into a description, so a wording needs enough patients behind it.
-    names = f"""(SELECT code, coalesce(arg_max(text, (length(text), text)) FILTER (people >= {ENOUGH_PEOPLE}), 'not named') AS name
-               FROM (SELECT code, "DESCRIPTION" AS text, count(DISTINCT pid) AS people FROM good_{{0}} GROUP BY ALL) GROUP BY code)"""
+    def names(table):
+        return f"""(SELECT code, coalesce(arg_max(text, (length(text), text)) FILTER (
+                    people >= {ENOUGH_PEOPLE} AND NOT regexp_matches(text, '{DATE_INSIDE}')), 'not named') AS name
+                FROM (SELECT code, "DESCRIPTION" AS text, count(DISTINCT pid) AS people FROM {table} GROUP BY ALL) GROUP BY code)"""
+
     db.execute(f"""CREATE TABLE common_units AS
         SELECT unit FROM good_observations GROUP BY unit HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}""")
     # Age is worked out from the real dates before shifting, because shifting can move a birthday.
@@ -268,15 +329,18 @@ def write_clean(db, out_file):
 
     db.execute(f"""CREATE TABLE clean.conditions AS
         SELECT {shared}, d + shift AS start_date, {stop}, code, n.name, least(age_on(born, d), 90) AS age_at_start
-        FROM good_conditions JOIN {names.format("conditions")} n USING (code) ORDER BY code, pid, start_date""")
+        FROM good_conditions JOIN {names("good_conditions")} n USING (code) ORDER BY code, pid, start_date""")
+    # A blank drug name is filled in when all other rows with its code are the same drug.
+    db.execute("""CREATE TABLE same_code AS SELECT code, any_value(drug) AS drug FROM good_medications
+                  JOIN drug_names ON written = "DESCRIPTION" GROUP BY code HAVING count(DISTINCT drug) = 1""")
     db.execute(f"""CREATE TABLE clean.medications AS
-        SELECT {shared}, d + shift AS start_date, {stop}, code, coalesce(g.drug, 'not named') AS drug,
+        SELECT {shared}, d + shift AS start_date, {stop}, code, coalesce(g.drug, same_code.drug, 'not named') AS drug,
                least(age_on(born, d), 90) AS age_at_start
-        FROM good_medications LEFT JOIN drug_names g ON g.written = "DESCRIPTION" ORDER BY drug, pid, start_date""")
+        FROM good_medications LEFT JOIN drug_names g ON g.written = "DESCRIPTION" LEFT JOIN same_code USING (code) ORDER BY drug, pid, start_date""")
     # Free text can hold a name or a real date, so keep only answers that many patients share ("Never smoker").
     db.execute(f"""CREATE TABLE common_text AS
         SELECT code, filled("VALUE") AS text, true AS common FROM good_observations
-        WHERE NOT numeric AND length(filled("VALUE")) <= {LONGEST_TEXT}
+        WHERE NOT numeric AND length(filled("VALUE")) <= {LONGEST_TEXT} AND NOT regexp_matches("VALUE", '{DATE_INSIDE}')
         GROUP BY ALL HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}""")
     db.execute(f"""CREATE TABLE clean.observations AS
         SELECT {shared}, d + shift AS date, code, coalesce(l.name, n.name) AS name,
@@ -289,45 +353,58 @@ def write_clean(db, out_file):
                least(age_on(born, d), 90) AS age
         FROM (SELECT * REPLACE (CASE WHEN numeric THEN number END AS number), filled("VALUE") AS written_value
               FROM good_observations) o
-        JOIN {names.format("observations")} n USING (code) LEFT JOIN labs l USING (code)
+        JOIN {names("good_observations")} n USING (code) LEFT JOIN labs l USING (code)
         LEFT JOIN common_text c ON NOT numeric AND c.code = o.code AND c.text = written_value
         ORDER BY code, pid, date""")
+    # Every disease, drug and lab test with its number of patients, so query.py does not count them again for each question.
+    db.execute("""CREATE TABLE clean.can_ask AS
+        SELECT 'diagnosis' AS kind, code, any_value(name) AS name, NULL AS unit, count(DISTINCT pid) AS patients FROM clean.conditions GROUP BY code
+        UNION ALL SELECT 'lab', code, any_value(name), any_value(unit), count(DISTINCT pid) FROM clean.observations GROUP BY code
+        UNION ALL SELECT 'drug', d, d, NULL, count(DISTINCT pid) FROM
+            (SELECT pid, unnest(string_split(drug, ' + ')) AS d FROM clean.medications) GROUP BY d""")
 
 
 def count_rules(db):
-    """How many rows each rule touched. Rules that touched nothing are shown too."""
+    """How many rows each rule touched. FIXED and KEPT rules that touched nothing are listed with 0."""
     rows = []
     add = lambda file, rule, n: rows.append((file, rule, n))
     for file, reason, n in db.execute("SELECT file, reason, count(*) FROM rejects GROUP BY ALL ORDER BY ALL").fetchall():
         add(file, "REMOVED: " + reason, n)
+    for file, joined in db.execute("SELECT file, joined FROM lines_read").fetchall():
+        add(file, "FIXED: a value with a line break inside was put back together", joined)
     for file in ("conditions", "medications"):
         add(file, "FIXED: stop date before the start date, or unreadable, was blanked",
             count(db, f"good_{file}", 'filled("STOP") IS NOT NULL AND (as_day("STOP") IS NULL OR as_day("STOP") < d)'))
         add(file, "KEPT, REPORTED: stop date is blank, which means still ongoing", count(db, f"good_{file}", 'filled("STOP") IS NULL'))
-    add("patients", "KEPT, REPORTED: death date is blank, which means alive", count(db, "good_patients", "died IS NULL"))
+    add("patients", "KEPT, REPORTED: death date is blank, which means alive", count(db, "good_patients", "died_written IS NULL"))
+    add("patients", "KEPT, REPORTED: death date is unreadable, so it is not used", count(db, "good_patients", "died_written IS NOT NULL AND died IS NULL"))
+    add("patients", "KEPT, REPORTED: sex is blank or not F or M, so it is 'unknown'", count(db, "good_patients", "sex = 'unknown'"))
     add("medications", "KEPT, REPORTED: code is blank, but the drug name is there", count(db, "good_medications", "code IS NULL"))
+    add("observations", "KEPT, REPORTED: type is blank, so a value that is a number is read as a number", count(db, "good_observations", 'filled("TYPE") IS NULL'))
     add("observations", "KEPT, REPORTED: unit is blank", count(db, "good_observations", "unit IS NULL"))
     add("observations", f"FIXED: unknown unit shared by fewer than {ENOUGH_PEOPLE} patients was blanked",
         count(db, "clean.observations", "unit IS NULL") - count(db, "good_observations", "unit IS NULL"))
     for file in ("conditions", "observations"):
-        add(file, f"FIXED: name shared by fewer than {ENOUGH_PEOPLE} patients replaced by 'not named'", count(db, f"clean.{file}", "name = 'not named'"))
+        add(file, f"FIXED: name shared by fewer than {ENOUGH_PEOPLE} patients, or holding a date, replaced by 'not named'", count(db, f"clean.{file}", "name = 'not named'"))
     for file in EVENTS:
         add(file, "KEPT, REPORTED: visit ID is blank", count(db, f"good_{file}", 'filled("ENCOUNTER") IS NULL'))
         add(file, "KEPT, REPORTED: dated after the patient died", count(db, f"good_{file}", "d > died"))
+    add("medications", "FIXED: blank drug name filled in from other rows with the same code",
+        count(db, "good_medications JOIN same_code USING (code)", 'filled("DESCRIPTION") IS NULL'))
     add("medications", "FIXED: drug description replaced by its generic name",
         count(db, "good_medications JOIN drug_names ON written = \"DESCRIPTION\"", "known"))
-    add("medications", "KEPT, REPORTED: a drug not in rules/drugs.csv, so its own description is used, or 'not named' if rare",
+    add("medications", "KEPT, REPORTED: a drug not in our lists, so its own description is used, or 'not named' if rare",
         count(db, "good_medications JOIN drug_names ON written = \"DESCRIPTION\"", "NOT known"))
     add("medications", "KEPT, REPORTED: same patient, start time and drug, but another visit, cost or stop time",
         db.execute('SELECT coalesce(sum(n - 1), 0) FROM (SELECT count(*) AS n FROM good_medications '
                    'GROUP BY patient, "START", code)').fetchone()[0])
     for code, why, n in db.execute("""SELECT r.code, r.why, count(o.rule) FROM unit_rules r LEFT JOIN good_observations o
-            ON o.rule = r.why AND (r.code = '*' AND r.from_unit = o.written_unit OR r.code = o.code)
+            ON o.rule = r.why AND ((r.code = '*' AND r.from_unit = o.written_unit) OR r.code = o.code)
             GROUP BY r.code, r.from_unit, r.why ORDER BY 3 DESC, 1, 2""").fetchall():
         add("observations", f"FIXED: {why}" + ("" if code == "*" else f" [{code}]"), n)
     add("observations", "FIXED: picture or long text removed from the row",
         count(db, "good_observations", f'NOT numeric AND length(filled("VALUE")) > {LONGEST_TEXT}'))
-    add("observations", f"FIXED: text answer shared by fewer than {ENOUGH_PEOPLE} patients removed from the row",
+    add("observations", f"FIXED: text answer shared by fewer than {ENOUGH_PEOPLE} patients, or holding a date, removed from the row",
         count(db, "good_observations o", f'''NOT numeric AND length(filled("VALUE")) <= {LONGEST_TEXT} AND NOT EXISTS
               (FROM common_text c WHERE c.code = o.code AND c.text = filled(o."VALUE"))'''))
     add("observations", "KEPT, REPORTED: value is possible but medically unusual", count(db, "clean.observations", "unusual"))
@@ -349,6 +426,21 @@ def check_totals(db):
     return totals
 
 
+def find_warnings(db, totals):
+    """A folder can be read without errors and still be useless, for example when every HbA1c has an unknown unit. Say so loudly."""
+    found = [f"{removed:,} of {lines:,} rows in {name} were removed" for name, lines, _, removed in totals if removed * 10 > lines]
+    found += [f"codes in {name} end in .0, so a spreadsheet may have changed them" for name in ("conditions", "medications")
+              if count(db, f"raw_{name}", """regexp_full_match(trim("CODE"), '[0-9]+[.]0')""")]
+    useless_tests = [f"most rows of the lab test {name} were removed" for name, in db.execute("""
+        SELECT l.name FROM labs l JOIN raw_observations o ON filled(o."CODE") = l.code
+        LEFT JOIN rejects r ON r.file = 'observations' AND r.line = o.line
+        GROUP BY l.name HAVING 2 * count(r.line) > count(*) ORDER BY l.name""").fetchall()]
+    found += useless_tests[:3] + ["most rows of other lab tests were removed too"] * (len(useless_tests) > 3)
+    if 2 * count(db, "good_patients", "sex = 'unknown'") > count(db, "good_patients"):
+        found.append("most patients have no readable sex")
+    return found
+
+
 def write_reports(db, out, totals, rules):
     db.execute("CREATE TABLE clean.rules_report (file VARCHAR, rule VARCHAR, rows_affected BIGINT)")
     db.executemany("INSERT INTO clean.rules_report VALUES (?, ?, ?)", rules)
@@ -356,17 +448,19 @@ def write_reports(db, out, totals, rules):
         writer = csv.writer(f)
         writer.writerow(["file", "line", "reason"])  # never the row itself: that would leak it
         writer.writerows(db.execute("SELECT * FROM rejects ORDER BY file, line").fetchall())
-    text = ["# Cleaning report", "", "Every row read is either kept or listed in `rejected_rows.csv`.", "",
+    text = ["# Cleaning report", "", "Every row read is either kept or listed in `rejected_rows.csv`.",
+            "For the data staff only: unlike the query tool, this report can show numbers under 10.", "",
             "| File | Rows read | Kept | Removed |", "|---|---:|---:|---:|"]
     text += [f"| {n} | {a:,} | {b:,} | {c:,} |" for n, a, b, c in totals]
+    text += [line for warning in find_warnings(db, totals) for line in ("", f"**CHECK THIS: {warning}.** The reasons are in the table below.")]
     text += ["", "| File | Rule | Rows affected |", "|---|---|---:|"]
     text += [f"| {f} | {r} | {n:,} |" for f, r, n in rules]
     db.execute("USE clean")  # query.codes lists only what 10 or more patients have
     missing = [f"- {kind}: {option['name']}" for kind in ("diagnosis", "drug", "lab") for option in query.codes(db, kind)
                if not find.other_words(kind, option["name"])]
     db.execute("USE memory")
-    text += ["", "Names with no everyday words yet. Add some to `rules/phrases.csv` so they are easier to find:", ""]
-    text += missing or ["- none"]
+    if missing:
+        text += ["", "Names with no everyday words yet. Add some to `rules/phrases.csv` so they are easier to find:", "", *missing]
     (out / "report.md").write_text("\n".join(text) + "\n", encoding="utf-8")
 
 
@@ -385,7 +479,10 @@ def read_key(path):
 def run(data, out=HERE / "out", key_file=HERE / "private" / "secret.key"):
     """Run every step. Returns the path of the clean database."""
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        raise DataError(f"{out} cannot be used as a folder for the results") from None
     final = out / "clinic.duckdb"
     # Raw data may spill into scratch if memory runs out. Both folders are deleted at the end.
     with tempfile.TemporaryDirectory() as scratch, tempfile.TemporaryDirectory(dir=out, prefix="building-") as building:
@@ -393,18 +490,16 @@ def run(data, out=HERE / "out", key_file=HERE / "private" / "secret.key"):
         db = duckdb.connect(config={"temp_directory": scratch})
         try:
             db.execute("CREATE TABLE rejects (file VARCHAR, line BIGINT, reason VARCHAR)")
-            db.execute("CREATE TABLE lines_read (file VARCHAR, n BIGINT)")
+            db.execute("CREATE TABLE lines_read (file VARCHAR, n BIGINT, joined BIGINT)")
             make_helpers(db, read_key(key_file))
             load(db, data)
             check_patients(db)
             load_rules(db)
             clean_labs(db)
             check_events(db, "conditions")
-            # A drug is found by its name, so a blank code alone is no reason to lose a first metformin date.
-            check_events(db, "medications", no_code="""WHEN code IS NULL AND filled("DESCRIPTION") IS NULL
-                THEN 'Code and drug name are both blank'""")
+            check_events(db, "medications")
             clean_drug_names(db)
-            check_events(db, "observations", LAB_RULES, source="in_labs")
+            check_events(db, "observations")
             write_clean(db, building / final.name)
             totals = check_totals(db)
             write_reports(db, building, totals, count_rules(db))
@@ -421,6 +516,7 @@ def run(data, out=HERE / "out", key_file=HERE / "private" / "secret.key"):
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")  # some windows cannot print every letter
     parser = argparse.ArgumentParser(description="Build the clean, private dataset.")
     parser.add_argument("--data", required=True, help="folder holding the four CSV files")
     parser.add_argument("--out", default=HERE / "out", help="where to write the results")
@@ -431,7 +527,9 @@ def main():
         path = run(args.data, args.out, args.key_file)
     except DataError as problem:
         sys.exit(f"Stopped: {problem}")
-    print((Path(args.out) / "report.md").read_text(encoding="utf-8"))
+    for line in (Path(args.out) / "report.md").read_text(encoding="utf-8").splitlines():
+        if not (line.endswith("| 0 |") and ("FIXED" in line or "KEPT" in line)):  # rules that touched nothing are only in the file
+            print(line)
     print(f"Done in {time.time() - started:.0f} seconds. Clean data: {path}")
 
 

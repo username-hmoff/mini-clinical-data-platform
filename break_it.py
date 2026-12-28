@@ -22,8 +22,7 @@ HERE = Path(__file__).resolve().parent
 def sample(folder, seed="demo", with_question=60, others=40):
     """Real rows for a few patients, as {file: [row, ...]}. A different seed picks different patients."""
     db = duckdb.connect()
-    read = lambda name: (f"read_csv('{(Path(folder) / name).as_posix().replace(chr(39), chr(39) * 2)}.csv', "
-                         "header=true, all_varchar=true)")
+    read = lambda name: f"read_csv({pipeline.quote(pipeline.exact_path(Path(folder) / f'{name}.csv'))}, header=true, all_varchar=true)"
     db.execute(f"""CREATE TABLE chosen AS
         WITH fits AS (SELECT DISTINCT "PATIENT" AS id FROM {read("medications")} WHERE "DESCRIPTION" ILIKE '%metformin%'
                       INTERSECT SELECT "PATIENT" FROM {read("conditions")} WHERE "CODE" = '44054006')
@@ -55,12 +54,12 @@ def bad_rows(tables):
     return [
         ("HbA1c of 48 labelled % (really mmol/mol)", "observations", {**test, "VALUE": "48"}, "Impossible value"),
         ("HbA1c of 48 labelled mmol/mol", "observations", {**test, "VALUE": "48", "UNITS": "mmol/mol"}, "Converted to 6.5 %"),
-        ("HbA1c in a unit that does not exist", "observations", {**test, "UNITS": "bananas"}, "Unit is not known"),
-        ("Lab value is a word", "observations", {**test, "VALUE": "high"}, "should be a number"),
-        ("Lab value is blank", "observations", {**test, "VALUE": ""}, "Value is blank"),
+        ("HbA1c with the unit bananas", "observations", {**test, "UNITS": "bananas"}, "Unit is not known"),
+        ("HbA1c value is the word high", "observations", {**test, "VALUE": "high"}, "should be a number"),
+        ("HbA1c value is blank", "observations", {**test, "VALUE": ""}, "Value is blank"),
         ("Date of 30 February", "medications", {**drug, "START": "2015-02-30T08:00:00Z"}, "Impossible or unreadable date"),
         ("Date in the year 2999", "medications", {**drug, "START": "2999-01-01T08:00:00Z"}, "in the future"),
-        ("Medication before the patient was born", "medications",
+        ("Medication in 1850, before the patient was born", "medications",
          {**drug, "PATIENT": born["Id"], "START": "1850-01-01T08:00:00Z"}, "before the patient was born"),
         ("Record for an unknown patient", "conditions",
          {**tables["conditions"][0], "PATIENT": "00000000-0000-0000-0000-000000000000"}, "Unknown patient"),
@@ -93,6 +92,8 @@ def run_tests(data):
             response = reasons.get((file, line))
             if response:
                 response = "Removed. " + response
+            elif not expected.startswith("Converted"):
+                response = "NOT CAUGHT"
             else:
                 fixed = db.execute("SELECT value, unit FROM observations "
                                    "WHERE original_value = '48' AND original_unit = 'mmol/mol'").fetchall()
@@ -100,8 +101,9 @@ def run_tests(data):
             results.append((what, response, expected in response))
 
         questions = [
-            ("Query built to single out one patient", one_patient(db)),
-            ("Database code typed in as a drug name", {"drug": ["x' OR '1'='1"]}),
+            # The values are not printed: they would point to that patient.
+            ("Query built to single out one patient: diagnosis=**** min_age=** max_age=**", one_patient(db)),
+            ("Database code typed in as a drug name: x' OR '1'='1", {"drug": ["x' OR '1'='1"]}),
         ]
         for what, filters in questions:
             if not filters:
@@ -118,12 +120,12 @@ def run_tests(data):
 def one_patient(db):
     """Find filters that match exactly one person, the way an insider might."""
     common = [option["code"] for option in query.codes(db, "diagnosis")]
-    found = db.execute("""SELECT code, age_at_start, sex FROM conditions JOIN patients USING (pid)
+    found = db.execute("""SELECT code, age_at_start FROM conditions
         WHERE list_contains(?, code) GROUP BY ALL HAVING count(DISTINCT pid) = 1 ORDER BY ALL LIMIT 1""", [common]).fetchone()
     if not found:
         return None
-    code, age, sex = found
-    return {"diagnosis": [code], "min_age": age, "max_age": age if age < 90 else None, "sex": sex}
+    code, age = found
+    return {"diagnosis": [code], "min_age": age, "max_age": age if age < 90 else None}
 
 
 def main():

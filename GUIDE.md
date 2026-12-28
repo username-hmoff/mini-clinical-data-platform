@@ -71,9 +71,11 @@ boxes always says which.
 
 ## 5. Read the answer
 
-Press **Search**. You get one sentence saying what was counted, the number, and a split by sex and age.
+Press **Search**. You get the number, drawn as tally marks, what was counted, and a split by sex and age.
 
 - **"Fewer than 10 patients match, or none do"** is not an error. A small group could point to one person, so the number stays hidden.
+- **One sex is refused** when any group in the split by sex has under 10 people, because subtracting from the total would give their number away. An answer for one sex has no age split for the same reason.
+- **A lab test without the later-day box can be refused** when earlier tests would add under 10 people. Tick the box to get an answer.
 - **Age groups change** when one has under 10 people. It is joined with its neighbour, or the split is left out.
 - **"If none fits, it is not in this data"**: the page always shows its closest three, even for something it does not have. Pick only a real match.
 

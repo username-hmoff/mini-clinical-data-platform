@@ -26,7 +26,7 @@ One command cleans any folder that has the same four files:
 python pipeline.py --data path/to/coherent-clinical-data-csv
 ```
 
-It takes about 11 seconds on a laptop and writes to `out/`: the clean data, a report of every rule and how many
+It takes about 15 seconds on a laptop and writes to `out/`: the clean data, a report of every rule and how many
 rows it touched, and a list of every removed row with the reason.
 
 | Then try | What it does |
@@ -37,8 +37,23 @@ rows it touched, and a list of every removed row with the reason.
 | `python query.py --list drug` | Shows what you can ask about (also `diagnosis`, `lab`) |
 | `python check_answer.py --data <folder>` | Counts the answer a second way, from the raw files with plain Python |
 | `python break_it.py --data <folder>` | Feeds in 13 bad inputs and shows each response |
-| `python attack.py --data <folder>` | Attacks our own output and prints an honest scorecard |
-| `python test_pipeline.py --data <folder>` | Runs the automatic tests (about 2 minutes) |
+| `python attack.py --data <folder>` | Attacks our own output and shows which attacks still work (about 20 seconds) |
+| `python test_pipeline.py --data <folder>` | Runs the automatic tests (about 4 minutes) |
+
+### What the cleaning does, and why
+
+Every row read is either kept or listed in `out/rejected_rows.csv` with its line number and reason. `out/report.md` has every rule, and starts with **CHECK THIS** if most of a file or lab test could not be used. The main ones on the hackathon data:
+
+| What we found | What we do | Why | Rows |
+|---|---|---|---:|
+| Exact copy of an earlier row | Remove, log | It is the same result written twice | 1,249 |
+| Same drug and start time, but another visit or cost | Keep, report | It may be a real second prescription. It cannot change a count of patients | 8,548 |
+| Some files have dates, others full timestamps | Keep the calendar date as written | The question compares days, and changing time zones could move a test to another day | 1,850,370 |
+| Blank stop date | Keep, report | It means still ongoing, not missing | 33,826 |
+| Blank lab value, impossible date, unknown patient | Remove, log | It cannot be placed in time, or belongs to nobody we know | 0 |
+| Drug written as brand, dose and form | Replace with the generic name | "Glucophage" and "metformin" must count as one drug | 371,210 |
+| Total protein labelled g/dL with values of 60 to 80 | Divide by 10 | Those are g/L values: 6.0 to 8.3 g/dL is normal | 12,773 |
+| Globulin with the right number but the wrong unit | Fix the label | Dividing it would make a normal result impossible | 12,773 |
 
 ### The search page
 
@@ -53,6 +68,8 @@ number twice for one exact age. The answer comes with a split by sex and age, an
 
 The page runs only on your computer. It never shows patients, and it does not save what you type. Under 10, the number is not sent to the page
 at all and Export is off. In the summary, a group under 10 is joined with its neighbour or left out.
+
+`app.py` has three addresses besides the page: `/suggest` (matches for a word), `/count` (the same checks as `query.py`) and `/languages` (the translations).
 
 Counts under 10 are refused, so on a very small folder the research question may be refused too. That is correct.
 
@@ -69,7 +86,7 @@ Without it, both use `rules/phrases.csv` and simple word matching, and everythin
 
 `rules/phrases.csv` holds everyday words for each name. After each run, `out/report.md` lists names that have none yet, so
 another hospital knows what to add. AI wrote and checked these phrases. A clinician should check them before real use.
-`rules/dictionary.csv` adds official U.S. drug brand names, and other names for diseases we have no phrases for.
+`rules/dictionary.csv` adds official U.S. drug brand names, and other names for diseases we have no phrases for. Cleaning uses its brand names too.
 AI also wrote the translations, so a speaker of each language should check them.
 
 ## Files

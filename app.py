@@ -10,7 +10,7 @@ import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl
 
 import find
 import query
@@ -19,6 +19,7 @@ import query
 ThreadingHTTPServer.allow_reuse_address = os.name != "nt"
 PAGE = Path(__file__).with_name("page.html")
 LANGUAGES = Path(__file__).with_name("languages.json")
+LONGEST_ADDRESS = 4000  # a very long word would keep the computer busy for seconds
 
 
 def from_web(pairs):
@@ -28,7 +29,7 @@ def from_web(pairs):
         if key in ("diagnosis", "drug", "lab"):
             filters.setdefault(key, []).append(value)
         elif key in ("min_age", "max_age"):
-            if not value.isdecimal():
+            if not (value.isdecimal() and len(value) <= 3):
                 raise query.BadQuestion("Ages must be whole numbers")
             filters[key] = int(value)
         elif key in ("age_at", "sex"):
@@ -55,15 +56,18 @@ def make_server(db, port, model=None):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            url, status, kind = urlsplit(self.path), 200, "application/json"
+            path, _, asked = self.path.partition("?")
+            status, kind = 200, "application/json"
             # Another website must not be able to use this page through the visitor's browser.
             if self.headers.get("Host", "").rsplit(":", 1)[0] not in ("127.0.0.1", "localhost"):
                 status, body = 403, b"{}"
-            elif url.path == "/":
+            elif path == "/":
                 kind, body = "text/html; charset=utf-8", PAGE.read_bytes()
             else:
                 try:
-                    body = json.dumps(reply(url.path, parse_qsl(url.query, keep_blank_values=True))).encode()
+                    if len(asked) > LONGEST_ADDRESS:
+                        raise query.BadQuestion("The question is too long")
+                    body = json.dumps(reply(path, parse_qsl(asked, keep_blank_values=True))).encode()
                 except query.BadQuestion as problem:
                     status, body = 400, json.dumps({"error": str(problem)}).encode()
             self.send_response(status)
