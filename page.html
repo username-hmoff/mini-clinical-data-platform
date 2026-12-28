@@ -2,12 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bilang: count patients</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -1 28 26'%3E%3Crect x='-3' y='-1' width='28' height='26' rx='5' fill='%230a4331'/%3E%3Cpath d='M4 4 3 20M9 4 8 20M14 4 13 20M19 4 18 20' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M0 17 22 7' stroke='%23f4b63f' stroke-width='2.4'/%3E%3C/svg%3E">
+<title>Tantos: count patients</title>
+<meta name="description" content="Counts patients in cleaned hospital records without showing who they are.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -4 32 32' fill='none' stroke-linecap='round' stroke-width='3'%3E%3Crect x='-3' y='-4' width='32' height='32' rx='7' fill='%230a4331'/%3E%3Cpath d='M5 3v18M10.3 3v18M15.7 3v18M21 3v18' stroke='white'/%3E%3Cpath d='M1 17 25 7' stroke='%23f4b63f'/%3E%3C/svg%3E">
 <style>
-  :root { --ink: #18211d; --quiet: #55605a; --line: #c9d0cc; --panel: #f3f6f4; --accent: #0f5c43; --accent-dark: #0a4331; --tint: #dcebe4; --gold: #f4b63f; --bad: #9b1c1c; accent-color: var(--accent); }
+  :root { --ink: #18211d; --quiet: #55605a; --line: #c9d0cc; --panel: #f3f6f4; --accent: #0f5c43; --accent-dark: #0a4331; --tint: #dcebe4; --gold: #f4b63f; --gold-light: #ffc95c; --bad: #9b1c1c; --paper: #fff; --edge: #7d8a83; --on-dark: #cfe3da; --off: #e6e9e7; accent-color: var(--accent); }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  html, body { overflow-x: clip; } html { scroll-padding-bottom: 5rem; }
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
   ::selection { background: var(--tint); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   [hidden] { display: none !important; }
@@ -15,28 +17,36 @@
   form { min-height: calc(100vh - 3.5rem); background: var(--panel); padding: 1.5rem 2rem; border-inline-end: 1px solid var(--line); }
   h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .25rem; }
   h2 { font-size: 1.125rem; margin: 0 0 .25rem; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 3.5rem; padding-inline: 2rem; background: var(--accent-dark); color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 3.5rem; padding-inline: 2rem; background: var(--accent-dark); color: var(--paper); }
   header a { display: flex; align-items: center; gap: .75rem; color: inherit; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-  header select { width: auto; min-height: 2rem; padding: .125rem .375rem; font-size: .875rem; color: var(--ink); }
   header :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
-  svg path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 2; } svg .cross { stroke: var(--gold); }
-  .hero { background: var(--accent-dark); color: #fff; }
+  svg path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 2.4; } svg .cross { stroke: var(--gold); }
+  .hero { background: var(--accent-dark); color: var(--paper); }
   .hero > div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; max-width: 72rem; margin: auto; padding: 4rem 2rem 5rem; }
   .hero h1 { font-size: 3.25rem; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; margin-bottom: 1rem; }
   .hero p { font-size: 1.1875rem; margin: 0; max-width: 34rem; text-wrap: pretty; }
-  .hero figure { margin: 0; } .hero svg { display: block; width: 100%; max-width: 27rem; }
-  .hero figcaption { margin-top: 1.25rem; max-width: 27rem; color: #cfe3da; }
-  .hero svg path { stroke-dasharray: 1; animation: draw .5s ease-out backwards; } .hero svg path:nth-child(n+6) { animation-delay: .6s; }
-  .hero svg path:nth-child(5) { animation-delay: .4s; } .hero svg path:nth-child(10) { animation-delay: 1s; }
-  @keyframes draw { from { stroke-dashoffset: 1; } }
-  @media (prefers-reduced-motion: reduce) { .hero svg path { animation: none; } }
+  #live { margin: 0; min-height: 24rem; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 1.25rem 1.5rem; }
+  .hero > div:has(#live[hidden]) { grid-template-columns: 1fr; }
+  .hero #live > .hint { font-size: .875rem; margin-bottom: .5rem; }
+  #live dl div { grid-template-columns: 7rem minmax(0, 1fr); padding: .375rem 0; } #live dt { font-weight: 400; color: var(--quiet); }
+  .hero #liveAnswer { border-top: 1px solid var(--line); margin-top: .5rem; padding-top: .75rem; } #liveAnswer strong { font-size: 3rem; line-height: 1.1; color: var(--accent); }
+  #live figcaption { color: var(--quiet); font-size: .875rem; margin-top: .25rem; }
   .cta { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.5rem; border: 1px solid var(--gold); border-radius: 6px; background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; }
-  .cta:hover { background: #ffc95c; } .cta.quiet { background: none; border-color: #8fb8a7; color: #fff; } .cta.quiet:hover { background: var(--accent); }
+  .cta:hover { background: var(--gold-light); } .cta.quiet { background: none; border-color: var(--on-dark); color: var(--paper); } .cta.quiet:hover { background: var(--accent); }
   .about { max-width: 72rem; margin: auto; padding: 3.5rem 2rem 1rem; }
   .about h2, .about + .about h2 { font-size: 1.625rem; margin-bottom: 1rem; }
-  dl { margin: 0; } dl div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: .25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  dl { margin: 0; } dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding: .625rem 0; }
   dt { font-weight: 600; } dd { margin: 0; max-width: 68ch; }
-  #languages { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; } #languages [aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .languages summary { display: flex; justify-content: space-between; align-items: center; gap: .75rem; list-style: none; cursor: pointer; padding: .5rem .75rem; border: 1px solid var(--edge); border-radius: 6px; }
+  .languages summary::-webkit-details-marker { display: none; }
+  .languages summary::after { content: ""; width: .5rem; height: .5rem; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); } .languages[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .languages .panel { padding: .5rem; } .languages ul { list-style: none; margin: .5rem 0 0; padding: 0; max-height: 15rem; overflow-y: auto; }
+  .languages li button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; border: 0; } .languages li .hint { align-self: center; }
+  .languages [aria-current] { background: var(--tint); font-weight: 600; }
+  .about .languages { max-width: 27rem; margin-top: 1rem; }
+  header .languages { position: relative; } header summary { padding-block: .25rem; border-color: var(--on-dark); }
+  header .panel { position: absolute; z-index: 2; inset-inline-end: 0; top: 100%; margin-top: 4px; width: 17rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 20px rgb(24 33 29 / .16); }
+  header .panel :focus-visible { outline-color: var(--accent); }
   footer.hint { max-width: 72rem; margin: auto; padding: 2.5rem 2rem; }
   .link { min-height: 0; padding: .25rem 0; border: 0; background: none !important; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   #guide { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
@@ -47,15 +57,16 @@
   .row { display: flex; gap: .75rem; }
   .row > * { flex: 1; min-width: 0; }
   label, .label { display: block; font-weight: 600; margin-bottom: .25rem; }
-  input, select, button { font: inherit; color: inherit; border: 1px solid #7d8a83; border-radius: 6px; background: #fff; padding: .5rem .625rem; min-height: 2.5rem; }
+  input, select, button { font: inherit; color: inherit; border: 1px solid var(--edge); border-radius: 6px; background: var(--paper); padding: .5rem .625rem; min-height: 2.5rem; }
   input:not([type=checkbox]), select { width: 100%; }
   input::placeholder { color: var(--quiet); }
   button { cursor: pointer; }
   button:hover { background: var(--tint); }
-  .main { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding-inline: 1.5rem; }
+  button:active, .cta:active { transform: translateY(1px); }
+  .main { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; padding-inline: 1.5rem; }
   .main:hover { background: var(--accent-dark); }
-  button:disabled { background: #e6e9e7; border-color: var(--line); color: #626c67; cursor: not-allowed; }
-  .matches { position: absolute; z-index: 1; inset-inline: 0; top: 100%; margin-top: 4px; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 20px rgb(24 33 29 / .16); padding: .25rem; }
+  button:disabled { background: var(--off); border-color: var(--line); color: var(--quiet); cursor: not-allowed; }
+  .matches { position: absolute; z-index: 1; inset-inline: 0; top: 100%; margin-top: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 20px rgb(24 33 29 / .16); padding: .25rem; }
   .matches p { padding: .25rem .5rem; }
   .matches button { display: block; width: 100%; text-align: start; border: 0; }
   .tag { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; background: var(--tint); border-radius: 6px; padding-block: 0; padding-inline: .625rem .25rem; margin-bottom: .375rem; }
@@ -66,39 +77,41 @@
   .check { display: flex; gap: .5rem; font-weight: 400; margin-top: .5rem; }
   .check input { min-height: 0; flex: none; width: 1.125rem; }
   .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  #form .buttons { position: sticky; bottom: 0; margin-top: 1rem; padding-block: .75rem; background: var(--panel); border-top: 1px solid var(--line); }
   .error { color: var(--bad); font-weight: 600; margin: 1rem 0 0; }
   #answer { position: sticky; top: 0; padding: 1.5rem 3rem; max-width: 52rem; }
-  #sentence { font-size: 1.375rem; line-height: 1.45; margin: 0 0 1.5rem; text-wrap: pretty; overflow-wrap: anywhere; }
-  #sentence strong { font-size: 3rem; line-height: 1; color: var(--accent); }
+  #sentence { font-size: 1.1875rem; line-height: 1.45; max-width: 36rem; margin: 0 0 1.5rem; text-wrap: pretty; overflow-wrap: anywhere; }
+  #sentence strong { display: block; font-size: 3.5rem; line-height: 1; color: var(--accent); }
   #groups { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
   table { border-collapse: collapse; min-width: 14rem; font-variant-numeric: tabular-nums; }
   caption { text-align: start; font-weight: 600; padding-bottom: .25rem; }
   td { border-top: 1px solid var(--line); padding: .375rem 0; } td + td { text-align: end; }
   #export { margin: 1.5rem 0 .5rem; }
-  @media (max-width: 52rem) { header { padding-inline: 1.25rem; } .hero > div { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 3rem; } .hero h1 { font-size: 2.25rem; } .about { padding: 2.5rem 1.25rem .5rem; } dl div { grid-template-columns: 1fr; } footer.hint { padding-inline: 1.25rem; } #tool { display: block; } #answer { position: static; } form { min-height: 0; border: 0; padding: 1.25rem; } #answer { padding: 1.5rem 1.25rem; } }
+  @media (max-width: 52rem) { header { padding-inline: 1.25rem; } .hero > div { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 3rem; } .hero h1 { font-size: 2.25rem; } .about { padding: 2.5rem 1.25rem .5rem; } .about dl div { grid-template-columns: 1fr; } footer.hint { padding-inline: 1.25rem; } #tool { display: block; } #answer { position: static; } form { min-height: 0; border: 0; padding: 1.25rem; } #answer { padding: 1.5rem 1.25rem; } }
 </style>
-<header><a href="#home"><svg viewBox="0 1 54 22" width="54" height="22" aria-hidden="true"><path pathLength="1" d="M5 3 4 21"/><path pathLength="1" d="M10 3 9 21"/><path pathLength="1" d="M15 3 14 21"/><path pathLength="1" d="M20 3 19 21"/><path pathLength="1" class="cross" d="M1 17 23 7"/><path pathLength="1" d="M35 3 34 21"/><path pathLength="1" d="M40 3 39 21"/><path pathLength="1" d="M45 3 44 21"/><path pathLength="1" d="M50 3 49 21"/><path pathLength="1" class="cross" d="M31 17 53 7"/></svg>Bilang</a>
-  <select id="language" aria-label="Language"><option>English</option></select></header>
+<header><a href="#home"><svg viewBox="0 0 26 24" width="26" height="24" aria-hidden="true"><path d="M5 3v18M10.3 3v18M15.7 3v18M21 3v18"/><path class="cross" d="M1 17 25 7"/></svg>Tantos</a>
+  <details class="languages"><summary>English</summary><div class="panel"><input type="search"><ul></ul><div role="status"><p class="hint" hidden data-t>No language matches</p></div></div></details></header>
 <main id="home">
   <div class="hero"><div>
     <div><h1 data-t>How many patients match?</h1>
-      <p data-t>Bilang counts patients in cleaned hospital records by disease, drug, lab test, age and sex. It never shows who they are.</p>
+      <p data-t>Tantos counts patients in cleaned hospital records by disease, drug, lab test, age and sex. It never shows who they are.</p>
       <div class="buttons"><a class="cta" href="#find" data-t>Start searching</a><button type="button" class="cta quiet" id="tour" data-t>Take the tour</button></div></div>
-    <figure><svg viewBox="0 1 54 22" aria-hidden="true"><path pathLength="1" d="M5 3 4 21"/><path pathLength="1" d="M10 3 9 21"/><path pathLength="1" d="M15 3 14 21"/><path pathLength="1" d="M20 3 19 21"/><path pathLength="1" class="cross" d="M1 17 23 7"/><path pathLength="1" d="M35 3 34 21"/><path pathLength="1" d="M40 3 39 21"/><path pathLength="1" d="M45 3 44 21"/><path pathLength="1" d="M50 3 49 21"/><path pathLength="1" class="cross" d="M31 17 53 7"/></svg><figcaption data-t>A group smaller than 10 stays hidden, because it could point to one person.</figcaption></figure>
+    <figure id="live" style="visibility:hidden"><p class="hint" data-t>An example, counted from the data on this computer</p><dl></dl><p id="liveAnswer"></p>
+      <figcaption data-t>A group smaller than 10 stays hidden, because it could point to one person.</figcaption></figure>
   </div></div>
-  <section class="about"><h2 data-t>About Bilang</h2><dl>
+  <section class="about"><h2 data-t>About Tantos</h2><dl>
     <div><dt data-t>What it does</dt><dd data-t>Hospital data staff clean the raw files once, on their own computer. Researchers then ask questions here in everyday words and get a number with a short summary.</dd></div>
     <div><dt data-t>How it protects patients</dt><dd data-t>Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. This page only gives out counts, and nothing you type is saved.</dd></div>
     <div><dt data-t>What to be careful about</dt><dd data-t>Comparing several counts can still reveal a small group, so share results with care. This is a counting tool, not medical advice.</dd></div>
-    <div><dt data-t>The name</dt><dd data-t>Bilang is the Filipino word for count.</dd></div></dl></section>
-  <section class="about"><h2 data-t>Languages</h2><p class="hint" data-t>Choose the language of this page. Medical words are still typed in English. AI wrote the translations, and no expert has checked them yet.</p><div id="languages"></div></section>
+    <div><dt data-t>The name</dt><dd data-t>Tantos is a Filipino word for tally.</dd></div></dl></section>
+  <section class="about"><h2 data-t>Languages</h2><p class="hint" data-t>Choose the language of this page. Medical words are still typed in English. AI wrote the translations, and no expert has checked them yet.</p><details class="languages"><summary>English</summary><div class="panel"><input type="search"><ul></ul><div role="status"><p class="hint" hidden data-t>No language matches</p></div></div></details></section>
   <footer class="hint">Built for the Dumroo Hackathon 2026. Demo data: Coherent Data Set, MITRE, CC BY 4.0. All its patients are synthetic.</footer>
 </main>
 <main id="tool" hidden>
   <form id="form" autocomplete="off" novalidate>
     <h1 data-t>Count patients</h1>
     <p class="hint" data-t>Fill in what you need and leave the rest blank. Everyday words work. Use a comma between two items: patients must match all of them.</p>
-    <button type="button" class="link" id="openGuide" data-t>How to use this page</button>
+    <button type="button" class="link" id="openGuide" data-t>Take the tour</button>
     <div class="field" data-kind="diagnosis"><label for="diagnosis" data-t>Disease</label><div class="tags"></div><input id="diagnosis" data-example="diabetes, high blood pressure"><div class="matches" hidden></div></div>
     <div class="field" data-kind="drug"><label for="drug" data-t>Drug</label><div class="tags"></div><input id="drug" data-example="metformin"><div class="matches" hidden></div></div>
     <div class="field" data-kind="lab"><label for="lab" data-t>Lab test</label><div class="tags"></div><input id="lab" data-example="a1c, potassium"><div class="matches" hidden></div>
@@ -113,7 +126,7 @@
   </form>
   <section id="answer">
     <div id="guide" aria-live="polite" hidden><p class="hint" id="guideCount"></p><h2 id="guideTitle"></h2><p id="guideText"></p>
-      <div class="buttons"><button type="button" id="back" data-t>Back</button><button type="button" class="main" id="next"></button><button type="button" class="link" id="closeGuide" data-t>Close guide</button></div></div>
+      <div class="buttons"><button type="button" id="back" data-t>Back</button><button type="button" class="main" id="next"></button><button type="button" class="link" id="closeGuide" data-t>Close tour</button></div></div>
     <div aria-live="polite">
     <div id="before"><h2 data-t>Your answer will appear here</h2><p class="hint" data-t>You will see how many patients match, never who they are. Groups under 10 are not shown.</p></div>
     <div id="result" hidden><p id="sentence"></p><div id="groups"></div>
@@ -237,7 +250,7 @@ $("form").onsubmit = async event => {
 
 let render = () => {};   // draws the last answer again when the language changes
 function show(answer, fileName, asked) {
-  const known = "count" in answer, summary = Object.entries(answer.summary || {}), english = $("language").value === "English";
+  const known = "count" in answer, summary = Object.entries(answer.summary || {}), english = language === "English";
   $("sentence").replaceChildren(known ? make("strong", answer.count.toLocaleString()) : t(answer.refused),
     english ? (known ? " " : " You asked for ") + answer.question + "." : (known ? ` ${t("patients")}. ` : " ") + asked());
   $("groups").replaceChildren(...summary.map(([title, groups]) => {
@@ -287,32 +300,76 @@ $("next").onclick = async () => {
   if ($("search").disabled) return;
   $("clear").click();   // the example is the hackathon's question
   $("search").disabled = $("next").disabled = true;
-  const problem = await fillExample();
+  const found = await example(), problem = typeof found === "string" && found;
+  if (!problem) for (const kind in chosen) chosen[kind].push(found[kind]);
   $("search").disabled = $("next").disabled = false;
   draw();
   if (problem) return showError(problem);
   $("after").checked = true; $("from").value = "18"; guide(false); $("form").requestSubmit();
 };
-async function fillExample() {
+async function example() {   // the three items, or what went wrong
+  const items = {};
   for (const [kind, text] of [["diagnosis", "diabetes"], ["drug", "metformin"], ["lab", "hemoglobin a1c"]]) {
     const found = await ask("/suggest", { kind, text });
     if (found.error) return found.error;
     if (!found.length || plain(found[0].name).toLowerCase() !== text) return "The example needs diabetes, metformin and hemoglobin A1c in the data.";
-    chosen[kind].push({ ...found[0], word: "above", limit: kind === "lab" ? "5.7" : "" });
+    items[kind] = { ...found[0], word: "above", limit: kind === "lab" ? "5.7" : "" };
   }
+  return items;
 }
 
+// The home screen shows the same question, answered from the data on this computer. With no answer to show, the box stays away.
+let live = () => {};
+example().then(async items => {
+  const { diagnosis, drug, lab } = items;
+  const answer = lab ? await ask("/count", [["diagnosis", diagnosis.code], ["drug", drug.code], ["lab", lab.code + " above 5.7"], ["lab_after_drug", "yes"], ["min_age", "18"]]) : {};
+  if (!answer.count) return $("live").hidden = true;
+  live = () => {
+    const rows = [["Disease", plain(diagnosis.name)], ["Drug", drug.name], ["Lab test", `${lab.name} ${t("above")} 5.7${lab.unit}`],
+      ["Test day", t("after the first dose of {}", drug.name)], ["Age", t("18 or over")]];
+    $("live").querySelector("dl").replaceChildren(...rows.map(([label, text]) => { const row = make("div"); row.append(make("dt", t(label)), make("dd", text)); return row; }));
+    $("liveAnswer").replaceChildren(make("strong", answer.count.toLocaleString()), " " + t("patients"));
+    $("live").style.visibility = "";
+  };
+  live();
+});
+
+let languages = {}, language = "English";
 function setLanguage() {
-  localStorage.language = $("language").value;
-  words = languages[$("language").value]?.words || {};
-  document.documentElement.lang = languages[$("language").value]?.code || "en";
+  words = languages[language]?.words || {};
+  document.documentElement.lang = languages[language]?.code || "en";
   document.documentElement.dir = document.documentElement.lang === "ar" ? "rtl" : "ltr";
-  for (const button of $("languages").children) button.ariaPressed = button.textContent === $("language").value;
   for (const part of document.querySelectorAll("[data-t]")) part.textContent = t(part.dataset.t ||= part.textContent);
-  showError(""); draw(); guide(); if (!$("result").hidden) render();
+  for (const box of document.querySelectorAll(".languages")) {
+    box.querySelector("summary").textContent = language;
+    box.querySelector("summary").ariaLabel = t("Languages") + ": " + language;
+    box.querySelector("input").placeholder = box.querySelector("input").ariaLabel = t("Search languages");
+    for (const button of box.querySelectorAll("li button")) button.ariaCurrent = button.value === language ? "true" : null;
+  }
+  showError(""); draw(); guide(); live(); if (!$("result").hidden) render();
 }
-let languages = {};
-$("language").onchange = setLanguage;
+
+// The language list, in the header and on the home screen. It finds "Spanish", "espanol" and "es".
+const fold = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function fillLanguages(box) {
+  const search = box.querySelector("input"), summary = box.querySelector("summary"), none = box.querySelector("[role=status] > p");
+  const close = () => { box.open = false; summary.focus(); };
+  const items = ["English", ...Object.keys(languages)].map(name => {
+    const code = languages[name]?.code || "en", english = new Intl.DisplayNames("en", { type: "language" }).of(code);
+    const button = make("button", "", { type: "button", value: name, onclick: () => { language = sessionStorage.language = name; setLanguage(); close(); } });
+    button.append(make("span", name, { lang: code }), english === name ? "" : make("span", english, { className: "hint", lang: "en" }));
+    const item = make("li"); item.append(button); item.find = fold(`${name} ${english} ${code} ${{ fil: "Tagalog", "zh-Hans": "Mandarin" }[code] || ""}`);
+    return item;
+  });
+  box.querySelector("ul").append(...items);
+  search.oninput = () => { for (const item of items) item.hidden = !(" " + item.find).includes(" " + fold(search.value.trim())); none.hidden = items.some(item => !item.hidden); };
+  search.onkeydown = event => { if (event.key !== "Enter" || event.isComposing) return; event.preventDefault(); if (search.value.trim()) items.find(item => !item.hidden)?.firstChild.click(); };
+  box.onkeydown = event => { if (event.key === "Escape" && box.open) close(); };
+  box.ontoggle = () => { if (box.open) { search.value = ""; search.oninput(); search.focus(); } };
+}
+const headerBox = document.querySelector("header .languages");   // it covers the page, so it closes when you click or Tab away
+document.addEventListener("click", event => { if (!headerBox.contains(event.target)) headerBox.open = false; });
+headerBox.addEventListener("focusout", event => { if (event.relatedTarget && !headerBox.contains(event.relatedTarget)) headerBox.open = false; });
 
 // Two screens in one file: the home screen, and the search page at #find.
 function view() {
@@ -324,9 +381,8 @@ view(); draw();
 ask("/languages", []).then(found => {
   if (found.error) return showError(found.error);
   languages = found;
-  $("language").append(...Object.keys(found).map(name => make("option", name)));
-  $("languages").append(...["English", ...Object.keys(found)].map(name => make("button", name, { type: "button", lang: found[name]?.code || "en", onclick: () => { $("language").value = name; setLanguage(); } })));
-  if (localStorage.language in found) $("language").value = localStorage.language;
+  document.querySelectorAll(".languages").forEach(fillLanguages);
+  if (sessionStorage.language in found) language = sessionStorage.language;   // kept until this tab closes, so every new visit starts in English
   setLanguage();
 });
 </script>

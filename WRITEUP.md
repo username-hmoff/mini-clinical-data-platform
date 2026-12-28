@@ -1,4 +1,4 @@
-# Write-up: Bilang, a mini clinical data platform
+# Write-up: Tantos, a mini clinical data platform
 
 **Answer: 66 patients.** Two separate programs agree: the private query tool, and a plain Python count of the raw files.
 
