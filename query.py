@@ -108,6 +108,7 @@ def _matching(db, q):
     """(sex, age) of every matching patient. Private: only count_patients may use it, after the size check.
 
     Each filter becomes a small table with one row per patient, and a patient must be in all of them.
+    Everyone has one age, at the first matching row. With one age per test, a patient could be in two age ranges at once.
     """
     tables, values = [], []
     for n, option in enumerate(q["diagnosis"]):
@@ -128,8 +129,6 @@ def _matching(db, q):
         values += [option["code"]] + [number for _, number in limits]
         if q["after"]:
             test.append("o.date > (SELECT day FROM dosed WHERE dosed.pid = o.pid)")  # a later day, never the same day
-        if q["age_at"] == "lab":
-            test.append(f"o.age {ages}")
         tables.append((f"lab{n}", f"SELECT pid, min(age) AS age FROM observations o WHERE {' AND '.join(test)} GROUP BY pid"))
     age = latest(q["age_at"], "age")
     where = [f"{age} {ages}"]
@@ -184,13 +183,11 @@ def summarise(rows, q):
     summary = {}
     if split_by_sex(rows):
         summary["Sex"] = split_by_sex(rows)
-    # One patient can have the same test at 17 and at 30. Then the age groups of two age ranges overlap and could be subtracted.
-    if not (q["age_at"] == "lab" and q["age_asked"]):
-        low, high = q["from_age"], q["to_age"]
-        groups = [(max(a, low), min(b, high)) for a, b in AGE_GROUPS if a <= high and b >= low]
-        groups = join_small([[a, b, sum(a <= age <= b for _, age in rows)] for a, b in groups])
-        if len(groups) > 1:
-            summary["Age"] = [(age_words(a, b), n) for a, b, n in groups]
+    low, high = q["from_age"], q["to_age"]
+    groups = [(max(a, low), min(b, high)) for a, b in AGE_GROUPS if a <= high and b >= low]
+    groups = join_small([[a, b, sum(a <= age <= b for _, age in rows)] for a, b in groups])
+    if len(groups) > 1:
+        summary["Age"] = [(age_words(a, b), n) for a, b, n in groups]
     return summary
 
 
@@ -214,7 +211,7 @@ def describe(q):
         if q["age_at"] == "drug":
             text += f"when they first took {both(o['name'] for o in q['drug'])}"
         elif q["age_at"] == "lab":
-            text += f"at the {both(o['name'] for o, _ in q['lab'])} test"
+            text += f"at the first such {both(o['name'] for o, _ in q['lab'])} test"
         else:
             text += f"when {both(find.plain_name(o['name']) for o in q['diagnosis'])} was first recorded"
     return text

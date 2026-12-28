@@ -391,7 +391,7 @@ function draw() {
 function ageMoment() {
   const { drug, lab, diagnosis } = chosen;
   const names = items => items.map(item => plain(item.name)).join(" + ");
-  return drug[0] ? ["Counted at the first dose of {}.", names(drug)] : lab[0] ? ["Counted at this test: {}.", names(lab)]
+  return drug[0] ? ["Counted at the first dose of {}.", names(drug)] : lab[0] ? ["Counted at the first matching test: {}.", names(lab)]
     : diagnosis[0] ? ["Counted when this was first recorded: {}.", names(diagnosis)] : [""];
 }
 

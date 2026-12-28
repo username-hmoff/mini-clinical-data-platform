@@ -8,6 +8,8 @@ showing any patient. Built for Problem 3 of the Dumroo Hackathon 2026.
 **Research question:** how many patients aged 18 or over when they started metformin, with type 2 diabetes,
 had at least one HbA1c above 5.7% after their first metformin date? **Answer: 66.**
 
+[WRITEUP.md](WRITEUP.md) is the one-page design, limits and AI log. [GUIDE.md](GUIDE.md) explains the search page step by step.
+
 ## Set up
 
 You need Python 3.11 or newer and the hackathon data, unzipped anywhere outside this folder.
@@ -62,7 +64,7 @@ Every row read is either kept or listed in `out/rejected_rows.csv` with its line
 The home screen explains the tool and starts a short click-through tour. [GUIDE.md](GUIDE.md) explains every box. The page comes in 12 languages: English,
 Spanish, Chinese, Arabic, French, Russian, Portuguese, Hindi, German, Japanese, Indonesian and Filipino. Medical words are typed in English.
 
-Fill in any of disease, drug, lab test, age and sex. Everyday words work ("sugar disease"), and you pick from the closest matches.
+Pick at least one disease, drug or lab test, then add age and sex if you need them. Everyday words work ("sugar disease"), and you pick from the closest matches.
 A comma separates two items, and patients must match all of them. For age, leave one box blank for "and over" or "and under", or type the same
 number twice for one exact age. The answer comes with a split by sex and age, and Export saves it as a small file.
 

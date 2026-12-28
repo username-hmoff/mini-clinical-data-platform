@@ -53,5 +53,5 @@ No expert has checked the phrases or translations.
 | Suggested showing patients left at each step, which reveals a group under 10 by subtraction | Rejected |
 | Missed the total protein error, because every label looked consistent | Found after I asked for a medical check |
 | Let typed text through: rare answers, then descriptions, then an extra column copied into the report | Three reviews found it. Removed and tested |
-| Protected totals from subtracting one sex, but the age split, the wording of refusals, the later-day box, the order of two drugs and age ranges still leaked | Five reviews found it. All fixed and tested |
+| Protected totals from subtracting one sex, but the age split, the wording of refusals, the later-day box, the order of two drugs, age ranges and ages at lab tests still leaked | Six reviews found it. All fixed and tested |
 | Left one search option unchecked, so it could carry database code and read private files | A review found it. That option is gone |

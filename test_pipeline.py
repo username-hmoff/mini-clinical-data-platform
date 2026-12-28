@@ -419,8 +419,9 @@ class Tests(unittest.TestCase):
                             if False not in pairs:
                                 self.assertNotIn(pairs[1] - pairs[0], (1, 2), (item, low, high, wider, "all minus the women"))
             lab = {"lab": [query.codes(db, "lab")[0]["code"]]}
-            self.assertIn("Age", query.count_patients(db, **lab)["summary"])
-            self.assertNotIn("Age", query.count_patients(db, **lab, max_age=64).get("summary", {}))  # tests at 17 and at 30 are one patient
+            for option in query.codes(db, "lab"):  # tests at 35 and at 45 are one patient, in one age range
+                young, old, everyone = (exact(db, lab=[option["code"]], **ages) for ages in ({"max_age": 39}, {"min_age": 40}, {}))
+                self.assertEqual(young + old, everyone, option)
             self.assertIsNone(query.count_patients(db, **lab)["out_of_about"])  # 100 patients are too few to hide behind rounding
         self.assertGreater(compared, 50)
         self.assertGreater(refused, 5)
@@ -618,10 +619,12 @@ class Tests(unittest.TestCase):
             metformin, lisinopril = start("metformin"), start("lisinopril")
             started_both = {p: max(metformin[p], lisinopril[p]) for p in metformin.keys() & lisinopril.keys()}
             first_ill = {p: min(a for q, a in ill if q == p) for p, _ in ill}
+            high = [(p, a) for p, a, v, _ in tests if v and v > 5.7]
+            first_high = {p: min(a for q, a in high if q == p) for p, _ in high}
             both = {"drug": ["metformin", "lisinopril"], "lab": ["4548-4 above 5.7"], "lab_after_drug": True}
             later = lambda first: {p for p, _, v, d in tests if v and v > 5.7 and p in first and d > first[p][0]}
             for filters, expected in (
-                    ({"lab": ["4548-4 above 5.7"], "min_age": 40, "max_age": 60}, {p for p, a, v, _ in tests if v and v > 5.7 and 40 <= a <= 60}),
+                    ({"lab": ["4548-4 above 5.7"], "min_age": 40, "max_age": 60}, {p for p, a in first_high.items() if 40 <= a <= 60}),
                     ({"diagnosis": ["44054006"], "max_age": 45}, {p for p, a in first_ill.items() if a <= 45}),
                     ({"drug": ["metformin"], "min_age": 40}, {p for p, (_, a) in metformin.items() if a >= 40}),
                     (both, later(started_both)), ({**both, "min_age": 40}, {p for p in later(started_both) if started_both[p][1] >= 40})):
