@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count patients</title>
+<style>
+  :root { --ink: #18211d; --quiet: #55605a; --line: #c9d0cc; --panel: #f3f6f4; --accent: #0f5c43; --accent-dark: #0a4331; --tint: #dcebe4; --bad: #9b1c1c; accent-color: var(--accent); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  ::selection { background: var(--tint); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  main { display: grid; align-items: start; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); min-height: 100vh; }
+  form { min-height: 100vh; background: var(--panel); padding: 1.5rem 2rem; border-right: 1px solid var(--line); }
+  h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.125rem; margin: 0 0 .25rem; }
+  .top { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+  .top select { width: auto; min-height: 2rem; padding: .125rem .375rem; font-size: .875rem; }
+  .link { min-height: 0; padding: .25rem 0; border: 0; background: none !important; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  #guide { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+  #guideText { max-width: 60ch; min-height: 6rem; margin: .25rem 0 0; }
+  .lit { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+  .hint { color: var(--quiet); font-size: .875rem; margin: 0; }
+  .field { position: relative; margin-top: 1rem; }
+  .row { display: flex; gap: .75rem; }
+  .row > * { flex: 1; min-width: 0; }
+  label, .label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  input, select, button { font: inherit; color: inherit; border: 1px solid #7d8a83; border-radius: 6px; background: #fff; padding: .5rem .625rem; min-height: 2.5rem; }
+  input:not([type=checkbox]), select { width: 100%; }
+  input::placeholder { color: var(--quiet); }
+  button { cursor: pointer; }
+  button:hover { background: var(--tint); }
+  .main { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding-inline: 1.5rem; }
+  .main:hover { background: var(--accent-dark); }
+  button:disabled { background: #e6e9e7; border-color: var(--line); color: #626c67; cursor: not-allowed; }
+  .matches { position: absolute; z-index: 1; inset-inline: 0; top: 100%; margin-top: 4px; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 20px rgb(24 33 29 / .16); padding: .25rem; }
+  .matches p { padding: .25rem .5rem; }
+  .matches button { display: block; width: 100%; text-align: left; border: 0; }
+  .tag { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; background: var(--tint); border-radius: 6px; padding: 0 .25rem 0 .625rem; margin-bottom: .375rem; }
+  .tag > span:first-child { flex: 1; padding-block: .25rem; overflow-wrap: anywhere; }
+  [data-kind=lab] .tag { padding-bottom: .375rem; } [data-kind=lab] .tag > span:first-child { flex-basis: 100%; }
+  .tag select { width: auto; } .tag input { width: 6rem !important; }
+  .tag button { margin-left: auto; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+  .check { display: flex; gap: .5rem; font-weight: 400; margin-top: .5rem; }
+  .check input { min-height: 0; flex: none; width: 1.125rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .error { color: var(--bad); font-weight: 600; margin: 1rem 0 0; }
+  #answer { position: sticky; top: 0; padding: 1.5rem 3rem; max-width: 52rem; }
+  #sentence { font-size: 1.375rem; line-height: 1.45; margin: 0 0 1.5rem; text-wrap: pretty; overflow-wrap: anywhere; }
+  #sentence strong { font-size: 2.25rem; line-height: 1; }
+  #groups { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+  table { border-collapse: collapse; min-width: 14rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; padding-bottom: .25rem; }
+  td { border-top: 1px solid var(--line); padding: .375rem 0; } td + td { text-align: right; }
+  #export { margin: 1.5rem 0 .5rem; }
+  @media (max-width: 52rem) { main { display: block; } #answer { position: static; } form { min-height: 0; border: 0; padding: 1.25rem; } #answer { padding: 1.5rem 1.25rem; } }
+</style>
+<main>
+  <form id="form" autocomplete="off" novalidate>
+    <div class="top"><h1 data-t>Count patients</h1><select id="language" aria-label="Language"><option>English</option></select></div>
+    <p class="hint" data-t>Fill in what you need and leave the rest blank. Everyday words work. Use a comma between two items: patients must match all of them.</p>
+    <button type="button" class="link" id="openGuide" data-t>How to use this page</button>
+    <div class="field" data-kind="diagnosis"><label for="diagnosis" data-t>Disease</label><div class="tags"></div><input id="diagnosis" data-example="diabetes, high blood pressure"><div class="matches" hidden></div></div>
+    <div class="field" data-kind="drug"><label for="drug" data-t>Drug</label><div class="tags"></div><input id="drug" data-example="metformin"><div class="matches" hidden></div></div>
+    <div class="field" data-kind="lab"><label for="lab" data-t>Lab test</label><div class="tags"></div><input id="lab" data-example="a1c, potassium"><div class="matches" hidden></div>
+      <label class="check" id="afterRow" hidden><input type="checkbox" id="after"><span id="afterText"></span></label></div>
+    <div class="field" id="who"><div class="row">
+      <div><label for="from" data-t>Age from</label><input id="from" inputmode="numeric" maxlength="3"></div>
+      <div><label for="to" data-t>Age to</label><input id="to" inputmode="numeric" maxlength="3"></div>
+      <div><label for="sex" data-t>Sex</label><select id="sex"><option value="" data-t>Any</option><option value="F" data-t>Female</option><option value="M" data-t>Male</option></select></div></div>
+      <p class="hint" id="ageHint" style="margin-top:.375rem"></p></div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="buttons"><button class="main" id="search" data-t>Search</button><button type="button" id="clear" data-t>Clear</button></div>
+  </form>
+  <section id="answer">
+    <div id="guide" aria-live="polite"><p class="hint" id="guideCount"></p><h2 id="guideTitle"></h2><p id="guideText"></p>
+      <div class="buttons"><button type="button" id="back" data-t>Back</button><button type="button" class="main" id="next"></button><button type="button" class="link" id="closeGuide" data-t>Close guide</button></div></div>
+    <div aria-live="polite">
+    <div id="before"><h2 data-t>Your answer will appear here</h2><p class="hint" data-t>You will see how many patients match, never who they are. Groups under 10 are not shown.</p></div>
+    <div id="result" hidden><p id="sentence"></p><div id="groups"></div>
+      <button id="export" type="button" data-t>Export</button><p class="hint" id="exportHint"></p></div></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const chosen = { diagnosis: [], drug: [], lab: [] };   // what was picked in each box
+const plain = name => name.replace(/ \((disorder|finding|situation)\)$/, "");
+const make = (tag, text = "", more = {}) => Object.assign(document.createElement(tag), { textContent: text }, more);
+const ask = async (path, pairs) => {
+  const reply = await fetch(path + "?" + new URLSearchParams(pairs)).catch(() => null);
+  return reply ? reply.json() : { error: "The program is not running. Start it again with: python app.py" };
+};
+
+// Languages: languages.json holds each English text and its translation. A text with none stays in English.
+let words = {};
+const t = (text, name = "") => {
+  const numbers = text.match(/\d+/g) || [], found = words[text.replace(/\d+/g, "#")];   // "18 to 39" is looked up as "# to #"
+  return (found ? found.replace(/#/g, () => numbers.shift()) : text).replace("{}", () => name);
+};
+const showError = text => { $("error").textContent = t(text); $("error").hidden = !text; };
+
+// Each search box: type words, pick a match, and it becomes a tag.
+for (const field of document.querySelectorAll("[data-kind]")) {
+  const kind = field.dataset.kind, input = $(kind), list = field.querySelector(".matches");
+  let latest = 0, shownFor = "";
+  const look = async () => {
+    const mine = ++latest, text = input.value.split(",")[0].trim();   // a comma starts the next item
+    if (!text) { list.hidden = true; return; }
+    await new Promise(done => setTimeout(done, 200));                 // wait until typing pauses
+    if (mine !== latest) return;
+    const found = await ask("/suggest", { kind, text });
+    if (mine !== latest) return;
+    if (found.error) return showError(found.error);
+    list.replaceChildren(make("p", t("Closest to \"{}\". If none fits, it is not in this data.", text), { className: "hint" }),
+      ...found.map(item => make("button", plain(item.name) + (item.unit ? ` (${item.unit})` : ""), { type: "button", onclick: () => pick(item) })));
+    list.hidden = false; shownFor = text;
+  };
+  const pick = item => {
+    if (!chosen[kind].some(other => other.code === item.code)) chosen[kind].push({ ...item, word: "above", limit: "" });
+    input.value = input.value.split(",").slice(1).join(",").trim();
+    list.hidden = true; draw(); input.focus(); look();
+  };
+  input.oninput = () => { showError(""); look(); };
+  input.onkeydown = event => {
+    if (event.key === "Escape") list.hidden = true;
+    if (event.key === "Enter" && input.value.trim()) { event.preventDefault(); if (!list.hidden && shownFor === input.value.split(",")[0].trim()) list.querySelector("button")?.click(); }
+  };
+  field.addEventListener("focusout", event => { if (!field.contains(event.relatedTarget)) list.hidden = true; });
+  input.onfocus = look;
+}
+
+function draw() {
+  for (const field of document.querySelectorAll("[data-kind]")) {
+    const kind = field.dataset.kind;
+    $(kind).placeholder = chosen[kind].length ? t("Add another") : $(kind).dataset.example;
+    field.querySelector(".tags").replaceChildren(...chosen[kind].map(item => {
+      const tag = make("div", "", { className: "tag" });
+      tag.append(make("span", plain(item.name)));
+      if (kind === "lab") {
+        const word = make("select", "", { ariaLabel: "Compare " + item.name, onchange: () => item.word = word.value });
+        word.append(...["above", "at least", "below", "at most"].map(text => make("option", t(text), { value: text })));
+        word.value = item.word;
+        const limit = make("input", "", { ariaLabel: "Limit for " + item.name, placeholder: t("any"), inputMode: "decimal", value: item.limit, oninput: () => item.limit = limit.value.trim() });
+        tag.append(word, limit, make("span", item.unit || ""));
+      }
+      tag.append(make("button", t("Remove"), { type: "button", ariaLabel: "Remove " + item.name, onclick: () => { chosen[kind].splice(chosen[kind].indexOf(item), 1); draw(); } }));
+      return tag;
+    }));
+  }
+  const { drug, lab, diagnosis } = chosen;
+  $("afterRow").hidden = !(drug.length && lab.length);
+  $("afterText").textContent = t("Only tests on a later day than the first dose of {}", drug[0]?.name);
+  $("ageHint").textContent = t("Same age in both boxes for one exact age, or leave one blank.") + " " + t(...ageMoment());
+}
+
+// When a patient's age is taken: the first of these that is filled in, the same order as query.py.
+function ageMoment() {
+  const { drug, lab, diagnosis } = chosen;
+  return drug[0] ? ["Counted at the first dose of {}.", drug[0].name] : lab[0] ? ["Counted at this test: {}.", lab[0].name]
+    : diagnosis[0] ? ["Counted when this was first recorded: {}.", plain(diagnosis[0].name)] : [""];
+}
+
+$("form").onsubmit = async event => {
+  event.preventDefault(); showError("");
+  if ($("search").disabled) return;   // one search at a time
+  for (const kind in chosen) if ($(kind).value.trim()) { showError(t("Pick a match for \"{}\", or clear that box.", $(kind).value.trim())); return $(kind).focus(); }
+  const from = $("from").value.trim(), to = $("to").value.trim(), after = !$("afterRow").hidden && $("after").checked;
+  const labs = chosen.lab.map(item => item.limit ? `${item.word} ${item.limit}` : "");
+  const pairs = [...chosen.diagnosis.map(item => ["diagnosis", item.code]), ...chosen.drug.map(item => ["drug", item.code]),
+    ...chosen.lab.map((item, i) => ["lab", `${item.code} ${labs[i]}`.trim()])];
+  if (after) pairs.push(["lab_after_drug", "yes"]);
+  if (from) pairs.push(["min_age", from]);
+  if (to) pairs.push(["max_age", to]);
+  if ($("sex").value) pairs.push(["sex", $("sex").value]);
+  // The file name uses only official names that were picked, never typed words.
+  const slug = list => list.map(text => text.toLowerCase().replace(" -", " minus ").replace(/[^a-z0-9.]+/g, "-").replace(/^-|-$/g, "")).join("_");
+  const names = slug([...chosen.diagnosis.map(item => plain(item.name)), ...chosen.drug.map(item => item.name), ...chosen.lab.map((item, i) => `${item.name} ${labs[i]}`)]);
+  const parts = names ? [names.slice(0, 150)] : [];
+  if (after) parts.push("after-first-dose");
+  if ($("sex").value) parts.push({ F: "female", M: "male" }[$("sex").value]);
+  if (from || to) parts.push("age-" + (!to ? from + "-and-over" : !from ? to + "-and-under" : from === to ? from : from + "-to-" + to));
+  // Noted before asking, so later edits to the form cannot change it. The full sentence comes from query.py in English. Other languages show the same filters as a list.
+  const filters = [["Disease", chosen.diagnosis.map(item => [plain(item.name)])], ["Drug", chosen.drug.map(item => [item.name])],
+    ["Lab test", chosen.lab.map(item => item.limit ? [item.name, item.word, item.limit, item.unit || ""] : [item.name])],
+    ["Test day", after ? [["after the first dose of {}", chosen.drug[0].name]] : []], ["Sex", $("sex").value ? [[{ F: "Female", M: "Male" }[$("sex").value]]] : []],
+    ["Age", from || to ? [[!to ? from + " or over" : !from ? to + " or under" : from === to ? from : `${from} to ${to}`]] : []]].filter(([, list]) => list.length);
+  const moment = from || to ? ageMoment() : [""];
+  const asked = () => filters.map(([label, list]) => t(label) + ": " + list.map(part => part[0].includes("{}") ? t(...part) : part.map(piece => t(piece)).join(" ").trim()).join(" + ")).join("; ") + ". " + t(...moment);
+  $("search").disabled = $("clear").disabled = true;
+  const answer = await ask("/count", pairs);
+  $("search").disabled = $("clear").disabled = false;
+  $("result").hidden = !!answer.error; $("before").hidden = !answer.error;
+  if (answer.error) return showError(answer.error);
+  $("guide").hidden = true; guide();
+  render = () => show(answer, parts.join("_") + ".csv", asked);
+  render();
+};
+
+let render = () => {};   // draws the last answer again when the language changes
+function show(answer, fileName, asked) {
+  const known = "count" in answer, summary = Object.entries(answer.summary || {}), english = $("language").value === "English";
+  $("sentence").replaceChildren(known ? make("strong", answer.count.toLocaleString()) : t(answer.refused),
+    english ? (known ? " " : " You asked for ") + answer.question + "." : (known ? ` ${t("patients")}. ` : " ") + asked());
+  $("groups").replaceChildren(...summary.map(([title, groups]) => {
+    const table = make("table"); table.append(make("caption", t(title)));
+    for (const [name, n] of groups) table.insertRow().append(make("td", t(name)), make("td", n.toLocaleString()));
+    return table;
+  }));
+  $("export").disabled = !known;
+  $("exportHint").textContent = known ? t("Saves this answer as {}. Groups under 10 are joined with the next one or left out.", fileName) : t("Nothing to export, because the group is too small to show.");
+  $("export").onclick = () => {
+    const rows = [["Question", answer.question], ["Patients", answer.count], ...summary.flatMap(([title, groups]) => groups.map(([name, n]) => [`${title}: ${name}`, n])),
+      ["Date", new Date().toLocaleDateString("en-CA")], ["Note", "Groups under 10 are joined or left out"]];
+    const text = rows.map(row => row.map(cell => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const link = make("a", "", { href: URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" })), download: fileName });
+    link.click(); URL.revokeObjectURL(link.href);
+  };
+}
+
+$("clear").onclick = () => { $("form").reset(); for (const kind in chosen) chosen[kind] = []; showError(""); $("result").hidden = true; $("before").hidden = false; draw(); $("diagnosis").focus(); };
+
+// The guide: each step explains one part of the page and outlines it.
+const steps = [
+  ["", "Welcome", "This page answers one kind of question: how many patients match? It never shows who they are. Press Next for a short tour."],
+  ["[data-kind=diagnosis]", "Pick a disease", "Type medical or everyday words, such as sugar disease, then pick from the matches. Add a second disease to count only patients who have both."],
+  ["[data-kind=drug]", "Pick a drug", "Generic and brand names both work: glucophage finds metformin. Leave any box blank if you do not need it."],
+  ["[data-kind=lab]", "Pick a lab test", "After you pick a test you can set a limit, such as above 5.7. With no limit, any result counts. If you also picked a drug, you can keep only tests done after its first dose."],
+  ["#who", "Choose age and sex", "From 18 with the second box blank means 18 or over. The same number in both boxes means exactly that age. The line below the boxes says when the age is taken."],
+  [".main#search", "Search", "The answer appears on this side, split by sex and age. Under 10 patients, you see a message instead of a number, because a small group could point to one person."],
+  ["", "Save your answer", "Export saves the question, the numbers and the date as a small file. It never holds patient records. Now try it with a real question."],
+];
+let step = 0;
+function guide(open) {
+  if (open !== undefined) { $("guide").hidden = !open; localStorage.guide = open ? "open" : "closed"; }
+  document.querySelector(".lit")?.classList.remove("lit");
+  if ($("guide").hidden) return;
+  const [target, title, text] = steps[step], last = step === steps.length - 1;
+  if (target) document.querySelector(target).classList.add("lit");
+  $("guideCount").textContent = t("Step {}", `${step + 1} / ${steps.length}`);
+  $("guideTitle").textContent = t(title); $("guideText").textContent = t(text);
+  $("next").textContent = t(last ? "Try the example" : "Next"); $("back").disabled = !step;
+}
+$("openGuide").onclick = () => { step = 0; guide(true); $("guide").scrollIntoView({ block: "nearest" }); $("next").focus(); };
+$("closeGuide").onclick = () => guide(false);
+$("back").onclick = () => { step--; guide(); };
+$("next").onclick = async () => {
+  if (step < steps.length - 1) { step++; return guide(); }
+  if ($("search").disabled) return;
+  $("clear").click();   // the example is the hackathon's question
+  $("search").disabled = $("next").disabled = true;
+  const problem = await fillExample();
+  $("search").disabled = $("next").disabled = false;
+  draw();
+  if (problem) return showError(problem);
+  $("after").checked = true; $("from").value = "18"; guide(false); $("form").requestSubmit();
+};
+async function fillExample() {
+  for (const [kind, text] of [["diagnosis", "diabetes"], ["drug", "metformin"], ["lab", "hemoglobin a1c"]]) {
+    const found = await ask("/suggest", { kind, text });
+    if (found.error) return found.error;
+    if (!found.length || plain(found[0].name).toLowerCase() !== text) return "The example needs diabetes, metformin and hemoglobin A1c in the data.";
+    chosen[kind].push({ ...found[0], word: "above", limit: kind === "lab" ? "5.7" : "" });
+  }
+}
+
+function setLanguage() {
+  localStorage.language = $("language").value;
+  words = languages[$("language").value]?.words || {};
+  document.documentElement.lang = languages[$("language").value]?.code || "en";
+  for (const part of document.querySelectorAll("[data-t]")) part.textContent = t(part.dataset.t ||= part.textContent);
+  showError(""); draw(); guide(); if (!$("result").hidden) render();
+}
+let languages = {};
+$("language").onchange = setLanguage;
+$("guide").hidden = localStorage.guide === "closed";
+draw(); guide();
+ask("/languages", []).then(found => {
+  if (found.error) return showError(found.error);
+  languages = found;
+  $("language").append(...Object.keys(found).map(name => make("option", name)));
+  if (localStorage.language in found) { $("language").value = localStorage.language; setLanguage(); }
+});
+</script>
+</html>

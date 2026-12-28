@@ -1,0 +1,11 @@
+# never publish: patient data, results made from it, or the secret key
+data/
+private/
+out/
+*.csv
+!rules/*.csv
+*.duckdb
+*.zip
+__pycache__/
+.venv/
+models/

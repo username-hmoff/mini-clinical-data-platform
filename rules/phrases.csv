@@ -1,0 +1,377 @@
+kind,name,phrases
+diagnosis,Viral sinusitis (disorder),sinus infection from a cold|cold with blocked sinuses|sinus pressure and stuffy nose|virus in the sinuses|sinus inflammation after a cold|facial pain from cold sinuses|sinus infection caused by virus|cold sinus congestion
+diagnosis,Body mass index 30+ - obesity (finding),obese|bmi over 30|weight problem|excess body fat|overweight obesity|heavy body weight|high bmi|obesity weight category
+diagnosis,Acute viral pharyngitis (disorder),sore throat from virus|viral sore throat|throat infection from cold|scratchy throat virus|pharynx inflammation viral|throat pain with cough|viral throat infection|sore throat with runny nose
+diagnosis,Prediabetes,borderline blood sugar|pre diabetes|high normal blood sugar|early sugar problem|blood sugar slightly high|at risk for sugar disease|elevated a1c borderline|prediabetic
+diagnosis,Anemia (disorder),low blood count|low red blood cells|tired and pale from low iron|low hemoglobin|weak tired with low blood|red cell shortage|low oxygen carrying cells
+diagnosis,Acute bronchitis (disorder),chest cold|cough with mucus chest|bronchial tube infection|chest infection cough|airway inflammation cough|chest cold with phlegm|lung tube inflammation|cough lasting weeks chest
+diagnosis,Hypertension,high blood pressure|hbp|bp high|pressure in arteries high|high bp|hypertensive|elevated blood pressure|high pressure reading|htn
+diagnosis,Chronic sinusitis (disorder),long lasting sinus problem|sinus trouble more than 12 weeks|chronic sinus infection|ongoing sinus pressure|recurring sinus inflammation|persistent sinus congestion|long term sinus issue|sinus problem that won't go away
+diagnosis,Miscarriage in first trimester,early pregnancy loss|lost baby early|miscarried|pregnancy loss before 13 weeks|early miscarriage|spontaneous abortion early|pregnancy ended early
+diagnosis,Hyperlipidemia,high cholesterol|high blood fats|raised lipids|cholesterol too high|high lipids|elevated cholesterol levels|fatty blood levels|dyslipidemia|hld
+diagnosis,Stroke,brain attack|cva|blood clot to brain|brain bleed or clot|stroke attack|brain blood supply cut|sudden face droop brain|cerebrovascular accident
+diagnosis,Osteoporosis (disorder),brittle bones|thin bones|weak bones|bone density loss|porous bones|fragile bones|bone thinning
+diagnosis,Coronary Heart Disease,heart artery narrowing|clogged heart arteries|blocked heart arteries|cad|heart blood flow problem|coronary artery disease|narrowed heart vessels
+diagnosis,Polyp of colon,bowel growth|colon growth|polyp in colon|growth in large intestine|colon polyps|benign bowel lump|intestinal growth|bowel polyp
+diagnosis,Alzheimer's disease (disorder),memory loss disease|dementia type|alzheimers|memory disease|brain shrinking memory|progressive memory loss|senile dementia|forgetful dementia
+diagnosis,Atrial Fibrillation,irregular heartbeat|afib|fluttering heart|heart rhythm irregular|quivering atria|irregular pulse|palpitations irregular|a fib|af
+diagnosis,Abnormal gait (finding),walking problem|unsteady walk|odd way of walking|gait disturbance|trouble walking normally|shuffling walk|limping gait|unsteady steps
+diagnosis,Diabetes,high sugar disease|dm|blood sugar disease|sweet urine disease|high glucose disease|type 2 sugar illness|sugar illness|type 2 diabetes|t2dm|diabetes mellitus|sugar disease
+diagnosis,Silent micro-hemorrhage of brain (disorder),tiny brain bleeds|small brain bleeds|microbleed in brain|little brain bleeding spots|brain microbleeds|tiny spots of brain bleeding|silent brain bleed|brain mri small bleed
+diagnosis,Hypertriglyceridemia (disorder),high triglycerides|triglycerides high|high blood fat triglyceride|elevated triglyceride level|high tg|raised triglycerides|triglyceride problem
+diagnosis,Metabolic syndrome X (disorder),insulin resistance cluster|syndrome x|metabolic cluster weight bp sugar|risk cluster heart diabetes|insulin resistance syndrome|belly fat group risk|metabolic risk combo|met syndrome
+diagnosis,Neoplasm of prostate,prostate tumor|growth in the prostate|prostate lump|prostate mass|male gland growth|prostate neoplasm|pca|prostate cancer growth|prostate cancer
+diagnosis,Normal pregnancy,healthy pregnancy|uncomplicated pregnancy|expecting normally|routine pregnancy|normal gestation|pregnant with no problems|healthy expecting|normal prenatal state
+diagnosis,Streptococcal sore throat (disorder),strep throat|strep infection throat|bacterial sore throat|strep|group a strep throat|throat strep bacteria|sore throat with fever bacteria
+diagnosis,Osteoarthritis of knee,knee wear and tear|bad knee arthritis|knee joint degeneration|knee cartilage loss|degenerative knee|knee arthritis|worn knee joint|oa knee
+diagnosis,Carcinoma in situ of prostate (disorder),early prostate cancer not spread|pre-cancer prostate|stage zero prostate|prostate cells abnormal but local|early stage prostate lesion|non invasive prostate cancer|cis prostate|localized abnormal prostate cells
+diagnosis,Sprain of ankle,rolled ankle|twisted ankle|ankle ligament tear|ankle injury from roll|sprained ankle|ankle twist|turned ankle|ligament sprain ankle
+diagnosis,Chronic congestive heart failure (disorder),chronic heart failure|weak pumping heart|heart pump failure|fluid backing up heart disease|chf|heart failing long term|congestive heart|poor heart pumping
+diagnosis,Fracture of forearm,broken forearm|broken arm bone|cracked forearm|forearm bone break|radius ulna break|broken lower arm|arm fracture|wrist to elbow break
+diagnosis,Pathological fracture due to osteoporosis (disorder),fracture from weak bone|bone broke from thin bones|fragility fracture|break from brittle bones|osteoporotic break|bone snapped with little force|low trauma fracture|fracture from thin bones
+diagnosis,Diabetic renal disease (disorder),sugar kidney damage|kidney damage from diabetes|diabetic kidney disease|dkd|sugar injured kidneys|nephropathy from blood sugar|kidney harm diabetic|kidney disease
+diagnosis,Impaired cognition (finding),thinking problems|confused thinking|poor mental function|cognitive decline|slow thinking|brain fog|trouble thinking clearly|mental impairment
+diagnosis,Appendicitis,inflamed appendix|belly pain lower right|appendix infection|swollen appendix|appendix pain|appendicular inflammation|stomach pain right side
+diagnosis,History of appendectomy,had appendix removed|appendix taken out past|prior appendix surgery|past appendix removal|appendix removal history|post appendix op|appendix gone surgery
+diagnosis,Recurrent rectal polyp,rectum growth comes back|repeat rectal polyp|rectal polyp returns|bowel polyp back again|polyp recurrence in rectum|returning rectum growth|rectal growth again|rectum polyp repeat
+diagnosis,Sinusitis (disorder),inflamed sinus cavities|nose and face pressure|sinus swelling|head pressure from sinuses|blocked nose facial pain|sinus infection general|sinus ache|facial sinuses swollen
+diagnosis,Chronic kidney disease stage 1 (disorder),early kidney disease|kidney damage with normal function|mild kidney damage stage one|kidney protein leak early|ckd 1|early kidney problem|kidney disease stage one|kidneys slightly damaged
+diagnosis,Acute bacterial sinusitis (disorder),bacterial sinus infection|sinus infection from bacteria|antibiotic sinus infection|sinus infection lasting ten days|bacterial sinus pain|sudden sinus infection bacteria|acute sinus bacteria|sinus infection needing antibiotic
+diagnosis,History of myocardial infarction (situation),past heart attack|prior heart attack|had heart attack before|old heart attack|previous mi|heart attack history|past cardiac attack|post heart attack history
+diagnosis,Myocardial Infarction,heart attack|mi|heart muscle death from blocked artery|cardiac attack|chest pain heart attack|coronary attack|stemi or nstemi
+diagnosis,Hyperglycemia (disorder),high blood sugar|elevated glucose|sugar spike|blood sugar too high|sugar high reading|high glucose|glucose above normal
+diagnosis,Drug overdose,took too many pills|overdose|poisoned by medicine|medication overdose|toxic dose of drug|pill overdose|drug poisoning|too much medicine taken
+diagnosis,Cardiac Arrest,heart stopped|heart stopped beating|sudden cardiac death|heart arrest|no pulse collapse|cardiac standstill|code blue heart
+diagnosis,History of cardiac arrest (situation),survived heart stop before|past heart stopping|prior heart stop|had heart stop earlier|past sudden heart arrest|previous code blue|heart arrest history|revived before
+diagnosis,Chronic intractable migraine without aura,long resistant migraine|migraines that won't respond|constant migraine resistant to treatment|intractable headache|chronic severe migraine|migraine refractory|headache without warning sign|daily migraine untreatable
+diagnosis,Chronic pain,long term pain|ongoing ache|persistent pain|constant pain|pain for months|chronic ache|long lasting pain|enduring pain
+diagnosis,Concussion with no loss of consciousness,mild head knock no blackout|head bump without passing out|mild concussion|brain shake no faint|head injury no unconsciousness|light head injury|knock to head stayed awake
+diagnosis,Impacted molars,stuck wisdom tooth|tooth stuck under gum|trapped molar|molar stuck in jaw|buried back tooth|impacted tooth|wisdom tooth not emerged|tooth unable to erupt
+diagnosis,Whiplash injury to neck,neck sprain from car crash|whiplash|neck jerk injury|crash neck strain|rear end neck injury|stiff neck after collision|cervical strain|neck soft tissue injury
+diagnosis,Fracture subluxation of wrist,wrist broken and dislocated|wrist fracture with dislocation|broken wrist joint out|wrist bone break and displaced|wrist fracture dislocation|carpal fracture subluxed|wrist injury bone out of place|displaced wrist break
+diagnosis,Pneumonia,lung infection|chest infection with fever|infected lungs|inflamed lung air sacs|chest infection cough fever|lung infection cough|walking pneumonia|pulmonary infection
+diagnosis,Monoparesis - arm (disorder),weak one arm|arm weakness on one side|single limb weakness|one arm paralyzed partially|arm paresis|partial arm paralysis|weak arm only|one arm weak
+diagnosis,Fracture of clavicle,broken collarbone|collar bone break|clavicle fracture|broken shoulder bone front|collarbone snapped|fractured clavicle|shoulder girdle break|clavicular break
+diagnosis,Numbness of face (finding),face went numb|face tingling and numb|facial numbness|numb cheek and lips|loss of face feeling|face goes numb|face numbness sensation|numb face patch
+diagnosis,Sprain of wrist,wrist twist|sprained wrist|wrist ligament injury|hurt wrist from fall|wrist strain|twisted wrist|wrist ligament tear|bad wrist sprain
+diagnosis,Localized  primary osteoarthritis of the hand,hand arthritis|finger joint wear|hand joint arthritis|arthritic hand|hand osteoarthritis|knuckle arthritis|thumb and finger arthritis|hand joint degeneration
+diagnosis,Fracture of ankle,broken ankle|ankle break|cracked ankle|ankle bone fracture|fractured ankle joint|ankle bone broke|malleolus break|ankle bone snapped
+diagnosis,Otitis media,middle ear infection|ear infection|ear ache infection|earache from infection|middle ear inflammation|kids ear infection|fluid behind eardrum|ear infection pain
+diagnosis,Suspected lung cancer (situation),possible lung cancer|lung mass maybe cancer|lung cancer concern|suspicious lung spot|cancer suspected in lungs|lung nodule worry|maybe lung tumor|lung cancer under investigation
+diagnosis,Malignant neoplasm of breast (disorder),breast cancer|cancerous breast tumor|breast tumor malignant|breast carcinoma|invasive breast cancer|malignant breast lump
+diagnosis,Neuropathy due to type 2 diabetes mellitus (disorder),nerve damage from sugar|diabetic nerve pain|numb feet from diabetes|sugar nerve damage|diabetic neuropathy|burning feet diabetes|nerve damage type 2 sugar|tingling feet diabetes
+diagnosis,History of single seizure (situation),one past seizure|had one fit before|single fit history|one past convulsion|prior single seizure|previous fit once|one epileptic event past|past single seizure
+diagnosis,Seizure disorder,seizures|fits|convulsive disorder|recurrent seizures|fitting disease|seizure condition|convulsions condition
+diagnosis,Smokes tobacco daily,daily smoker|cigarette smoker every day|regular cigarette use|smokes every day|tobacco user daily|nicotine smoker daily
+diagnosis,Non-small cell carcinoma of lung  TNM stage 1 (disorder),early lung cancer stage one|stage i lung tumor|lung cancer caught early|early stage lung tumor|localized lung cancer|nsclc early|lung cancer stage 1|small early lung tumor
+diagnosis,Non-small cell lung cancer (disorder),lung cancer most common type|nsclc|common lung cancer|lung adenocarcinoma type|lung cancer not small cell|typical lung cancer|lung cancer
+diagnosis,Tubal pregnancy,ectopic pregnancy|pregnancy in fallopian tube|tube pregnancy|ectopic in tube|pregnancy outside uterus|fallopian pregnancy|tubal ectopic|pregnancy stuck in tube
+diagnosis,Laceration of foot,cut on foot|foot gash|cut sole|deep foot cut|torn skin foot|foot wound cut|bloody foot cut|foot laceration wound
+diagnosis,Laceration of hand,cut on hand|hand gash|cut finger hand|deep hand cut|bleeding hand wound|palm cut|torn hand skin|hand wound cut
+diagnosis,Osteoarthritis of hip,hip wear and tear|hip joint arthritis|bad hip arthritis|hip cartilage loss|worn hip|hip degeneration|oa hip|hip pain from arthritis
+diagnosis,Diabetic retinopathy associated with type II diabetes mellitus (disorder),sugar eye damage|diabetes eye damage|eye vessel damage from sugar|retina damage sugar|diabetic eye disease|blood vessels eye sugar|sugar blindness risk|eye damage from high sugar
+diagnosis,Pulmonary emphysema (disorder),air sac lung damage|smoker lung damage|breathless from lung damage|copd type lung damage|destroyed lung air sacs|barrel chest lungs|lung air sacs breakdown|lung overinflation damage|copd
+diagnosis,Laceration of forearm,cut forearm|forearm gash|cut on lower arm|arm wound cut|forearm skin tear|bleeding forearm cut|arm laceration|cut on wrist to elbow
+diagnosis,Alcoholism,alcohol addiction|drink problem|alcohol dependence|heavy drinking disorder|alcohol use disorder|drinking addiction|booze dependence
+diagnosis,Facial laceration,face cut|cut on face|facial wound|cheek cut|face gash|lip or brow cut|split skin face|facial scratch deep
+diagnosis,Closed fracture of hip,broken hip not open|hip bone break closed|hip fracture no skin break|fractured hip intact skin|broken hip femur neck|hip break|closed hip break|hip snapped
+diagnosis,Laceration of thigh,cut on thigh|thigh gash|leg cut upper|thigh wound|bleeding upper leg cut|deep thigh cut|thigh skin tear|cut thigh muscle
+diagnosis,Epilepsy,brain electrical storms|repeat convulsions|recurring seizure illness|jerking spells long term|epileptic condition|convulsion disease|seizures
+diagnosis,Opioid abuse (disorder),opioid addiction|painkiller addiction|opiate misuse|heroin or pills addiction|narcotic abuse|opioid misuse|addicted to pain pills|opioid dependence use|oud
+diagnosis,Fetus with unknown complication,baby complication unknown|fetal problem unclear|unexplained baby issue|baby with unclear problem|fetus concern unknown cause|prenatal fetal issue|unidentified fetal issue|fetal complication not known
+diagnosis,Chronic obstructive bronchitis (disorder),smoker's chronic bronchitis|chronic bronchitis copd|long lasting chest cough copd|productive cough lung disease long|chronic cough mucus copd|bronchitis copd type|chronic airway mucus disease|copd bronchitis|copd
+diagnosis,Rupture of appendix,burst appendix|appendix burst|ruptured appendix|appendix tore open|appendix perforation|bursting appendix|appendix blew|emergency appendix burst
+diagnosis,First degree burn,minor burn|superficial burn|sunburn type|red burn surface|mild burn|top layer burn|skin reddening burn|first degree scald
+diagnosis,Fracture of rib,broken rib|cracked rib|rib bone break|rib fracture|fractured rib|chest wall rib break|rib snapped|ribs broken
+diagnosis,Dysarthria (finding),slurred speech|trouble speaking clearly|slurring words|speech muscle weakness|mumbled speech|difficulty articulating|garbled talk|hard to enunciate
+diagnosis,Nonproliferative diabetic retinopathy due to type 2 diabetes mellitus (disorder),early eye damage sugar|mild sugar eye damage|early retina sugar damage|background sugar eye changes|mild diabetic eye changes|early diabetic eye damage|retina early changes sugar|mild sugar retina|npdr
+diagnosis,Second degree burn,blistering burn|deep partial burn|burn with blisters|second degree scald|partial thickness burn|blister burn|moderate burn|burn with fluid blisters
+diagnosis,Metastasis from malignant tumor of prostate (disorder),prostate cancer spread|prostate cancer in bones|prostate cancer to other organs|advanced prostate cancer spread|prostate cancer secondary|cancer moved from prostate|stage 4 prostate cancer|prostate tumor spread
+diagnosis,Malignant tumor of colon,colon cancer|bowel cancer|large intestine cancer|cancer of the colon|colorectal cancer|cancerous colon growth|cancer in colon|crc
+diagnosis,Escherichia coli urinary tract infection,uti from e coli|bladder infection e coli|e. coli bladder|urine infection e coli|e coli urine bug|uti
+diagnosis,Recurrent urinary tract infection,repeat bladder infection|uti that keeps coming back|frequent uti|recurring bladder infection|repeated urine infection|uti again and again|chronic utis|bladder infections return|uti
+diagnosis,Gout,uric acid joint attack|big toe gout pain|gouty arthritis|uric acid crystals joint|gout flare|sudden joint pain red toe|hyperuricemic joint attack|podagra
+diagnosis,Overlapping malignant neoplasm of colon,colon cancer spanning sections|colon tumor overlapping area|overlapping colon cancer|cancer across colon segments|colon tumor crossing borders|overlapping bowel cancer|colon cancer multi zone|colon tumor overlap region
+diagnosis,Idiopathic atrophic hypothyroidism,underactive thyroid autoimmune|thyroid gland shrinking|low thyroid hormone idiopathic|thyroid failure autoimmune|sluggish thyroid unknown cause|thyroid atrophy|low thyroid no known cause|underactive thyroid|hypothyroidism
+diagnosis,Injury of tendon of the rotator cuff of shoulder,rotator cuff tear|shoulder tendon tear|torn shoulder tendon|rotator cuff injury|shoulder muscle tendon tear|rotator tear|shoulder cuff injury|tendon tear in shoulder
+diagnosis,Antepartum eclampsia,seizures in pregnancy|pregnancy seizures before birth|fit during pregnancy|eclamptic seizure before labor|pregnancy convulsion|high bp seizure pregnant|eclamptic attack before delivery
+diagnosis,Concussion with loss of consciousness,blackout from head hit|knocked out head injury|passed out after head hit|brain shake with unconsciousness|head hit and lost consciousness|knock out concussion|concussion with faint|head injury blackout
+diagnosis,Blighted ovum,empty pregnancy sac|anembryonic pregnancy|pregnancy with no baby|empty gestational sac|missed pregnancy no embryo|failed pregnancy early empty|ovum without embryo|empty pregnancy
+diagnosis,Familial Alzheimer's disease of early onset (disorder),inherited early dementia|young onset memory disease family|genetic early dementia|family memory loss young|early memory loss inherited|hereditary early dementia|familial dementia early|young dementia genetic
+diagnosis,Perennial allergic rhinitis with seasonal variation,year round allergy nose worse in season|allergy nose all year plus seasonal spikes|nasal allergy that flares by season|year long sneezing with seasonal flare|all year nose allergy with peaks|year round hay fever with seasonal peaks|allergic nose seasonal flares|nose allergy with seasonal flares
+diagnosis,Preeclampsia,pregnancy high blood pressure|high bp pregnancy|protein in urine pregnancy high pressure|toxemia of pregnancy|pregnancy bp rise|late pregnancy hypertension|pre eclampsia|hypertensive pregnancy
+diagnosis,Bullet wound,gunshot wound|shot by gun|gun injury|bullet injury|shot wound|gunshot|penetrating bullet injury|firearm wound
+diagnosis,Cystitis,bladder infection|painful peeing infection|bladder inflammation|burning when urinating|urinary bladder inflammation|bladder infection symptoms|urine burn infection|bladder irritation|uti
+diagnosis,Perennial allergic rhinitis,year round nasal allergy|all year allergies nose|constant allergy sneezing|dust allergy nose all year|indoor allergy nose|nasal allergy continuous|year round sneezing allergy|perennial hay fever
+diagnosis,Microalbuminuria due to type 2 diabetes mellitus (disorder),small protein in urine from sugar|early kidney leak sugar|tiny protein leak urine diabetes|early diabetic kidney urine protein|trace protein urine sugar|mild protein urine sugar|urine albumin slightly high diabetes|early kidney sign sugar
+diagnosis,Body mass index 40+ - severely obese (finding),morbid obesity|extremely obese|very high bmi|severe weight problem|bmi above 40|class 3 obesity|massive body weight
+diagnosis,Chronic kidney disease stage 2 (disorder),mild kidney disease stage two|kidney function slightly down|early kidney damage stage 2|ckd 2|mildly reduced kidneys|kidney disease mild stage 2|slight kidney decline|stage two kidney problem
+diagnosis,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),eye swelling from sugar|swollen retina sugar|macula fluid sugar eye|sugar eye swelling|retinal swelling diabetes|eye fluid diabetic|blurred center vision sugar|macular swelling sugar|dme
+diagnosis,Shock (disorder),circulatory collapse|low blood pressure crisis|body shutdown|collapse shock|shock state|severe low pressure shock|cardiovascular failure emergency
+diagnosis,Injury of medial collateral ligament of knee,medial knee ligament tear|inside knee ligament injury|mcl knee tear|knee side ligament sprain|medial ligament knee|knee sideways ligament injury|sprained knee inner|mcl injury
+diagnosis,Bleeding from anus,blood from bottom|rectal bleeding|blood when wiping|anal bleeding|blood in stool from rear|bottom bleeding|blood per rectum|bleeding from butt
+diagnosis,Concussion injury of brain,brain concussion|mild traumatic brain injury|head injury brain shake|tbi mild|concussed|post head trauma|head knock brain
+diagnosis,Primary fibromyalgia syndrome,widespread muscle pain|body wide aches|fibro|muscle pain whole body|tender points pain|diffuse muscle ache|chronic widespread pain fatigue|fibro fog pain
+diagnosis,Protracted diarrhea,long lasting diarrhea|diarrhea for weeks|persistent loose stool|chronic runny bowels|ongoing diarrhea|diarrhea over two weeks|lasting loose stools|prolonged runny poop
+diagnosis,Seasonal allergic rhinitis,hay fever|pollen allergy nose|seasonal sneezing|spring allergy nose|pollen sneezing|seasonal allergy|nasal pollen reaction|grass pollen allergy
+diagnosis,Proliferative diabetic retinopathy due to type II diabetes mellitus (disorder),advanced sugar eye disease|new vessels eye sugar|severe diabetic eye|bleeding eye sugar|advanced retina sugar damage|growing eye vessels sugar|serious diabetes eye|proliferative eye disease|pdr
+diagnosis,Atopic dermatitis,eczema|itchy skin rash|atopic eczema|skin allergy rash|itchy dry skin rash|flare skin rash|allergic skin eczema|childhood eczema|skin rash
+diagnosis,Brain damage - traumatic,brain injury from hit|head trauma brain harm|brain injured by accident|tbi|brain harm after accident|injured brain trauma|head injury damage
+diagnosis,Primary malignant neoplasm of colon,original colon cancer|first colon tumor|primary bowel cancer|colon cancer origin|primary colon cancer|cancer starting in colon|initial colon malignancy|colon cancer first site
+diagnosis,Injury of anterior cruciate ligament,torn acl|acl tear|knee ligament tear|cruciate ligament knee|acl injury|ligament torn in knee|pop knee ligament|anterior cruciate tear
+diagnosis,Major depression disorder,depression|clinical depression|major depressive episode|severe sadness disorder|mdd|depressed mood disorder|hopeless low mood|deep depression|feeling very sad
+diagnosis,Rheumatoid arthritis,autoimmune joint pain|inflammatory arthritis|ra joints|joint swelling immune|symmetric joint inflammation|immune arthritis|hand joint swelling autoimmune|rheumatoid|ra
+diagnosis,Rupture of patellar tendon,kneecap tendon tear|torn patella tendon|knee cap tendon rupture|tendon tear below kneecap|patellar tear|knee extension tendon tear|kneecap tendon snapped|patella tendon rupture
+diagnosis,Primary small cell malignant neoplasm of lung  TNM stage 1 (disorder),early fast lung cancer stage one|stage 1 sclc|sclc stage one|early aggressive lung tumor|localized fast lung tumor|early stage lung cancer rapid|caught early lung tumor|stage one lung tumor fast growing
+diagnosis,Small cell carcinoma of lung (disorder),sclc|fast growing lung cancer|small cell lung cancer|aggressive lung cancer|smoking related lung cancer small cells|oat cell cancer|lung cancer small cells|sclc cancer|lung cancer
+diagnosis,Tear of meniscus of knee,torn cartilage knee|knee cartilage tear|meniscus tear|torn knee cartilage|knee locking tear|cartilage tear knee|twisted knee cartilage|meniscal tear
+diagnosis,Childhood asthma,kids asthma|child wheezing asthma|pediatric asthma|asthma in children|wheezy kid|childhood airway asthma|asthmatic child|child breathing attacks|asthma
+diagnosis,Child attention deficit disorder,child adhd|hyperactive child|kids attention problem|adhd in kids|child focus disorder|inattentive kid|child distractibility disorder|hyperactivity child|adhd
+diagnosis,Acute allergic reaction,sudden allergy|allergic flare|severe allergic response|allergy attack|sudden hives and swelling|acute allergic episode|allergic shock reaction|quick allergy reaction
+diagnosis,Secondary malignant neoplasm of colon,colon tumor from other site|cancer moved to colon|cancer spread to colon from elsewhere|cancer that spread to the colon
+diagnosis,Acute Cholecystitis,gallbladder inflammation sudden|sudden gallbladder infection|gallbladder attack|acute gall bladder pain|gallbladder swelling|inflamed gallbladder|gall bladder inflamed
+diagnosis,Cholelithiasis,gallstones|gall stones|stones in gallbladder|gallbladder stones|gallstone disease|biliary stones|stone in gall|gallbladder stone
+diagnosis,Contact dermatitis,skin rash from touch|allergic skin rash contact|rash after touching|poison ivy rash|irritant skin rash|touching rash|skin reaction contact|contact rash
+lab,Pain severity - 0-10 verbal numeric rating [Score] - Reported,pain scale|how bad is your pain|pain rating|pain score 0 to 10|pain level number|rate your pain|pain intensity|ache severity scale
+lab,Body height,height|how tall|standing height|body length|stature|patient height|tall measurement|height in cm
+lab,Body weight,weight|how much you weigh|scale weight|body mass weight|kg weight|weigh in|patient weight
+lab,Diastolic blood pressure,bottom blood pressure number|diastolic bp|lower bp reading|resting pressure number|dbp|pressure between beats|heart relax pressure|low number of bp
+lab,Erythrocyte distribution width [Entitic volume] by Automated count,rdw sd|red cell size spread volume|rdw-sd|red cell volume spread|anisocytosis volume|rbc size width|red cell size range|cell volume variation
+lab,Erythrocytes [#/volume] in Blood by Automated count,red cell count|erythrocyte count|blood red cells number|rbc total|red blood cell number|rbc level|red cells per volume|rbc count
+lab,Heart rate,pulse|heartbeats per minute|bpm|pulse rate|heart beat rate|resting pulse|heart rate pulse count|beats per min|hr
+lab,Hemoglobin,hgb|hb|oxygen carrying protein|blood hemoglobin level|hgb level|iron protein blood|hemoglobin count|red blood protein
+lab,Leukocytes [#/volume] in Blood by Automated count,wbc|leukocyte count|white cell count|immune cell count|infection fighting cells count|wbc level|white cells|white blood total
+lab,MCH [Entitic mass] by Automated count,average hemoglobin per cell|hemoglobin per red cell|mch index|red cell hemoglobin weight|mch level|hemoglobin per cell mass|average cell hemoglobin|mch|mean corpuscular hemoglobin
+lab,MCHC [Mass/volume] by Automated count,hemoglobin concentration in cells|mchc|hemoglobin density in cell|red cell hemoglobin concentration|mchc index|cell color indicator|hemoglobin concentration per cell|mean corpuscular hemoglobin concentration
+lab,MCV [Entitic volume] by Automated count,mean cell volume|red cell size average|cell size average|mcv|average red cell volume|cell size|red cell size index|mean corpuscular volume
+lab,Platelet distribution width [Entitic volume] in Blood by Automated count,platelet size spread|pdw|platelet size variation|clot cell size spread|platelet width|platelet variation|pdw test|platelet size range
+lab,Platelet mean volume [Entitic volume] in Blood by Automated count,mpv|average platelet size|platelet average size|platelet volume|mean platelet size|platelet size average|mpv level
+lab,Platelets [#/volume] in Blood by Automated count,platelets|clotting cells count|plt|clot cells|thrombocyte count|platelet level|clotting platelet number|blood platelets
+lab,Respiratory rate,breaths per minute|breathing rate|breath rate|rr|how many breaths|respiration count|breathing speed|breath count per min
+lab,Systolic blood pressure,top blood pressure number|systolic bp|upper bp number|sbp|pressure during heartbeat|first bp number|top number bp|systolic reading
+lab,Tobacco smoking status NHIS,smoker status|do you smoke|cigarette use status|smoking history|smoking yes or no|tobacco status|smoke habit question|current smoker status
+lab,Hematocrit [Volume Fraction] of Blood by Automated count,hct|blood volume red cells percent|packed cell volume|pcv|red cell percentage blood|hematocrit percent|red cell share blood|blood cell fraction
+lab,Body mass index (BMI),body mass index|bmi|weight for height index|bmi number|body index weight height|bmi score|body fat index estimate|weight to height ratio
+lab,High density lipoprotein (HDL) cholesterol,good cholesterol|hdl|protective cholesterol|high density cholesterol|hdl level|good lipid|healthy cholesterol|hdl test
+lab,Low density lipoprotein (LDL) cholesterol,bad cholesterol|ldl|low density cholesterol|ldl level|artery cholesterol|ldl test|harmful cholesterol|lipoprotein bad
+lab,Total cholesterol,overall cholesterol|cholesterol level|total chol|cholesterol number|full cholesterol test|blood cholesterol total
+lab,Triglycerides,blood fats|trig level|fat in blood|tg level|triglyceride test|blood fat test|fasting fats
+lab,DALY,disability adjusted life years|lost healthy years|years lost to disease|burden of disease years|daly measure|disease burden metric|healthy life years lost|disability years
+lab,QALY,quality adjusted life years|quality of life years|life years weighted|health economics years|quality life metric|qaly measure|years with good quality
+lab,QOLS,quality of life scale|life quality score|wellbeing scale|qol survey|life satisfaction scale|quality of life questionnaire|life quality rating
+lab,Calcium,blood calcium|ca level|calcium test|ca blood|calcium count|calcium in blood
+lab,Carbon Dioxide,co2 blood|blood co2|co2 level|carbon dioxide level|co2 test|gas co2 blood|co2 content|carbon dioxide blood|bicarbonate
+lab,Chloride,blood chloride|cl level|chloride test|electrolyte chloride|cl electrolyte|chloride level|salt ion blood|chloride count
+lab,Creatinine in blood,kidney blood test creatinine|creatinine level|kidney waste level|kidney waste test|blood creatinine|crea|kidney filter marker|creatinine blood
+lab,Glucose in blood,blood sugar|sugar level|glucose test|fasting sugar|blood glucose|glucose level|bg|sugar count
+lab,Potassium in blood,blood potassium|k level|potassium test|potassium electrolyte|k+ level|heart electrolyte potassium|potassium count|potassium blood level
+lab,Sodium in blood,blood sodium|na level|sodium test|salt level blood|sodium electrolyte|na+ level|blood salt|sodium count
+lab,Urea Nitrogen,bun|blood urea nitrogen|urea level|kidney urea test|nitrogen waste blood|urea test|bun level|protein waste blood
+lab,Body temperature,temperature|body temp|fever reading|temp|how hot you are|thermometer reading|degrees body|fever check
+lab,Hemoglobin A1c,a1c|hba1c|three month sugar|glycated hemoglobin|sugar average test|long term sugar test|a1c level|average blood sugar months
+lab,Cause of Death [US Standard Certificate of Death],death cause|why person died|cause of death record|death reason|death certificate cause|fatal reason|mortality cause|reason for death
+lab,Estimated glomerular filtration rate (eGFR),kidney filtration rate|egfr|kidney function number|glomerular filtration|kidney efficiency test|kidney filter rate|gfr|kidney health score
+lab,Alanine aminotransferase (ALT),alt liver enzyme|alanine enzyme|sgpt|liver enzyme alt|liver test alt|alt level|liver inflammation marker|alt blood
+lab,Albumin in serum or plasma,blood albumin|albumin level|protein albumin|albumin test|liver protein albumin|albumin serum|nutrition protein blood|albumin count
+lab,Alkaline phosphatase,alp|alk phos|liver bone enzyme|alp level|alkaline phosphatase test|bone enzyme|alp blood|phosphatase enzyme
+lab,Aspartate aminotransferase (AST),sgot|aspartate enzyme|ast liver enzyme|ast level|liver heart enzyme|aspartate transaminase|ast test|liver muscle enzyme
+lab,Total protein in serum or plasma,total protein blood|protein total|blood protein count|tp level|serum protein total|protein test blood|overall protein|protein level blood
+lab,Bilirubin.total [Mass/volume] in Serum or Plasma,bilirubin level|bilirubin test|jaundice test|yellow pigment blood|bili level|bilirubin blood|liver waste yellow|tbil
+lab,Globulin in serum,globulin protein|blood globulin|immune protein blood|antibody protein|globulin level|protein globulin fraction|globulin count|serum globulin
+lab,DXA [T-score] Bone density,bone density scan|dexa scan|bone density test|dxa|t score bone|bone strength scan|osteoporosis scan|bone mineral density
+lab,Total score [MMSE],memory test score|mini mental score|mmse|cognitive screening score|mental status score|brain test score|dementia screening test|thinking test score
+lab,Electrocardiographic procedure,ekg|ecg|heart tracing|electrocardiogram|heart electrical test|ekg test|heart rhythm test|ecg procedure
+lab,Microalbumin Creatinine Ratio,acr|albumin urine ratio|microalbumin urine test|kidney urine albumin|uacr|urine albumin creatinine|early kidney urine test
+lab,Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method,hidden blood in stool|fecal occult blood|stool blood test|fit test|occult blood poop|blood in poop test|stool blood immunologic|colon screening stool test
+lab,Polyp size greatest dimension by CAP cancer protocols,polyp measurement|polyp size|how big polyp|polyp diameter|polyp size cm|largest dimension polyp|colon polyp size|growth size
+lab,Calcium [Mass/volume] in Serum or Plasma,serum calcium|plasma calcium|calcium blood sample|ca serum|calcium in serum test|serum ca measure|calcium plasma sample|lab calcium serum
+lab,Carbon dioxide  total [Moles/volume] in Serum or Plasma,total co2|serum co2|bicarbonate serum|co2 in serum|total carbon dioxide serum|bicarb level|serum bicarbonate|co2 total
+lab,Chloride [Moles/volume] in Serum or Plasma,serum chloride|plasma chloride|cl serum|chloride in serum|serum cl level|chloride serum test|serum electrolyte chloride|chloride blood sample
+lab,Creatinine in serum or plasma,serum creatinine|creatinine serum|serum kidney marker|plasma creatinine|kidney serum creatinine|cr serum|serum creat level|creatinine test serum
+lab,Glucose in serum or plasma,plasma sugar|serum sugar level|glucose serum|sugar in serum|plasma glucose|lab glucose serum|serum glucose number|serum sugar test
+lab,Potassium in serum or plasma,serum potassium|plasma potassium|k serum|potassium serum level|serum k test|potassium in serum sample|serum electrolyte potassium|plasma k
+lab,Sodium in serum or plasma,serum sodium|plasma sodium|na serum|sodium serum level|serum na test|sodium in serum sample|serum salt level|plasma na
+lab,Urea nitrogen [Mass/volume] in Serum or Plasma,serum urea|plasma urea|urea in serum|serum urea level|urea serum sample|urea plasma test|serum nitrogen waste|urea serum count|bun
+lab,Erythrocyte distribution width [Ratio] by Automated count,rdw percent|red cell width percent|rdw ratio|red cell distribution ratio|cell size spread percent|rdw cv|red cell size variation percent|rdw test percent
+lab,Ferritin [Mass/volume] in Serum or Plasma,iron storage|ferritin|stored iron|iron reserve|ferritin level|body iron stores|ferritin test|iron stock level
+lab,Iron [Mass/volume] in Serum or Plasma,blood iron|serum iron|iron level|iron test|iron in blood|fe level|iron blood sample|iron count
+lab,Iron binding capacity [Mass/volume] in Serum or Plasma,tibc|iron carrying capacity|transferrin capacity|iron binding test|iron binding capacity|transferrin iron test|iron transport capacity|iron binding measure
+lab,Iron saturation [Mass Fraction] in Serum or Plasma,transferrin saturation|tsat|iron percentage bound|iron saturation percent|iron saturation test|iron bound percent|tsat test|percent iron saturation
+lab,Magnesium [Mass/volume] in Serum or Plasma,mg level|magnesium test|blood magnesium|mineral magnesium|mg blood|magnesium level|magnesium count|magnesium serum
+lab,NT-proBNP,heart stress marker|bnp blood test|pro bnp|heart failure blood marker|heart strain test|natriuretic peptide test|bnp heart
+lab,Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method,heart muscle damage marker|hs troponin|troponin test|heart attack blood test|cardiac enzyme high sensitive|troponin level|hs-tni|heart muscle injury blood
+lab,Left ventricular Ejection fraction,ejection fraction|ef|heart pumping percentage|echo pump strength|lvef|heart squeeze percent|pump function percent|left heart ejection
+lab,Functional capacity NYHA,nyha class|heart symptom class|heart failure activity class|exercise tolerance heart class|nyha scale|heart activity limits|functional heart class
+lab,Objective assessment of cardiovascular disease NYHA,cardiac disease severity class|heart disease objective class|nyha objective|heart exam grade|objective heart class|heart severity grading|cardiovascular severity class|heart objective rating
+lab,Symptom,complaint|what is bothering you|symptom report|symptom present|patient complaint|symptom finding|problem reported
+lab,Body mass index (BMI) [Percentile] Per age and gender,child bmi percentile|bmi for age percentile|kids weight percentile|bmi centile|bmi percentile for child|growth percentile bmi|child weight ranking|bmi by age and sex
+lab,Oxygen saturation in Arterial blood,arterial oxygen|sao2|oxygen level blood gas|arterial o2 sat|blood oxygen gas|arterial oxygen percent|o2 sat arterial|oxygen saturation|blood oxygen level|spo2
+lab,Physical findings of Prostate,prostate exam|digital rectal exam prostate|prostate feel exam|dre|prostate palpation|prostate check|prostate exam finding|doctor prostate check
+lab,Prostate specific Ag [Mass/volume] in Serum or Plasma,psa|prostate antigen blood|prostate blood marker|psa level|psa test|prostate specific antigen|prostate cancer screening blood|psa number
+lab,Hematocrit [Volume Fraction] of Blood,hct level|crit blood|hct test|blood red cell share|red cell fraction|crit test|blood cell percent
+lab,Appearance of Urine,urine look|urine appearance|cloudy urine check|urine clarity look|urine looks|urine visual check|urine cloudiness|urine look test
+lab,Bilirubin.total [Mass/volume] in Urine by Test strip,urine bilirubin amount|bilirubin in pee|dipstick bilirubin level|urine bili amount|bilirubin urine quantity|urine bilirubin strip|pee bilirubin amount|urine dipstick bili
+lab,Bilirubin.total [Presence] in Urine by Test strip,bilirubin in urine yes or no|urine bili presence|dipstick bili positive|urine bilirubin check|bile pigment in urine|urine bili test|urine bili positive|pee bile check
+lab,Clarity of Urine,urine clear or cloudy|urine clarity|cloudy pee|urine transparency|clear urine check|urine looks clear|urine translucency|urine turbidity
+lab,Color of Urine,urine color|pee color|urine shade|yellow urine color|dark urine color|urine tint|urine hue|pee colour
+lab,Glucose [Mass/volume] in Urine by Test strip,sugar in urine amount|urine glucose quantity|urine sugar level|glucose urine strip amount|pee sugar amount|urine glucose strip|dipstick sugar amount|glycosuria amount
+lab,Glucose [Presence] in Urine by Test strip,sugar in urine yes no|urine sugar check|urine glucose positive|dipstick sugar present|glycosuria check|pee sugar test|urine glucose test|urine sugar positive
+lab,Hemoglobin [Presence] in Urine by Test strip,blood in urine|pee blood|urine blood check|hematuria check|urine blood strip|blood urine dipstick|red blood in pee|urine heme
+lab,Ketones [Mass/volume] in Urine by Test strip,ketone amount urine|urine ketone level|ketone quantity pee|dipstick ketone amount|acetone in urine amount|ketone strip level|pee ketone amount|ketone urine level
+lab,Ketones [Presence] in Urine by Test strip,ketones in urine yes no|urine ketone check|ketone positive urine|dipstick ketone present|acetone in pee check|urine ketone test|ketone check pee|ketosis urine test
+lab,Leukocyte esterase [Presence] in Urine by Test strip,wbc in urine|white cells in urine|urine infection marker|leukocyte esterase|le test urine|urine esterase|pee white cell check|urine infection strip
+lab,Nitrite [Presence] in Urine by Test strip,urine nitrite|nitrite test|bacteria urine nitrite|uti nitrite strip|nitrite positive urine|urine bacteria marker|nitrite dipstick|pee nitrite
+lab,Protein [Mass/volume] in Urine by Test strip,urine protein amount|protein in pee quantity|urine protein level|dipstick protein amount|proteinuria amount|urine protein number|pee protein level|urine protein quantity
+lab,Protein [Presence] in Urine by Test strip,protein in urine yes no|urine protein check|dipstick protein present|urine protein positive|protein urine screen|pee protein test|proteinuria check|urine protein strip
+lab,Specific gravity of Urine by Test strip,urine concentration|urine density|specific gravity|how concentrated urine|urine dilution|urine sg|urine weight density|kidney concentration test
+lab,pH of Urine by Test strip,urine acidity|urine ph|pee acid level|urine acidic or alkaline|urine ph strip|urine alkalinity|urine acid test|pee ph
+lab,US Guidance for biopsy of Prostate,ultrasound guided prostate biopsy|prostate biopsy ultrasound|prostate needle sample ultrasound|transrectal biopsy|prostate sample guided|prostate biopsy procedure|ultrasound prostate needle|prostate tissue sample scan
+lab,FEV1/FVC,fev1 fvc ratio|lung function ratio|spirometry ratio|airflow ratio|breathing test ratio|lung obstruction ratio|airway ratio test
+lab,American house dust mite IgE Ab in Serum,dust mite allergy blood|dust allergy blood test|house dust mite ige|mite allergy test|dust allergy antibody|indoor dust allergy test|dust mite antibody blood
+lab,Cat dander IgE Ab in Serum,cat allergy blood test|cat fur allergy test|pet allergy blood|cat dander antibody|feline allergy test|cat ige|cat hair allergy test|cat allergy antibody
+lab,Cladosporium herbarum IgE Ab in Serum,mold allergy blood|cladosporium allergy|outdoor mold allergy test|fungus allergy blood|mould antibody test|mold ige|spore allergy test|fungal allergy blood
+lab,Codfish IgE Ab in Serum,fish allergy test|cod allergy blood|seafood fish allergy|fish antibody test|cod fish ige|fish food allergy blood|white fish allergy test|fish allergy blood
+lab,Common Ragweed IgE Ab in Serum,ragweed allergy test|weed pollen blood test|ragweed antibody|hay fever weed test|ragweed ige|fall pollen allergy blood|weed allergy test|ragweed blood
+lab,Cow milk IgE Ab in Serum,milk allergy test|dairy allergy blood|cow milk antibody|milk protein allergy test|dairy ige|cow milk test|milk allergy antibody
+lab,Egg white IgE Ab in Serum,egg allergy test|egg white antibody|egg food allergy blood|egg ige|egg allergy blood|egg protein allergy|egg allergy antibody|egg test allergy
+lab,Honey bee IgE Ab in Serum,bee sting allergy test|honey bee venom allergy|bee allergy blood|insect sting allergy test|bee ige|bee venom antibody|bee antibody blood
+lab,Latex IgE Ab in Serum,latex allergy test|rubber glove allergy blood|latex antibody|latex ige|latex sensitivity test|rubber allergy blood|latex allergy blood|glove allergy test
+lab,Peanut IgE Ab in Serum,peanut allergy test|nut allergy blood|peanut antibody|peanut ige|peanut allergy blood test|groundnut allergy test|peanut sensitivity test|peanut allergy antibody
+lab,Shrimp IgE Ab in Serum,shrimp allergy test|shellfish allergy blood|prawn allergy test|shrimp antibody|shellfish ige|crustacean allergy test|shrimp allergy blood|seafood shrimp test
+lab,Soybean IgE Ab in Serum,soy allergy test|soybean allergy blood|soy antibody|soy ige|soy food allergy test|soy allergy blood|soybean antibody
+lab,Walnut IgE Ab in Serum,walnut allergy test|tree nut allergy blood|walnut antibody|walnut ige|nut allergy walnut|walnut allergy blood|walnut sensitivity|tree nut antibody
+lab,Wheat IgE Ab in Serum,wheat allergy test|grain allergy blood|wheat antibody|wheat ige|wheat allergy blood|bread allergy test|wheat sensitivity blood
+lab,White oak IgE Ab in Serum,oak pollen allergy test|oak tree allergy blood|oak allergy|spring tree pollen test|white oak antibody|tree pollen allergy blood|oak ige|oak allergy test
+lab,Abuse Status [OMAHA],abuse status screen|abuse history check|abuse screening|domestic harm status|abuse question record|safety abuse check|abuse status|harm screening
+lab,Are you covered by health insurance or some other kind of health care plan [PhenX],health insurance question|do you have health cover|insurance coverage check|health plan question|insurance status|do you have insurance|health cover yes no|coverage question
+lab,HIV status,hiv test result|hiv positive or negative|aids virus status|hiv check|hiv screen result|hiv infection status|hiv blood result
+lab,History of Hospitalizations+Outpatient visits,hospital visit history|past hospital stays|clinic visit history|healthcare usage history|hospital and clinic visits|previous admissions|visit count history|past hospital and clinic record
+lab,Housing status,where you live status|homeless or housed|housing situation|living situation|home stability|housing condition|shelter status|residence status
+lab,Sexual orientation,sexual identity|orientation question|lgbt status|orientation status|sexuality question|identity orientation
+lab,Response to cancer treatment,tumor response|how cancer responded|treatment response cancer|cancer shrinking or not|chemo response|cancer treatment result|response rate cancer|scan response treatment
+lab,Head Occipital-frontal circumference,head size|occipital frontal circumference|ofc|head measurement|skull circumference|baby head size|head round measure|head girth
+lab,Weight-for-length Per age and sex,weight for length|infant weight length ratio|baby weight for length|length weight percentile|infant growth ratio|weight per length|child weight length|baby length weight
+lab,Distant metastases.clinical [Class] Cancer,cancer spread far|distant cancer spread stage|far spread cancer class|m stage|metastasis clinical stage|cancer distant spread|far away tumor spread
+lab,Estrogen receptor Ag [Presence] in Breast cancer specimen by Immune stain,er status breast|estrogen receptor test|er positive breast|breast hormone receptor estrogen|er test breast|estrogen receptor stain|breast tumor estrogen test|er receptor breast
+lab,HER2 [Presence] in Breast cancer specimen by FISH,her2 fish test|her2 gene test|breast her2 fish|her2 amplification test|her2 gene copy|her2 fish result|her2 probe test|her2 status fish
+lab,HER2 [Presence] in Breast cancer specimen by Immune stain,her2 ihc|her2 protein stain|her2 immunohistochemistry|breast her2 stain|her2 protein test|her2 ihc score|her2 antibody stain|her2 tissue stain
+lab,Primary tumor.clinical [Class] Cancer,t stage|tumor size stage|original tumor stage|t class cancer|tumor clinical class|tumor extent stage|primary cancer size stage
+lab,Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune stain,pr status breast|progesterone receptor test|pr positive breast|breast progesterone test|pr receptor breast|progesterone stain breast|breast hormone progesterone|progesterone receptor stain
+lab,Regional lymph nodes.clinical [Class] Cancer,n stage|lymph node stage|nearby node cancer stage|lymph node involvement stage|node stage cancer|lymph spread stage|regional node class|lymph node clinical stage
+lab,Size.maximum dimension in Tumor,tumor size|tumor diameter|lump size measure|tumor largest size|tumor measurement|cancer size|tumor length|mass size
+lab,Stage group.clinical Cancer,overall cancer stage|cancer stage group|stage 1 to 4|cancer stage number|tnm stage group|overall stage|cancer stage summary|clinical stage group
+lab,Treatment status Cancer,in treatment for cancer|cancer therapy status|on cancer treatment|cancer care state|ongoing cancer treatment|cancer treatment active
+lab,Site of distant metastasis in Breast tumor,where breast cancer spread|breast cancer spread site|bone liver lung spread breast|breast cancer metastasis location|breast cancer spread organs|far breast cancer spread site|breast tumor spread location|breast cancer distant site
+lab,Weight difference [Mass difference] --pre dialysis - post dialysis,dialysis weight loss|fluid removed dialysis|weight change dialysis|weight before after dialysis|dialysis fluid removal|dialysis weight drop|ultrafiltration weight
+lab,Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain,er and pr stain|hormone receptor both tissue|er pr tissue test|estrogen progesterone receptor tissue|hormone receptor stain|er pr status|hormone receptor positive tissue|er pr positive tissue
+lab,Lymph nodes with isolated tumor cells [#] in Cancer specimen by Light microscopy,isolated tumor cells node|itc nodes|tiny cancer cells lymph node|node isolated cancer cells|lymph node cancer cell clusters|itc count|lymph node tumor cell count
+lab,Lymph nodes with macrometastases [#] in Cancer specimen by Light microscopy,large cancer lymph node spread|lymph node macro spread|macrometastasis nodes|big cancer deposit node|lymph node tumor large|node macrometastasis count|lymph node cancer large spread|lymph macro count
+lab,Lymph nodes with micrometastases [#] in Cancer specimen by Light microscopy,small cancer lymph node spread|micrometastasis node|lymph node small cancer deposit|micro cancer node count|node micro spread|lymph node tiny cancer|micrometastatic nodes|lymph small tumor count
+lab,Anion Gap,ag blood|gap in electrolytes|electrolyte gap|anion gap test|acid gap blood|gap ions|anion gap level
+lab,MCV,mcv value|cell volume average|average red size|mcv level|red cell volume lab|cell size index lab|mcv reading|cell volume lab
+lab,Physical findings of Abdomen by Palpation,belly exam|abdomen feel exam|stomach palpation|belly press exam|abdominal exam|tummy check|pressing the belly|abdominal palpation
+lab,Platelet Count,clot cell number|platelet total|plt total|platelet tally|clotting cell tally|blood clot cell count|platelet quantity|plt quantity
+lab,RBC Distribution Width,rbc size spread|red cell width test|cell size variation test|rdw value|rbc distribution|red cell variation index|rdw lab|cell width spread
+lab,Red Blood Cell,red cells|rbc|red blood cells|erythrocytes|red cell|red blood cell test|oxygen cells blood
+lab,Total Bilirubin (Elevated),high bilirubin|raised bilirubin|bilirubin too high|jaundice high level|bilirubin elevated|high bili|bilirubin above normal|yellow skin bilirubin high|hyperbilirubinemia
+lab,White Blood Cell (Elevated),high white count|elevated wbc|raised white cells|wbc high|white count high|infection white cells high|high wbc|leukocytosis count
+drug,acetaminophen,tylenol|paracetamol|pain reliever fever reducer|apap|headache pill otc|fever medicine|non nsaid pain relief|tylenol extra strength
+drug,simvastatin,zocor|older statin|lower ldl zocor|cholesterol medicine|zocor tablet|heart cholesterol drug|zocor pill
+drug,naproxen,aleve|anaprox|nsaid pain pill|anti inflammatory pain relief|naprosyn|joint pain nsaid|arthritis pain pill|long acting nsaid
+drug,amlodipine,norvasc|calcium channel blocker bp|blood pressure pill calcium|bp lowering channel blocker|norvasc pill|angina bp medicine|bp tablet calcium type|heart pressure drug
+drug,lisinopril,prinivil|zestril|angiotensin converting enzyme pill|bp pill ace type|high bp tablet once daily|heart failure bp pill|ace blocker bp|blood pressure lowering ace drug|ace inhibitor
+drug,amoxicillin,amoxil|amox|common antibiotic|ear infection antibiotic|amoxil capsule|sinus antibiotic|beta lactam for ear infection|common ear antibiotic|augmentin
+drug,clavulanate,augmentin partner|clavulanic acid|clav|augmentin ingredient|beta lactamase blocker for augmentin|clav antibiotic booster|clav acid|augmentin|clavulin
+drug,clopidogrel,plavix|antiplatelet pill|blood thinner plavix|stent clot prevention|anti clot tablet|plavix tablet|platelet blocker pill|clot prevention after stent
+drug,ibuprofen,advil|motrin|brufen|fever reducer nsaid|otc anti inflammatory|cramp pain pill|ibu|pain and fever otc
+drug,nitroglycerin,nitro|nitrostat|angina spray|chest pain tablet under tongue|nitrate for angina|heart chest pain pill|gtn|nitroglycerin patch
+drug,hydrochlorothiazide,hctz|thiazide water pill|hydrochlorothiazide tablet|bp fluid pill|hydrodiuril|thiazide diuretic bp|thiazide pill|microzide
+drug,digoxin,lanoxin|heart rate slowing pill|digitalis|heart failure digoxin|cardiac glycoside|lanoxin tablet|atrial rate control pill
+drug,warfarin,coumadin|blood thinner pill|anticoagulant warfarin|inr monitored pill|jantoven|coumadin tablet|clot preventing pill|oral anticoagulant pill
+drug,verapamil,calan|verelan|rhythm slowing calcium pill|heart rate control drug|arrhythmia pill slow heart|calan sr|slow fast heart rhythm|angina heart rate pill
+drug,alteplase,activase|tpa|clot busting drug|stroke clot buster|thrombolytic|heart attack clot dissolver|cathflo|clot dissolving iv
+drug,oxycodone,oxycontin|percocet|roxicodone|opioid painkiller|oxy|narcotic pain pill|oxycodone tablet|oxy pill
+drug,dextromethorphan,robitussin dm|cough suppressant|dxm|delsym|cough syrup ingredient|dry cough medicine|dextro cough|cough syrup dm
+drug,doxylamine,unisom|sleep aid antihistamine|nighttime sleep aid|sleep pill otc|diclegis|morning sickness pill|pregnancy nausea pill|sleeping pill otc
+drug,calcium carbonate,tums|antacid calcium|calcium supplement|heartburn chew|os cal|bone calcium pill|calcium tablet|calcium chew
+drug,cholecalciferol,vitamin d3|vit d|sunshine vitamin|d3 supplement|vitamin d pill|bone vitamin d|vitamin d tablet|vitamin d drops
+drug,vitamin k,phytonadione|vit k|vitamin k shot|k1 vitamin|newborn vitamin k|clotting vitamin|vitamin k injection|vitamin k supplement
+drug,alendronic acid,fosamax|bisphosphonate|osteoporosis pill|fosamax tablet|bone strengthening drug|weekly bone pill|alendronate
+drug,docetaxel,taxotere|breast cancer chemo drug|prostate cancer chemo|docetaxel infusion|taxol relative chemo|chemo iv docetaxel type|chemo for prostate|taxotere infusion|chemo drug
+drug,leuprolide,lupron|prostate cancer hormone shot|gnrh agonist|hormone therapy prostate shot|lupron depot|testosterone blocking shot|fertility hormone shot|androgen suppression injection
+drug,furosemide,lasix|strong water pill|loop diuretic|fluid pill for swelling|edema fluid drug|lasix tablet|ankle swelling pill|furosemide pill
+drug,penicillin v,pen vk|penicillin vk|oral penicillin|strep penicillin|v-cillin|pen v potassium|pill penicillin for strep|old penicillin tablet
+drug,hydrocodone,vicodin|norco|lortab|hydrocodone opioid|hydrocodone tablet|narcotic cough or pain|hydrocodone painkiller|hysingla
+drug,ethinyl estradiol,estrogen in birth control|ee|combined pill estrogen|birth control hormone|estrogen contraceptive|contraceptive estrogen|birth control estrogen part|oestrogen pill part
+drug,fluticasone,flonase|flovent|advair|nasal steroid spray|inhaled steroid|fluticasone spray|nose spray steroid|asthma steroid inhaler
+drug,meperidine,demerol|pethidine|opioid for shivering|meperidine injection|narcotic injection|demerol opioid|pain opioid strong|opioid shivering drug
+drug,galantamine,razadyne|galantamine memory pill|dementia memory tablet|plant derived memory drug|razadyne er|mild memory loss pill|nicotinic memory pill|memory medicine tablet
+drug,levonorgestrel,plan b|morning after pill|levonorgestrel iud|mirena|emergency contraception|birth control hormone|skyla|lng contraceptive
+drug,insulin isophane,nph|humulin n|novolin n|intermediate insulin|cloudy insulin shot|nph shot|bedtime insulin
+drug,insulin regular,short acting insulin|humulin r|novolin r|mealtime insulin|clear insulin|bolus insulin regular
+drug,norethindrone,aygestin|progestin only pill|norethindrone pill|mini pill|camila|progestin birth control|micronor|progestin contraceptive
+drug,vitamin b12,cobalamin|b12 shot|cyanocobalamin|b12 supplement|energy vitamin b12|pernicious anemia shot|b12 injection|vitamin b12 tablets
+drug,metformin,glucophage|diabetes pill first line|metformin tablet|biguanide|type 2 sugar pill|glucophage xr|sugar lowering pill|glycemic pill metformin
+drug,memantine,namenda|memory drug nmda|moderate to severe dementia pill|nmda antagonist|namenda xr|dementia pill nmda|memory pill severe|nmda memory medicine
+drug,ferrous sulfate,iron pill|iron supplement|ferrous iron tablet|feosol|iron tablet for anemia|oral iron|iron for low blood|slow iron tablet
+drug,donepezil,aricept|cholinesterase inhibitor alzheimer|donepezil tablet|aricept pill|dementia memory tablet|alzheimer's pill donepezil|mild to moderate dementia pill|memory cholinesterase drug
+drug,salmeterol,serevent|long acting bronchodilator|advair ingredient|laba inhaler|asthma inhaler long acting|salmeterol inhaler|copd inhaler long acting|twice daily asthma inhaler
+drug,carvedilol,coreg|beta blocker heart failure|beta blocker for heart|bp beta blocker|coreg cr|heart failure bp pill|beta blocker pill|carvedilol tablet
+drug,leucovorin,folinic acid|rescue for chemo|wellcovorin|folinic|methotrexate rescue|leucovorin calcium|chemo rescue vitamin|folate rescue drug
+drug,oxaliplatin,eloxatin|colon cancer chemo|platinum chemo|oxaliplatin iv|colorectal chemo drug|eloxatin infusion|platinum drug colon|bowel cancer chemotherapy
+drug,captopril,capoten|quick acting ace blocker|capoten tablet|old ace bp pill|bp pill ace short acting|captopril tablet|bp ace post heart attack|ace inhibitor short acting|ace inhibitor
+drug,medroxyprogesterone,depo provera|provera|progestin shot|depo shot birth control|depo medroxyprogesterone injection|progestin injection|hormone shot contraception|provera tablet
+drug,etonogestrel,nexplanon|implant birth control|contraceptive implant arm|arm implant contraceptive|implanon|etonogestrel implant|birth control rod|progestin implant|nuvaring
+drug,epinephrine,adrenaline|epipen|auvi-q|emergency allergy shot|anaphylaxis shot|adrenalin|epi pen
+drug,cisplatin,platinol|platinum chemo|chemo for testicular cancer|cisplatin infusion|bladder cancer chemo|platinum iv chemo|kidney toxic chemo|cis chemo|chemo drug
+drug,paclitaxel,taxol|abraxane|taxane chemo|chemo for breast ovarian|paclitaxel infusion|taxol chemo|lung cancer chemo taxane|chemotherapy taxol|chemo drug
+drug,aspirin,asa|bayer|ecotrin|low dose aspirin heart|aspirin tablet|pain pill aspirin|blood thinner aspirin|baby aspirin
+drug,losartan,cozaar|hyzaar|bp pill losartan|cozaar tablet|kidney protecting bp pill|bp pill for stroke risk|losartan bp tablet|cozaar bp pill|arb
+drug,nicotine,nicorette|nicoderm|nicotine patch|quit smoking aid|nicotine gum|smoking cessation|nicotine replacement|stop smoking help
+drug,atorvastatin,lipitor|statin cholesterol pill|lipitor tablet|high intensity statin|cholesterol lowering pill|statin for heart|cholesterol statin|lipitor statin
+drug,norgestimate,ortho tri cyclen|birth control progestin|ortho-cyclen|contraceptive progestin|norgestimate pill|three phase birth control|tri-cyclen|contraceptive hormone pill
+drug,albuterol,proair|ventolin|rescue inhaler|short acting bronchodilator|albuterol inhaler|asthma rescue puff|salbutamol|proventil
+drug,dienogest,visanne|dienogest pill|endometriosis pill|progestin for endometriosis|dienogest tablet|endometriosis hormone pill|natazia component
+drug,estradiol valerate,delestrogen|estrogen pill|menopause estrogen|estradiol valerate injection|hot flash estrogen|hormone replacement estrogen|estrogen replacement shot|estradiol hormone therapy
+drug,hydrocortisone,cortef|cortisol steroid|hydrocortisone cream|hydrocortisone tablet|anti itch steroid cream|hc cream|steroid for adrenal|cortisol replacement
+drug,drospirenone,yasmin|yaz|birth control with drospirenone|drospirenone pill|acne birth control|drospirenone estrogen pill|contraceptive yasmin
+drug,nitrofurantoin,macrobid|macrodantin|uti antibiotic|bladder antibiotic|uti pill antibiotic|urine infection antibiotic|nitrofurantoin capsule|uti antibiotic capsule
+drug,phenazopyridine,pyridium|urinary pain relief|bladder pain reliever|urine pain pill|azo|urinary analgesic|burning urine relief|pyridium tab
+drug,diphenhydramine,benadryl|diphen|sedating antihistamine|sleepy itch pill|itch relief pill|benadryl tablet|sleep aid antihistamine|allergic reaction pill benadryl
+drug,atropine,atropen|anticholinergic drop|eye dilation drop|pupil dilating|atropine sulfate|heart rate increase drug|drug for slow heart rate
+drug,amiodarone,cordarone|pacerone|heart rhythm antiarrhythmic|antiarrhythmic pill|afib medication|nexterone|irregular heart medicine|amiodarone tablet
+drug,sertraline,zoloft|ssri antidepressant|zoloft tablet|sad mood pill|anxiety ssri|sertraline tablet|panic disorder pill
+drug,mestranol,enovid|old combined birth control estrogen|estrogen pill from old days|early birth control estrogen|synthetic estrogen contraceptive|oral contraceptive estrogen old|early combined oral contraceptive|first estrogen pill birth control
+drug,levothyroxine,synthroid|levoxyl|thyroid hormone pill|underactive thyroid pill|thyroid replacement|unithroid|t4 replacement|levothyroxine tablet
+drug,sacubitril,entresto|arni heart pill|neprilysin inhibitor|new heart failure pill|heart failure combo tablet|entresto tablet|neprilysin blocker|heart failure modern pill
+drug,valsartan,diovan|arb bp pill|diovan tablet|valsartan bp tablet|heart failure arb pill|bp pill once daily arb|arb heart pill|angiotensin receptor pill|arb|entresto
+drug,tacrine,cognex|early alzheimer pill old|first alzheimer drug|cholinesterase old|cognex tablet|liver toxic memory pill|alzheimer old pill|memory drug liver toxic
+drug,chlorpheniramine,chlor trimeton|chlorpheniramine maleate|cold antihistamine|allergy pill older|sneezing pill cold|chlor-trimeton|nasal allergy antihistamine|runny nose pill
+drug,norelgestromin,ortho evra patch|birth control patch|contraceptive patch|weekly birth control patch|evra|patch contraceptive|hormone patch birth control|skin patch contraception
+drug,diazepam,valium|benzodiazepine anxiety|muscle relaxant benzo|valium tablet|anxiety pill benzo|seizure rescue benzo|sedative anxiety tablet|benzo calm pill
+drug,norethynodrel,early progestin contraceptive|early oral birth control progestin|progestin contraceptive vintage|progestin tablet old contraceptive|first oral contraceptive progestin|enovid
+drug,carbamazepine,tegretol|epilepsy seizure pill|anticonvulsant|tegretol xr|nerve pain seizure drug|carbatrol|anti seizure pill|trigeminal nerve pain pill
+drug,allopurinol,zyloprim|uric acid lowering pill|xanthine oxidase inhibitor|prevent gout flare drug|uric acid tablet|zyloprim tablet|daily uric acid pill|uric acid drug long term
+drug,clonazepam,klonopin|benzo for seizures|panic disorder pill benzo|clonazepam tablet|klonopin wafer|seizure benzo|anxiety benzo
+drug,cefuroxime,ceftin|second generation cephalosporin|cephalosporin antibiotic|ceftin tablet|cefuroxime axetil|cephalosporin pill|lyme antibiotic|ceftin antibiotic
+drug,loratadine,claritin|non drowsy antihistamine|allergy pill non drowsy|claritin tablet|loratadine tablet|daytime allergy pill|non sedating allergy pill|claritin d
+drug,fexofenadine,allegra|allegra allergy|fexofenadine tablet|hives antihistamine|fast allergy relief pill|seasonal allergy tablet|allegra d|hay fever tablet non sleepy
+drug,tamoxifen,nolvadex|anti estrogen breast cancer|soltamox|selective estrogen receptor modulator|tamoxifen tablet|estrogen blocker breast|hormone blocker breast cancer|breast cancer hormone pill
+drug,epoetin alfa,epogen|procrit|retacrit|erythropoiesis stimulating|epo injection|anemia shot|red blood cell booster|epo shot
+drug,astemizole,hismanal|old antihistamine heart risk|antihistamine withdrawn|astemizole tablet|old allergy drug heart|withdrawn allergy pill|hismanal tablet|withdrawn antihistamine
+drug,etoposide,vp-16|etopophos|chemo for lung and testicular|topoisomerase inhibitor|etoposide infusion|chemo etoposide|vepesid|small cell lung chemo
+drug,fluoxetine,prozac|sarafem|ssri weekly|prozac capsule|depression ssri once daily|fluoxetine tablet|prozac antidepressant|mood pill ssri
+drug,duloxetine,cymbalta|snri|cymbalta capsule|nerve pain antidepressant|snri pill|serotonin norepinephrine reuptake pill|cymbalta for back pain|nerve pain snri
+drug,milnacipran,savella|fibromyalgia pill|snri fibro|savella tablet|fibro pain medicine|milnacipran tablet|snri fibromyalgia|fibromyalgia treatment pill
+drug,prednisone,deltasone|rayos|corticosteroid pill|steroid tablet|prednisone tablet|anti inflammatory steroid pill|oral steroid|pred
+drug,pregabalin,lyrica|nerve pain pill|anticonvulsant for nerve pain|lyrica capsule|neuropathic pain pill|pregabalin capsule|fibromyalgia nerve pill|lyrica nerve
+drug,colchicine,colcrys|mitigare|gout flare colchicine|colchicine tablet|gout attack drug|familial mediterranean fever pill|gout medicine old|colchicine for gout
+drug,abemaciclib,verzenio|cdk4/6 inhibitor|targeted breast cancer pill|verzenio tablet|cdk inhibitor breast|targeted breast cancer kinase|cdk4 6 pill|breast cancer kinase pill
+drug,heparin,heparin injection|anticoagulant shot|blood thinner injection|heparin iv|blood thinner shot
+drug,morphine,ms contin|morphine sulfate|strong opioid pain|morphine iv|kadian|roxanol|opiate for pain|narcotic morphine
+drug,ondansetron,zofran|nausea medicine|anti nausea|zofran odt|ondansetron tablet|vomiting pill|chemo nausea pill|5ht3 antagonist
+drug,piperacillin,zosyn|hospital iv antibiotic|broad penicillin iv antibiotic|zosyn infusion|serious infection iv antibiotic|hospital antibiotic penicillin type|zosyn antibiotic|iv penicillin combo
+drug,propofol,diprivan|anesthesia drug iv|sedation for surgery|general anesthetic iv|diprivan infusion|sedative for procedures|anesthesia propofol type
+drug,rocuronium,zemuron|muscle relaxant for intubation|neuromuscular blocker|paralytic|zemuron injection|paralysis drug for surgery|rapid paralytic|muscle paralysis anesthesia drug
+drug,sodium chloride,saline|salt water|normal saline|iv saline|salt solution|nacl|saline drip|salt iv
+drug,tazobactam,beta lactamase inhibitor combo|zosyn partner|tazo|enzyme blocker antibiotic partner|tazobactam piece|antibiotic enzyme blocker|combo antibiotic enzyme blocker|zosyn

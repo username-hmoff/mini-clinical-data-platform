@@ -1,0 +1,2 @@
+# optional: only find.py uses this. Everything else works without it.
+fastembed==0.10.0

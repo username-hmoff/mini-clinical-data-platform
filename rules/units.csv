@@ -1,0 +1,20 @@
+code,from_unit,low,high,factor,offset,decimals,to_unit,why
+*,null,,,1,0,,,The word null means blank
+*,[iU]/L,,,1,0,,U/L,[iU]/L is another spelling of U/L
+*,IU/L,,,1,0,,U/L,IU/L is another spelling of U/L
+*,K/uL,,,1,0,,10*3/uL,K/uL is another spelling of 10*3/uL
+*,ng/dl,,,1,0,,ng/dL,ng/dl is another spelling of ng/dL
+2885-2,g/dL,30,150,0.1,0,2,g/dL,Total protein of 30 to 150 can only be g/L so the label is wrong. Divide by 10
+2885-2,g/L,30,150,0.1,0,2,g/dL,g/L to g/dL. Divide by 10
+10834-0,g/L,1,9.99,1,0,,g/dL,Globulin of 1 to 10 can only be g/dL so only the label is wrong
+10834-0,g/L,10,80,0.1,0,2,g/dL,g/L to g/dL. Divide by 10
+33914-3,mL/min,,,1,0,,mL/min/{1.73_m2},The test itself is defined per 1.73 m2. The label was shortened
+4548-4,mmol/mol,10,200,0.09148,2.152,1,%,NGSP master equation. Reported to one decimal
+2339-0,mmol/L,0.5,140,18.02,0,1,mg/dL,Glucose mmol/L to mg/dL
+2345-7,mmol/L,0.5,140,18.02,0,1,mg/dL,Glucose mmol/L to mg/dL
+38483-4,umol/L,10,5000,0.011312,0,2,mg/dL,Creatinine umol/L to mg/dL. Divide by 88.4
+2160-0,umol/L,10,5000,0.011312,0,2,mg/dL,Creatinine umol/L to mg/dL. Divide by 88.4
+2093-3,mmol/L,0.5,40,38.61,0,1,mg/dL,Cholesterol mmol/L to mg/dL. Divide by 0.0259
+2085-9,mmol/L,0.02,10,38.61,0,1,mg/dL,Cholesterol mmol/L to mg/dL. Divide by 0.0259
+18262-6,mmol/L,0.1,40,38.61,0,1,mg/dL,Cholesterol mmol/L to mg/dL. Divide by 0.0259
+2571-8,mmol/L,0.1,120,88.5,0,1,mg/dL,Triglycerides mmol/L to mg/dL. Divide by 0.0113

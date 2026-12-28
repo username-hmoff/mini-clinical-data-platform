@@ -1,0 +1,2559 @@
+kind,name,phrases
+diagnosis,a1c,glycohemoglobin|hba1c|hemoglobin a1c test
+diagnosis,abdominal pain,bellyache
+diagnosis,abortion,induced abortion
+diagnosis,acne,pimples|zits
+diagnosis,acoustic neuroma,acoustic neurilemmoma|acoustic neurinoma|auditory tumor|vestibular schwannoma
+diagnosis,acute bronchitis,chest cold
+diagnosis,acute flaccid myelitis,afm
+diagnosis,acute lymphocytic leukemia,all|acute lymphoblastic leukemia
+diagnosis,acute myeloid leukemia,aml|anll|acute myelogenous leukemia
+diagnosis,addison disease,adrenocortical hypofunction|hypocortisolism|primary adrenal insufficiency
+diagnosis,adhesions,abdominal adhesions
+diagnosis,after surgery,postoperative care|recovery from surgery
+diagnosis,alcohol,drinking
+diagnosis,alcohol use disorder (aud),alcohol abuse|alcohol dependence|alcoholism
+diagnosis,alcohol use disorder (aud) treatment,alcohol abuse treatment|alcoholism treatment
+diagnosis,allergy,hypersensitivity
+diagnosis,alpha-1 antitrypsin deficiency,aatd|alpha-1|inherited emphysema
+diagnosis,alzheimer's disease,ad
+diagnosis,amblyopia,lazy eye
+diagnosis,amyotrophic lateral sclerosis,als|lou gehrig's disease
+diagnosis,anabolic steroids,anabolic-androgenic steroids
+diagnosis,anal disorders,anorectal diseases
+diagnosis,anaphylaxis,anaphylactic shock
+diagnosis,anemia,iron poor blood
+diagnosis,angina,angina pectoris
+diagnosis,angioplasty,balloon angioplasty|coronary angioplasty|percutaneous coronary intervention (pci)
+diagnosis,animal bites,cat bites|dog bites
+diagnosis,animal diseases and your health,zoonoses
+diagnosis,ankylosing spondylitis,rheumatoid spondylitis
+diagnosis,antidepressants,depression medicines
+diagnosis,arrhythmia,irregular heartbeat
+diagnosis,arteriovenous malformations,avm
+diagnosis,arthritis,joint inflammation
+diagnosis,assisted living,residential care
+diagnosis,assisted reproductive technology,art|ivf|in vitro fertilization
+diagnosis,assistive devices,assistive technology
+diagnosis,asthma in children,childhood asthma|pediatric asthma
+diagnosis,atherosclerosis,arteriosclerosis
+diagnosis,athlete's foot,tinea pedis
+diagnosis,atrial fibrillation,af|afib
+diagnosis,attention deficit hyperactivity disorder,adhd
+diagnosis,autism spectrum disorder,asd|pervasive developmental disorder (pdd)
+diagnosis,autonomic nervous system disorders,dysautonomia
+diagnosis,back pain,backache|lumbago
+diagnosis,bad breath,halitosis
+diagnosis,behcet's syndrome,behcet's disease
+diagnosis,benign tumors,benign neoplasms|noncancerous tumors
+diagnosis,bereavement,grief
+diagnosis,bile duct cancer,cholangiocarcinoma
+diagnosis,bipolar disorder,manic depression|manic-depressive illness
+diagnosis,bird flu,avian flu|avian influenza|h5n1|h7n9
+diagnosis,birth control,contraception
+diagnosis,birthmarks,congenital nevus
+diagnosis,bleeding,hematoma|hemorrhage
+diagnosis,bleeding disorders,clotting disorders
+diagnosis,blisters,bulla|vesicle
+diagnosis,blood clots,hypercoagulability
+diagnosis,blood count tests,cbc|complete blood count|hematologic tests
+diagnosis,blood disorders,hematologic diseases
+diagnosis,blood glucose,blood sugar
+diagnosis,blood pressure medicines,antihypertensive medicines|high blood pressure medicines
+diagnosis,blood thinners,anti-platelet drugs|anticoagulants
+diagnosis,bone density,bmd|bone mass|bone mineral density
+diagnosis,botox,botulinum toxin injections
+diagnosis,bowel incontinence,encopresis|fecal incontinence|stool soiling
+diagnosis,bowel movement,bm|feces|poop|stool
+diagnosis,brain aneurysm,berry aneurysm|cerebral aneurysm|intracranial aneurysm
+diagnosis,brain malformations,cephalic disorders
+diagnosis,breastfeeding,lactation|nursing
+diagnosis,breathing problems,dyspnea|shortness of breath
+diagnosis,bruises,contusions|ecchymoses
+diagnosis,c. diff infections,clostridioides difficile infections|clostridium difficile infections|clostridium enterocolitis|pseudomembranous colitis
+diagnosis,cancer,carcinoma|malignancy|neoplasms|tumor
+diagnosis,canker sores,aphthous ulcers
+diagnosis,cannabis,blunt|bud|dope|ganja|grass|hash|joint|marijuana|mary jane|pot|reefer|weed
+diagnosis,carbohydrates,carbs
+diagnosis,carbon monoxide poisoning,co poisoning
+diagnosis,cardiomyopathy,arrhythmogenic right ventricular cardiomyopathy|dilated cardiomyopathy|hypertrophic cardiomyopathy|myocardiopathy|restrictive cardiomyopathy
+diagnosis,caregiver health,caring for the caregiver
+diagnosis,carpal tunnel syndrome,median nerve entrapment
+diagnosis,cat scratch disease,csd|cat scratch fever
+diagnosis,celiac disease,celiac sprue|gluten-sensitive enteropathy|nontropical sprue
+diagnosis,cerebral palsy,cp
+diagnosis,cesarean delivery,c-section|cesarean section
+diagnosis,chagas disease,american trypanosomiasis|south american trypanosomiasis
+diagnosis,charcot-marie-tooth disease,hereditary motor and sensory neuropathy|peroneal muscular atrophy
+diagnosis,chiari malformation,arnold-chiari malformation
+diagnosis,chickenpox,varicella
+diagnosis,child behavior disorders,conduct disorders
+diagnosis,childhood vaccines,shots
+diagnosis,cholesterol,hypercholesterolemia|hyperlipidemia|hyperlipoproteinemia
+diagnosis,chronic kidney disease,ckd
+diagnosis,chronic lymphocytic leukemia,cll
+diagnosis,chronic myeloid leukemia,cml|chronic granulocytic leukemia|chronic myelogenous leukemia
+diagnosis,club drugs,party drugs
+diagnosis,cocaine,blow|coca|coke|crack|flake|snow|soda cot
+diagnosis,cold sores,fever blisters|oral herpes
+diagnosis,colonic diseases,large intestine diseases
+diagnosis,colonic polyps,colon polyps|colorectal polyps
+diagnosis,colorectal cancer,colon cancer|rectal cancer
+diagnosis,complementary and integrative medicine,cam
+diagnosis,complex regional pain syndrome,crps|causalgia|reflex sympathetic dystrophy
+diagnosis,compulsive gambling,gambling addiction
+diagnosis,concussion,brain concussion
+diagnosis,copd,chronic obstructive pulmonary disease
+diagnosis,coronary artery bypass surgery,bypass surgery|cabg|coronary artery bypass graft
+diagnosis,coronary artery disease,cad|coronary arteriosclerosis|coronary atherosclerosis|coronary heart disease
+diagnosis,cosmetics,makeup
+diagnosis,covid-19 (coronavirus disease 2019),covid-19|coronavirus
+diagnosis,covid-19 testing,covid-19 antibody test|covid-19 viral test|sars-cov-2 testing
+diagnosis,cpr,cardiopulmonary resuscitation
+diagnosis,creutzfeldt-jakob disease,cjd
+diagnosis,critical care,icu|intensive care
+diagnosis,crohn's disease,regional enteritis|regional ileitis
+diagnosis,croup,spasmodic croup|viral croup
+diagnosis,cryptosporidiosis,crypto
+diagnosis,ct scans,cat scan
+diagnosis,cushing syndrome,hypercortisolism
+diagnosis,cystic fibrosis,cf
+diagnosis,cytomegalovirus infections,cmv
+diagnosis,"dandruff, cradle cap, and other scalp conditions",seborrhea|seborrheic dermatitis
+diagnosis,dash eating plan,dash diet|dietary approaches to stop hypertension
+diagnosis,deep vein thrombosis,dvt
+diagnosis,degenerative nerve diseases,neurodegenerative diseases
+diagnosis,dementia,senility
+diagnosis,dengue,break-bone fever|dengue fever
+diagnosis,dental health,oral health|oral hygiene
+diagnosis,dentures,false teeth
+diagnosis,depression,clinical depression|dysthymic disorder|major depressive disorder|unipolar depression
+diagnosis,diabetes,dm|diabetes mellitus
+diagnosis,diabetes and kidney disease,diabetic kidney problems|diabetic nephropathy
+diagnosis,diabetes and pregnancy,gestational diabetes
+diagnosis,diabetes complications,diabetic complications
+diagnosis,diabetes insipidus,di
+diagnosis,diabetes type 1,insulin-dependent diabetes|juvenile diabetes|type i diabetes
+diagnosis,diabetes type 2,type 2 diabetes
+diagnosis,diabetic diet,diabetic meal plan
+diagnosis,diabetic eye problems,diabetic retinopathy
+diagnosis,diabetic nerve problems,diabetic neuropathy
+diagnosis,diagnostic imaging,imaging
+diagnosis,dialysis,renal dialysis
+diagnosis,diarrhea,dysentery|the runs
+diagnosis,dietary fats,lipids|monounsaturated fat|polyunsaturated fat|saturated fat
+diagnosis,dietary fiber,bulk|roughage
+diagnosis,digestive diseases,gastrointestinal diseases
+diagnosis,diverticulosis and diverticulitis,diverticular disease
+diagnosis,down syndrome,trisomy 21
+diagnosis,drug reactions,side effects
+diagnosis,drug use and addiction,drug abuse|substance use
+diagnosis,drugs and young people,adolescent drug use|teen drug use
+diagnosis,dry mouth,xerostomia
+diagnosis,dwarfism,little person
+diagnosis,e-cigarettes,e-cigs|electric nicotine delivery systems|electronic cigarettes|vape pens|vapes
+diagnosis,e. coli infections,escherichia coli
+diagnosis,ear infections,otitis media
+diagnosis,eating disorders,anorexia nervosa|binge eating disorder|bulimia
+diagnosis,ebola,ebola disease|ebola hemorrhagic fever|ebola virus disease
+diagnosis,ectopic pregnancy,tubal pregnancy
+diagnosis,eczema,atopic dermatitis
+diagnosis,edema,dropsy|swelling
+diagnosis,ehlers-danlos syndrome,cutis elastica|eds
+diagnosis,electrical injuries,electric shock|electrical burn
+diagnosis,electromagnetic fields,emfs
+diagnosis,emphysema,pulmonary emphysema
+diagnosis,end of life issues,death and dying|terminal care
+diagnosis,endometriosis,endo
+diagnosis,enlarged prostate (bph),benign prostatic hyperplasia
+diagnosis,eosinophilic disorders,eosinophilia
+diagnosis,eosinophilic esophagitis,eoe
+diagnosis,erectile dysfunction,ed|impotence
+diagnosis,exercise for older adults,seniors' fitness
+diagnosis,eye care,eye health|eye safety
+diagnosis,eyewear,contact lenses|eyeglasses
+diagnosis,fainting,syncope
+diagnosis,fatigue,lethargy|tiredness|weariness
+diagnosis,fetal alcohol spectrum disorders,fasd
+diagnosis,fever,pyrexia
+diagnosis,fibromyalgia,fms|fibro
+diagnosis,fifth disease,erythema infectiosum|parvovirus b19 infection
+diagnosis,fire safety,fire prevention
+diagnosis,flu,grippe|influenza|seasonal flu
+diagnosis,flu shot,flu vaccine
+diagnosis,folic acid,folacin|folate|pteroylglutamic acid|vitamin b9
+diagnosis,food labeling,nutrition labeling
+diagnosis,foodborne illness,food poisoning
+diagnosis,fractures,broken bone
+diagnosis,fragile x syndrome,fraxa|fxs
+diagnosis,fungal infections,mycoses
+diagnosis,g6pd deficiency,glucose-6-phosphate dehydrogenase deficiency
+diagnosis,gallstones,cholelithiasis
+diagnosis,gas,belch|burp|eructation|flatulence|flatus
+diagnosis,gastroenteritis,stomach flu
+diagnosis,gastrointestinal bleeding,gi bleeding
+diagnosis,genetic brain disorders,inborn genetic brain disorders
+diagnosis,genital herpes,herpes genitalis
+diagnosis,genital warts,condylomata acuminata|venereal warts
+diagnosis,gerd,gastroesophageal reflux disease
+diagnosis,giant cell arteritis,cranial arteritis|temporal arteritis
+diagnosis,global health,international health
+diagnosis,gluten sensitivity,gluten intolerance
+diagnosis,gonorrhea,the clap
+diagnosis,gout,gouty arthritis
+diagnosis,granulomatosis with polyangiitis,gpa|wegener's granulomatosis
+diagnosis,guillain-barre syndrome,acute idiopathic polyneuritis|acute inflammatory polyneuropathy|infectious polyneuritis|landry-guillain-barre syndrome
+diagnosis,gum disease,periodontal disease
+diagnosis,h1n1 flu (swine flu),swine flu
+diagnosis,hair loss,alopecia
+diagnosis,hantavirus infections,hps|hanta virus
+diagnosis,hay fever,pollen allergy
+diagnosis,"hdl: the ""good"" cholesterol",high-density lipoprotein
+diagnosis,head injuries,cranial injuries|skull fractures|skull injuries
+diagnosis,head lice,pediculosis
+diagnosis,health checkup,annual checkup|annual physical examination|routine physical examination
+diagnosis,health facilities,health care facilities
+diagnosis,health fraud,health scams|quackery
+diagnosis,health occupations,health careers|health professions|medical occupations|medical professions
+diagnosis,health risks of an inactive lifestyle,sedentary lifestyle|sitting disease
+diagnosis,health screening,screening tests
+diagnosis,healthy sleep,sleep hygiene
+diagnosis,hearing disorders and deafness,hearing loss|presbycusis
+diagnosis,heart attack,mi|myocardial infarction
+diagnosis,heart diseases,cardiac diseases
+diagnosis,heart failure,chf|cardiac failure|congestive heart failure|left-sided heart failure|right-sided heart failure
+diagnosis,heart health tests,cardiac diagnostic tests
+diagnosis,heart surgery,cardiac surgery
+diagnosis,heart valve diseases,valvular heart disease
+diagnosis,heartburn,acid indigestion|pyrosis
+diagnosis,heat illness,heat exhaustion|heat stroke|sunstroke
+diagnosis,helicobacter pylori infections,h. pylori infections
+diagnosis,hemochromatosis,iron overload disease
+diagnosis,hemophilia,christmas disease|factor ix deficiency|factor viii deficiency
+diagnosis,hemorrhagic fevers,vhfs
+diagnosis,hemorrhagic stroke,intracerebral hemorrhage|subarachnoid hemorrhage
+diagnosis,hemorrhoids,piles
+diagnosis,hepatitis a,hav
+diagnosis,hepatitis b,hbv
+diagnosis,hepatitis c,hcv
+diagnosis,herbal medicine,botanicals|phytotherapy
+diagnosis,hernia,enterocele
+diagnosis,herniated disk,bulging disk|compressed disk|herniated intervertebral disk|herniated nucleus pulposus|prolapsed disk|ruptured disk|slipped disk
+diagnosis,heroin,big h|black tar|chiva|h|hell dust|horse|junk|smack|thunder
+diagnosis,herpes simplex,hsv
+diagnosis,hiccups,hiccough
+diagnosis,hidradenitis suppurativa,acne inversa|suppurative hidradenitis
+diagnosis,high blood pressure,benign essential hypertension|essential hypertension|hbp|htn|hypertension
+diagnosis,hip replacement,hip arthroplasty|hip prosthesis
+diagnosis,hiv,aids|acquired immunodeficiency syndrome|human immunodeficiency virus
+diagnosis,hiv and infections,aids-related opportunistic infections|ois
+diagnosis,hiv medicines,art|antiretroviral therapy
+diagnosis,hiv: prep and pep,post-exposure prophylaxis|pre-exposure prophylaxis
+diagnosis,hives,urticaria
+diagnosis,hodgkin lymphoma,hodgkin disease
+diagnosis,home care services,in-home care
+diagnosis,hormone therapy for menopause,ert|estrogen replacement therapy|hrt|hormone replacement therapy|mht|menopausal hormone therapy
+diagnosis,hospice care,end-of-life care
+diagnosis,how to improve mental health,boost emotional wellness|improve emotional health|stay positive
+diagnosis,how to lower cholesterol with diet,low cholesterol diet|tlc diet|therapeutic lifestyle changes diet
+diagnosis,how to prevent high blood pressure,lowering high blood pressure
+diagnosis,hpv,human papillomavirus
+diagnosis,huntington's disease,hd|huntington's chorea
+diagnosis,hurricanes,cyclones|typhoons
+diagnosis,hydrocephalus,water on the brain
+diagnosis,hyperglycemia,high blood glucose|high blood sugar
+diagnosis,hyperthyroidism,overactive thyroid
+diagnosis,hypoglycemia,low blood sugar
+diagnosis,hypothermia,cold-related illness
+diagnosis,hypothyroidism,underactive thyroid
+diagnosis,impaired driving,distracted driving|drugged driving|drunk driving
+diagnosis,indigestion,dyspepsia|upset stomach
+diagnosis,infant and newborn care,baby care
+diagnosis,infectious arthritis,septic arthritis
+diagnosis,infectious diseases,communicable diseases
+diagnosis,infectious mononucleosis,glandular fever|kissing disease|mono|mononucleosis
+diagnosis,infertility,sterility
+diagnosis,inhalants,huffing
+diagnosis,insect bites and stings,bug bites
+diagnosis,interstitial cystitis,bladder pain syndrome|ic|pbs|painful bladder syndrome
+diagnosis,intestinal cancer,duodenal cancer|ileal cancer|jejunal cancer|small intestine cancer
+diagnosis,intestinal obstruction,bowel obstruction
+diagnosis,intimate partner violence,battery|domestic violence|partner abuse|spousal abuse
+diagnosis,irritable bowel syndrome,ibs|irritable colon
+diagnosis,ischemic stroke,embolic stroke|thrombotic stroke
+diagnosis,itching,pruritus
+diagnosis,jaundice,icterus
+diagnosis,juvenile arthritis,childhood arthritis|jra|juvenile idiopathic arthritis|still's disease
+diagnosis,kaposi sarcoma,ks
+diagnosis,kawasaki disease,mucocutaneous lymph node syndrome
+diagnosis,kidney cancer,hypernephroma|renal cancer
+diagnosis,kidney diseases,renal diseases
+diagnosis,kidney failure,esrd|end-stage renal disease|renal failure
+diagnosis,kidney stones,nephrolithiasis
+diagnosis,kidney tests,kidney function panel|kidney function tests|kidney panel|renal function panel
+diagnosis,kidney transplantation,renal transplantation
+diagnosis,klinefelter syndrome,xxy male
+diagnosis,knee replacement,knee arthroplasty
+diagnosis,lactose intolerance,dairy product intolerance|lactase deficiency|milk intolerance
+diagnosis,laser eye surgery,keratectomy|lasik|ltk|prk
+diagnosis,"ldl: the ""bad"" cholesterol",low-density lipoprotein
+diagnosis,lead poisoning,plumbism
+diagnosis,learning disabilities,learning differences|learning disorders
+diagnosis,legionnaires' disease,legionellosis
+diagnosis,leishmaniasis,kala-azar
+diagnosis,lewy body dementia,dementia with lewy bodies|lbd|lewy body disease|parkinson's disease dementia
+diagnosis,listeria infections,listeriosis
+diagnosis,liver cancer,hepatocellular carcinoma
+diagnosis,liver diseases,hepatic diseases
+diagnosis,liver transplantation,hepatic transplantation
+diagnosis,long covid,chronic covid|long-haul covid|long-term effects of covid|post-covid conditions|post-acute covid-19|post-acute sequelae of sars-cov-2 (pasc)
+diagnosis,low blood pressure,hypotension|lbp
+diagnosis,lung cancer,bronchogenic carcinoma
+diagnosis,lupus,discoid lupus|sle|subacute cutaneous lupus|systemic lupus erythematosus
+diagnosis,lyme disease,borreliosis
+diagnosis,lymphedema,lymphatic obstruction
+diagnosis,lymphoma,non-hodgkin lymphoma
+diagnosis,macular degeneration,amd|age-related macular degeneration
+diagnosis,measles,rubeola
+diagnosis,medicines,drugs|medications
+diagnosis,meningitis,spinal meningitis
+diagnosis,meningococcal disease,meningococcal infections
+diagnosis,menopause,change of life
+diagnosis,menstruation,menses|menstrual period|period
+diagnosis,mental disorders,mental illness
+diagnosis,mesothelioma,malignant mesothelioma
+diagnosis,metabolic syndrome,insulin resistance syndrome|metabolic syndrome x
+diagnosis,methamphetamine,chalk|crystal|glass|ice|meth|speed|tina
+diagnosis,mild cognitive impairment,mci
+diagnosis,miscarriage,spontaneous abortion
+diagnosis,mitral valve prolapse,barlow's syndrome|floppy valve syndrome|mvp
+diagnosis,mobility aids,ambulation devices
+diagnosis,molds,fungi
+diagnosis,moles,nevus
+diagnosis,motion sickness,airsickness|carsickness|seasickness
+diagnosis,motor vehicle safety,automobile safety|car safety|vehicle safety
+diagnosis,mpox,monkeypox
+diagnosis,mri scans,magnetic resonance imaging|nmr|nuclear magnetic resonance
+diagnosis,mrsa,methicillin-resistant staphylococcus aureus
+diagnosis,multiple myeloma,plasma-cell myeloma
+diagnosis,multiple sclerosis,ms
+diagnosis,muscle cramps,charley horse
+diagnosis,muscle disorders,myopathy
+diagnosis,muscular dystrophy,md
+diagnosis,myalgic encephalomyelitis/chronic fatigue syndrome,cfs|chronic fatigue syndrome|me/cfs|myalgic encephalomyelitis|seid|systemic exertion intolerance disease
+diagnosis,myelodysplastic syndromes,mds
+diagnosis,nasal cancer,cancer of the nasal cavity|cancer of the paranasal sinus
+diagnosis,nausea and vomiting,emesis
+diagnosis,neurofibromatosis,recklinghausen's disease|von recklinghausen's disease
+diagnosis,neurologic diseases,nervous system diseases
+diagnosis,norovirus infections,norwalk virus infections
+diagnosis,nose injuries and disorders,nasal disorders
+diagnosis,nuclear scans,radioisotope scans|radionuclide scans
+diagnosis,nutritional support,artificial feeding|artificial hydration and nutrition|hyperalimentation|parenteral nutrition|tpn|tube feeding
+diagnosis,obsessive-compulsive disorder,ocd
+diagnosis,older adult mental health,senior mental health
+diagnosis,opioid use disorder (oud) treatment,medications for opioid use disorder (moud)|opioid abuse and addiction treatment
+diagnosis,opioids and opioid use disorder (oud),opioid abuse|opioid addiction|opioid misuse
+diagnosis,orthodontia,braces
+diagnosis,osteoarthritis,degenerative joint disease|oa|osteoarthrosis
+diagnosis,osteogenesis imperfecta,brittle bone disease|oi
+diagnosis,osteonecrosis,aseptic necrosis|avascular necrosis|ischemic necrosis
+diagnosis,over-the-counter medicines,non-prescription drugs|otc medicines
+diagnosis,paget's disease of bone,osteitis deformans
+diagnosis,pain relievers,analgesics|pain medicines|painkillers
+diagnosis,paralysis,hemiplegia|palsy|paraplegia|quadriplegia
+diagnosis,parkinson's disease,paralysis agitans|shaking palsy
+diagnosis,pelvic floor disorders,cystocele|enterocele|pelvic prolapse|rectocele
+diagnosis,pelvic inflammatory disease,pid
+diagnosis,penis disorders,penile disorders
+diagnosis,peptic ulcer,duodenal ulcer|gastric ulcer|stomach ulcer|ulcer
+diagnosis,period pain,dysmenorrhea|menstrual cramps|menstrual pain
+diagnosis,peripheral arterial disease,pad
+diagnosis,peripheral nerve disorders,neuritis|peripheral neuritis|peripheral neuropathy
+diagnosis,personal health records,electronic health records|patient health record
+diagnosis,pesticides,fungicides|herbicides|rodenticides
+diagnosis,phenylketonuria,pku
+diagnosis,piercing and tattoos,body art|body piercing
+diagnosis,pink eye,conjunctivitis
+diagnosis,pinworms,enterobiasis|oxyuriasis|seatworm infection|threadworm infection
+diagnosis,plague,bubonic plague|pneumonic plague
+diagnosis,plastic and cosmetic surgery,cosmetic surgery
+diagnosis,platelet disorders,thrombocyte disorders
+diagnosis,pneumococcal infections,streptococcus pneumoniae infections
+diagnosis,pneumonia,bronchopneumonia
+diagnosis,"poison ivy, oak, and sumac",ivy poison|rhus dermatitis|toxicodendron dermatitis
+diagnosis,polio and post-polio syndrome,infantile paralysis|pps|poliomyelitis
+diagnosis,polycystic ovary syndrome,pcos|stein-leventhal syndrome
+diagnosis,post-traumatic stress disorder,ptsd
+diagnosis,postpartum care,post-pregnancy health
+diagnosis,postpartum depression,post-pregnancy depression
+diagnosis,prader-willi syndrome,pws
+diagnosis,premature babies,preemies
+diagnosis,premenstrual syndrome,pms
+diagnosis,prescription drug misuse,prescription drug abuse
+diagnosis,pressure sores,bed sores|decubitus ulcers|pressure ulcers
+diagnosis,preterm labor,early labor|premature birth|premature labor|preterm birth
+diagnosis,primary ovarian insufficiency,ovarian insufficiency|pof|poi|premature ovarian failure
+diagnosis,progressive supranuclear palsy,psp|richardson-steele-olszewski syndrome|steele-richardson-olszewski syndrome
+diagnosis,psychotic disorders,psychoses
+diagnosis,pubic lice,crabs
+diagnosis,pulmonary embolism,blood clots in the lung
+diagnosis,pulmonary fibrosis,ipf|idiopathic pulmonary fibrosis
+diagnosis,pulmonary hypertension,pulmonary arterial hypertension
+diagnosis,quitting smoking,smoking cessation
+diagnosis,rabies,hydrophobia
+diagnosis,radiation therapy,brachytherapy|radiotherapy
+diagnosis,rashes,dermatitis|skin rash
+diagnosis,raynaud phenomenon,raynaud's disease|raynaud's syndrome
+diagnosis,reflux in children,ger in children|gerd in children
+diagnosis,reflux in infants,ger in infants|gerd in infants|pediatric gastroesophageal reflux
+diagnosis,refractive errors,farsightedness|hyperopia|myopia|nearsightedness
+diagnosis,rehabilitation,rehab
+diagnosis,respiratory syncytial virus infections,rsv
+diagnosis,restless legs,rls|willis-ekbom disease
+diagnosis,rheumatoid arthritis,ra
+diagnosis,rickets,rachitis
+diagnosis,rosacea,acne rosacea
+diagnosis,rubella,german measles|three day measles
+diagnosis,safety,accident prevention
+diagnosis,scars,cicatrix|keloid scar
+diagnosis,scleroderma,circumscribed scleroderma|dermatosclerosis|systemic sclerosis
+diagnosis,seasonal affective disorder,major depressive disorder with seasonal pattern|sad|seasonal depression|seasonal mood disorder
+diagnosis,secondhand smoke,environmental tobacco smoke|passive smoking|tobacco smoke pollution
+diagnosis,self-harm,self-injury
+diagnosis,sexual assault,rape
+diagnosis,sexually transmitted infections,stds|stis|sexually transmitted diseases|venereal disease
+diagnosis,shingles,herpes zoster
+diagnosis,sickle cell disease,hemoglobin ss disease|sickle cell anemia
+diagnosis,sjögren's disease,sjögren's syndrome
+diagnosis,skin conditions,cutaneous disorders|dermatologic disorders
+diagnosis,skin pigmentation disorders,hyperpigmentation|hypopigmentation
+diagnosis,sleep apnea,sleep-disordered breathing
+diagnosis,smokeless tobacco,chewing tobacco|dip|oral tobacco|snuff|spit tobacco
+diagnosis,smoking,cigar smoking|cigarette smoking|pipe smoking|tobacco smoking
+diagnosis,smoking and youth,teen smoking
+diagnosis,sodium,salt
+diagnosis,sore throat,pharyngitis
+diagnosis,speech and communication disorders,communication disorders
+diagnosis,spina bifida,cleft spine|open spine
+diagnosis,spinal muscular atrophy,sma
+diagnosis,spleen diseases,splenic diseases
+diagnosis,staphylococcal infections,staph
+diagnosis,statins,hmg-coa reductase inhibitors
+diagnosis,steatotic liver disease,ald|alcohol-associated liver disease|alcoholic fatty liver disease|fatty liver disease|masld|metabolic dysfunction-associated steatotic liver disease|nafld|nonalcoholic fatty liver disease|sld
+diagnosis,steroids,corticosteroids|glucocorticoids
+diagnosis,stomach cancer,gastric cancer
+diagnosis,stomach disorders,gastric disorders
+diagnosis,streptococcal infections,strep
+diagnosis,stress,psychological stress
+diagnosis,stroke,brain attack|cva|cerebrovascular accident
+diagnosis,stuttering,stammering
+diagnosis,sudden cardiac arrest,cardiac arrest|sca
+diagnosis,sudden infant death syndrome,crib death|sids
+diagnosis,sun exposure,sunburn
+diagnosis,surgery,operation
+diagnosis,swallowing disorders,dysphagia
+diagnosis,sweat,perspiration
+diagnosis,tailbone disorders,coccyx disorders
+diagnosis,tears,lacrimation
+diagnosis,teen development,adolescent development
+diagnosis,teen health,adolescent health
+diagnosis,teen violence,youth violence
+diagnosis,teenage pregnancy,adolescent pregnancy
+diagnosis,telehealth,telemedicine
+diagnosis,temporomandibular disorders,tmd|tmj disorders|temporomandibular joint dysfunction
+diagnosis,tendinitis,tendonitis
+diagnosis,"tetanus, diphtheria, and pertussis vaccines",dtap|dtap/tdap/td|td|td vaccination booster|tdap|tetanus booster
+diagnosis,thalassemia,cooley's anemia|mediterranean anemia
+diagnosis,thoracic outlet syndrome,tos
+diagnosis,throat cancer,hypopharyngeal cancer|laryngeal cancer|laryngopharyngeal cancer|nasopharyngeal cancer|oropharyngeal cancer|pharyngeal cancer
+diagnosis,throat disorders,pharyngeal disorders
+diagnosis,thymus cancer,thymoma
+diagnosis,tinea infections,ringworm
+diagnosis,tonsillitis,tonsil inflammation
+diagnosis,tooth decay,cavities|dental caries
+diagnosis,tracheal disorders,windpipe disorders
+diagnosis,transient ischemic attack,mini-stroke|tia
+diagnosis,traumatic brain injury,acquired brain injury|tbi
+diagnosis,trichomoniasis,trich
+diagnosis,trigeminal neuralgia,tn|tic douloureux
+diagnosis,tuberculosis,tb
+diagnosis,tuberous sclerosis,tsc|tuberous sclerosis complex
+diagnosis,ulcerative colitis,colitis|distal colitis|pancolitis|ulcerative proctitis
+diagnosis,underage drinking,teenage drinking
+diagnosis,urinalysis,ua|urine analysis|urine test
+diagnosis,urinary incontinence,bladder control problems
+diagnosis,urinary tract infections,uti
+diagnosis,uterine cancer,endometrial cancer
+diagnosis,uterine fibroids,fibroids|uterine leiomyomata
+diagnosis,vaccines,immunization|vaccination
+diagnosis,vaginal bleeding,dysfunctional uterine bleeding|uterine bleeding
+diagnosis,valley fever,coccidioidomycosis
+diagnosis,vasculitis,angiitis
+diagnosis,vision impairment and blindness,low vision
+diagnosis,vitamin c,ascorbic acid
+diagnosis,vitamin d,cholecalciferol|ergocalciferol
+diagnosis,vitamin d deficiency,hypovitaminosis d|low vitamin d
+diagnosis,voice disorders,vocal disorders
+diagnosis,von hippel-lindau syndrome,vhl
+diagnosis,warts,verruca
+diagnosis,weight loss surgery,bariatric surgery|bypass surgery|gastric banding|obesity surgery
+diagnosis,west nile virus,wnv
+diagnosis,whooping cough,pertussis
+diagnosis,wildfires,forest fire|wildland fire
+diagnosis,wilms tumor,nephroblastoma
+diagnosis,wilson disease,copper storage disease|hepatolenticular degeneration
+diagnosis,wounds and injuries,traumatic injuries
+diagnosis,x-rays,radiography
+diagnosis,yeast infections,candidiasis|moniliasis
+diagnosis,zika virus,zika
+drug,3-iodobenzylguanidine,azedra
+drug,4-aminobenzoate,potaba
+drug,4-cresyl acetate,cresylate
+drug,5-hydroxytryptophan,somnicin
+drug,6-aminocaproic acid,amicar
+drug,"adamts13, recombinant",adzynma
+drug,agkistrodon piscivorus antivenin,crofab
+drug,american house dust mite allergenic extract,odactra
+drug,"bcg, live, tice strain",tice bcg
+drug,bacillus anthracis strain v770-np1-r antigens,biothrax|cyfendus
+drug,bifidobacterium animalis,florajen3
+drug,bifidobacterium infantis,align|evivo
+drug,bifidobacterium longum,florajen3
+drug,c1 esterase inhibitor,berinert|cinryze|haegarda|ruconest
+drug,centruroides (scorpion) immune f(ab')2 (equine),anascorp
+drug,coccidioides immitis spherule,spherusol
+drug,crotalidae immune f(ab')2,anavip
+drug,crotalus adamanteus antivenin,crofab
+drug,crotalus atrox antivenin,crofab
+drug,crotalus scutulatus antivenin,crofab
+drug,d-biotin,rena-vite
+drug,eucalyptus oil,vaporex
+drug,european house dust mite allergenic extract,odactra
+drug,fe heme polypeptide,bifera|proferrin
+drug,haemophilus influenzae b (ross strain) capsular polysaccharide meningococcal protein conjugate vaccine,pedvaxhib|vaxelis
+drug,"haemophilus influenzae type b, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine",acthib|hiberix|pentacel
+drug,"japanese encephalitis virus vaccine, inactivated",ixiaro
+drug,kentucky bluegrass pollen extract,oralair 100|oralair 300
+drug,"l1 protein, human papillomavirus type 11 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 16 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 18 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 31 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 33 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 45 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 52 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 58 vaccine",gardasil 9
+drug,"l1 protein, human papillomavirus type 6 vaccine",gardasil 9
+drug,lactobacillus acidophilus,florajen3|intestinex
+drug,neisseria meningitidis serogroup a capsular polysaccharide diphtheria toxoid protein conjugate vaccine,menactra
+drug,neisseria meningitidis serogroup a capsular polysaccharide tetanus toxoid protein conjugate vaccine,menquadfi|penbraya
+drug,neisseria meningitidis serogroup a oligosaccharide diphtheria crm197 protein conjugate vaccine,menveo|penmenvy
+drug,neisseria meningitidis serogroup c capsular polysaccharide diphtheria toxoid protein conjugate vaccine,menactra
+drug,neisseria meningitidis serogroup c capsular polysaccharide tetanus toxoid protein conjugate vaccine,menquadfi|penbraya
+drug,neisseria meningitidis serogroup c oligosaccharide diphtheria crm197 protein conjugate vaccine,menveo|penmenvy
+drug,neisseria meningitidis serogroup w-135 capsular polysaccharide diphtheria toxoid protein conjugate vaccine,menactra
+drug,neisseria meningitidis serogroup w-135 capsular polysaccharide tetanus toxoid protein conjugate vaccine,menquadfi|penbraya
+drug,neisseria meningitidis serogroup w-135 oligosaccharide diphtheria crm197 protein conjugate vaccine,menveo|penmenvy
+drug,neisseria meningitidis serogroup y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,menactra
+drug,neisseria meningitidis serogroup y capsular polysaccharide tetanus toxoid protein conjugate vaccine,menquadfi|penbraya
+drug,neisseria meningitidis serogroup y oligosaccharide diphtheria crm197 protein conjugate vaccine,menveo|penmenvy
+drug,peruvian balsam,venelex
+drug,rho(d) immune globulin,hyperrho|micrhogam|rhogam|rhophylac|winrho
+drug,"sars-cov-2 (covid-19) vaccine, subunit, recombinant spike protein",nuvaxovid 2026-2027
+drug,"sars-cov-2 (covid-19) vaccine, mrna spike protein",comirnaty 2025-2026|comirnaty 2026-2027|mnexspike 2025-2026|mnexspike 2026-2027|spikevax 2025-2026|spikevax 2026-2027
+drug,saccharomyces boulardii,florastor
+drug,salmonella typhi ty21a live antigen,vivotif
+drug,streptococcus pneumoniae serotype 1 capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 10a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 20
+drug,streptococcus pneumoniae serotype 11a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 20
+drug,streptococcus pneumoniae serotype 12f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 20
+drug,streptococcus pneumoniae serotype 14 capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 15a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 15b capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 20
+drug,streptococcus pneumoniae serotype 16f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 17f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 18c capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 19a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 19f capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 20a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 22f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 23a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 23b capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 23f capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 24f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 3 capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 31 capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 33f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 35b capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 4 capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 5 capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 6a capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 6b capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 7f capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype 8 capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive|prevnar 20
+drug,streptococcus pneumoniae serotype 9n capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae serotype 9v capsular antigen diphtheria crm197 protein conjugate vaccine,prevnar 13|prevnar 20|vaxneuvance
+drug,streptococcus pneumoniae serotype deoac15b capsular antigen diphtheria crm197 protein conjugate vaccine,capvaxive
+drug,streptococcus pneumoniae type 1 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 10a capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 11a capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 12f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 14 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 15b capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 17f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 18c capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 19a capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 19f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 2 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 20 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 22f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 23f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 3 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 33f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 4 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 5 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 6b capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 7f capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 8 capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 9n capsular polysaccharide antigen,pneumovax 23
+drug,streptococcus pneumoniae type 9v capsular polysaccharide antigen,pneumovax 23
+drug,timothy grass pollen extract,grastek|oralair 100|oralair 300
+drug,vibrio cholerae cvd 103-hgr strain live antigen,vaxchora
+drug,zaire ebolavirus envelope glycoprotein,ervebo
+drug,abacavir,epzicom|triumeq|ziagen
+drug,abaloparatide,tymlos
+drug,abatacept,orencia
+drug,abemaciclib,verzenio
+drug,abiraterone,abirtega|akeega|yonsa|zytiga
+drug,abrocitinib,cibinqo
+drug,acalabrutinib,calquence
+drug,acarbose,precose
+drug,aceclidine,vizz
+drug,acellular nerve allograft,avance
+drug,"acellular pertussis vaccine, inactivated",adacel|boostrix|daptacel|infanrix|kinrix|pediarix|pentacel|quadracel|vaxelis
+drug,acellular tissue engineered vessel,symvess
+drug,acetaminophen,acephen|acetadryl|allzital|anabar|anacin af|anacin advanced headache formula|apadaz|arthriten inflammatory pain|backaid ipf|backprin|bupap|capacet|cetafen|combogesic|contragesic|ed flex|endocet|esgic|exaprin|excedrin|excedrin mild headache|excedrin pm|excedrin pm triple action|excedrin quick tab|excedrin tension headache|feverall|fioricet|fioricet with codeine|hycet|legatrin pm|mapap|marten-tab|nalocet|ninjacof a|norco|pamprin cramp formula|pamprin max formula|pamprin multi-symptom|panadol|panadol extra|panadol pm|percocet|percogesic reformulated jan 2011|pharbetol|premsyn pms|primlev|prolate|redutemp|relagesic|repan|saleto|tactinal|tempra quicklets|tencon|trezix|tycolene|tylenol|tylenol pm|tylenol with codeine|ultracet|unisom with pain relief|vanatol|vanquish|verdrocet|vtol
+drug,acetic acid,fem ph|relagard
+drug,acetohydroxamic acid,lithostat
+drug,acetylcholine,miochol
+drug,acetylcysteine,acetadote
+drug,aclidinium,duaklir|tudorza
+drug,acoltremon,tryptyr
+drug,acoramidis,attruby
+drug,activated charcoal,actidose|charcocaps|insta-char
+drug,acyclovir,avaclyr|sitavig|xerese|zovirax
+drug,adagrasib,krazati
+drug,adalimumab,abrilada|amjevita|cyltezo|hadlima|hulio|humira|hyrimoz|idacio|simlandi|yuflyma|yusimry
+drug,adapalene,cabtreo|differin|differin epiduo|epiduo
+drug,adefovir,hepsera
+drug,adenosine,adenocard
+drug,aducanumab,aduhelm
+drug,afamelanotide,scenesse
+drug,afamitresgene autoleucel,tecelra
+drug,afatinib,gilotrif
+drug,aficamten,myqorzo
+drug,aflibercept,ahzantive|enzeevu|eydenzelt|eylea|opuviz|pavblu|yesafili|zaltrap
+drug,agalsidase beta,fabrazyme
+drug,alanine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,albendazole,albenza
+drug,"albumin human, usp",albuked|albuminex|alburx|albutein|flexbumin|human albumin grifols|kedbumin|plasbumin
+drug,albuterol,airsupra|combivent|proair|proventil|ventolin
+drug,alcaftadine,lastacaft
+drug,aldesleukin,proleukin
+drug,alectinib,alecensa
+drug,alemtuzumab,campath|lemtrada
+drug,alendronic acid,binosto|fosamax|fosamax plus d
+drug,alfuzosin,uroxatral
+drug,alglucosidase alfa,lumizyme
+drug,alirocumab,praluent
+drug,aliskiren,tekturna|tekturna hct
+drug,alitretinoin,panretin
+drug,allantoin,anbesol cold sore therapy|mederma advanced scar|mederma for kids
+drug,allogeneic cultured keratinocytes and dermal fibroblasts in murine collagen,stratagraft
+drug,allogeneic processed thymus tissue,rethymic
+drug,allogeneic regulatory t cell immunotherapy with hspc and t cells,tregzi
+drug,allopurinol,aloprim|zyloprim
+drug,aloe polysaccharide,alcortin a|quinja
+drug,alogliptin,kazano|nesina|oseni
+drug,alosetron,lotronex
+drug,alpelisib,piqray|vijoice
+drug,alpha 1-antitrypsin,aralast|glassia|prolastin|zemaira
+drug,alpha tocopherol,infuvite|infuvite pediatric
+drug,alpha-d-galactosidase enzyme,beano|gas-x prevention
+drug,alprazolam,xanax
+drug,alprostadil,caverject|edex|muse|prostin vr
+drug,alteplase,activase
+drug,aluminum acetate,dermeleve
+drug,aluminum chloride,drysol|hemox a|lumicain|xerac ac
+drug,aluminum hydroxide,acid gone|almacone|comfort gel|derma gran|gaviscon|gaviscon chewable|gelusil|maalox max|maalox plus|mintox plus
+drug,aluminum sulfate,domeboro
+drug,alvimopan,entereg
+drug,amantadine,gocovri|osmolex
+drug,ambrisentan,letairis
+drug,amdinocillin pivoxil,pivya
+drug,amifampridine,firdapse
+drug,amifostine,ethyol
+drug,amikacin,arikayce
+drug,aminolevulinate,levulan
+drug,aminolevulinic acid,ameluz
+drug,aminosalicylic acid,paser d/r
+drug,amiodarone,nexterone|pacerone
+drug,amisulpride,barhemsys
+drug,amitriptyline,elavil
+drug,amivantamab,rybrevant|rybrevant faspro
+drug,amlodipine,azor|caduet|consensi|exforge|exforge hct|katerzia|lotrel|norliqva|norvasc|prestalia|sdamlo|tribenzor|twynsta|widaplik
+drug,amobarbital,amytal
+drug,amoxicillin,augmentin|moxatag|talicia
+drug,amphetamine,adderall|adzenys|dyanavel|evekeo|mydayis
+drug,amphotericin b,abelcet|ambisome
+drug,ampicillin,unasyn
+drug,amylase,creon|pancreaze|pertzye|viokace|zenpep
+drug,anacaulase,nexobrid
+drug,anagrelide,agrylin
+drug,anakinra,kineret
+drug,anastrozole,arimidex
+drug,andexanet alfa,andexxa
+drug,angiotensin ii,giapreza
+drug,anidulafungin,eraxis
+drug,anifrolumab,saphnelo
+drug,ansuvimab,ebanga
+drug,anthralin,drithocreme|micanol|zithranol
+drug,anthrax immune globulin,anthrasil
+drug,anti-inhibitor coagulant complex,feiba
+drug,"antihemophilic factor (recombinant), fc-vwf-xten fusion protein",altuviiio
+drug,antithrombin iii,atryn|thrombate iii
+drug,apalutamide,erleada
+drug,apitegromab,isembyld
+drug,apixaban,eliquis
+drug,apomorphine,apokyn|onapgo
+drug,apraclonidine,brytly|iopidine
+drug,apremilast,otezla
+drug,aprepitant,aponvie|cinvanti|emend
+drug,aprocitentan,tryvio
+drug,arformoterol,brovana
+drug,arginine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,arimoclomol,miplyffa
+drug,aripiprazole,abilify|opipza
+drug,aripiprazole lauroxil,aristada
+drug,armodafinil,nuvigil
+drug,arsenic trioxide,trisenox
+drug,artemether,coartem
+drug,articaine,articadent|orabloc|septocaine|ultacan|zorcaine
+drug,asciminib,scemblix
+drug,ascorbic acid,ascor|c-time|concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|ferocon|ferralet 90|ferraplus|ferrex 150 plus|folitab|folivane-f|hematogen|hemax|icar c|icar-c plus|infuvite|infuvite pediatric|integra f|irospan tablet|lactocal|mvc-fluoride|macuvite with lutein|moviprep|multi-delyn|n ice with vitamin c|ocuvite|ocuvite lutein|poly-vi-sol|preservision|preservision with lutein|rena-vite|tri-vi-sol|vitafol-one|vitron-c reformulated jul 2016
+drug,asenapine,saphris|secuado
+drug,asfotase alfa,strensiq
+drug,asparaginase,erwinaze|rylaze
+drug,aspartate,"aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinisol 15|plenamine|premasol|prosol|trophamine 10 %|trophamine 6 %"
+drug,aspirin,alka-seltzer|anacin|anacin advanced headache formula|arthriten inflammatory pain|ascomp|aspi-cor|bc arthritis|bc original formula|backaid ipf|bayer aspirin|bufferin|durlaza|ecotrin|exaprin|excedrin|excedrin pm triple action|miniprin|norgesic|norwich aspirin|orphengesic|pamprin max formula|saleto|st. joseph aspirin|stanback headache powder reformulated jan 2011|vanquish|vazalore|yosprala
+drug,asundexian,sunharbo
+drug,atacicept,trutakna
+drug,atazanavir,evotaz|reyataz
+drug,atenolol,tenoretic|tenormin
+drug,atezolizumab,tecentriq|tecentriq hybreza
+drug,atidarsagene autotemcel,lenmeldy
+drug,atogepant,qulipta
+drug,atoltivimab,inmazeb
+drug,atomoxetine,atoncy|strattera
+drug,atorvastatin,atorvaliq|caduet|lipitor
+drug,atovaquone,malarone|mepron
+drug,atrasentan,vanrafia
+drug,atropine,atropen|donnatal|duodote|isopto atropine|lomotil|motofen|phenohytro
+drug,auranofin,ridaura
+drug,avacincaptad pegol,izervay
+drug,avacopan,tavneos
+drug,avalglucosidase alfa,nexviazyme
+drug,avanafil,stendra
+drug,avapritinib,ayvakit
+drug,avatrombopag,doptelet
+drug,avelumab,bavencio
+drug,avibactam,avycaz|emblaveo
+drug,avutometinib,avmapki
+drug,axatilimab,niktimvo
+drug,axicabtagene ciloleucel,yescarta
+drug,axitinib,inlyta
+drug,azacitidine,onureg|vidaza
+drug,azathioprine,azasan|imuran
+drug,azelastine,astepro|dymista
+drug,azelate,azelex|finacea|nicazel
+drug,azilsartan,edarbi|edarbyclor
+drug,azithromycin,azasite|zithromax
+drug,aztreonam,azactam|cayston|emblaveo
+drug,bacitracin,baciguent|lanabiotic|mycitracin plus pain reliever|neo-polycin|neo-polycin hc|polycin|polysporin|rash relief antibacterial|tri biozene
+drug,baclofen,fleqsuvy|gablofen|lioresal|lyvispah|ozobax
+drug,baloxavir marboxil,xofluza
+drug,balsalazide,colazal
+drug,baricitinib,olumiant
+drug,basiliximab,simulect
+drug,baxdrostat,baxfendy
+drug,bazedoxifene,duavee
+drug,becaplermin,regranex
+drug,beclomethasone,beconase|qnasl|qvar|trimbow
+drug,bedaquiline,sirturo
+drug,belantamab mafodotin,blenrep
+drug,belatacept,nulojix
+drug,belimumab,benlysta
+drug,belinostat,beleodaq
+drug,belumosudil,rezurock
+drug,belzutifan,welireg
+drug,bempedoic acid,nexletol|nexlizet
+drug,benazepril,lotensin|lotensin hct|lotrel
+drug,bendamustine,belrapzo|bendeka|gobarden|treanda|vivimusta
+drug,benoxinate,altafluor
+drug,benralizumab,fasenra
+drug,benzalkonium,alocane max strength|alocane plus|bactine|bactine wound wash|band-aid hurt-free|pronto plus lice egg remover|revitaderm wound care|tridergel
+drug,benzethonium,bedside-care|calagel|dermoplast antibacterial|lanacane|new-skin liquid bandage|norisc|staphaseptic
+drug,benzgalantamine,zunveyl
+drug,benzhydrocodone,apadaz
+drug,benzoate,ammonul|hyophen|uribel tabs
+drug,benzocaine,americaine|americaine hemorrhoidal|anacaine|anbesol|anbesol cold sore therapy|boil-ease|benz-o-sthetic|benzodent|bucalsep|cepacol|cepacol sore throat pain relief|cepacol sore throat plus cough|cepastat sore throat & cough|cetacaine|chloraseptic|chloraseptic sore throat|chloraseptic sore throat + cough|comfort caine|dermoplast|dermoplast antibacterial|dermoplast pain|enemeez plus|foille|freez eez|hurricaine|lanacane|lollicaine|medicaine sting|medicone|monistat care|oramagic plus|orabase|orajel|orasep reformulated dec 2013|outgro pain relief|red cross canker sore|salinocaine|solarcaine plus aloe|sting-kill|tanac liquid|topicale|vagisil original formula|zilactin b
+drug,benzonatate,tessalon perles
+drug,benzoyl peroxide,acanya|acne-clear|benzac|benzamycin|benzefoam|benzepro|cabtreo|clearplex|clearskin|del-aqua|desquam|differin epiduo|epiduo|epsolay|inova|inova 8-2|neobenz micro|neobenz micro wash|neuac|nuox|onexton|pacnex|persa-gel|soluclenz|twyneo|vanoxide-hc
+drug,benzyl alcohol,itch-x|ivy dry super continuous spray|ivy-dry cream|ulesfia|zilactin cold sore|zilactin-l cold sore liquid
+drug,bepirovirsen,hibsago
+drug,bepotastine,bepreve
+drug,beractant,survanta
+drug,berahyaluronidase alfa,keytruda qlex
+drug,berdazimer,zelsuvmi
+drug,beremagene geperpavec,vyjuvek
+drug,berotralstat,orladeyo
+drug,besifloxacin,besivance
+drug,beta carotene,b-caro-t|macuvite with lutein|ocuvite|preservision
+drug,betaine,cystadane
+drug,betamethasone,attero|celestone soluspan|del-beta|diprolene|enstilar|sernivo|taclonex|wynzora
+drug,betaxolol,betoptic s
+drug,betibeglogene autotemcel,zynteglo
+drug,bevacizumab,alymsys|avastin|avzivi|jobevne|lytenava|mvasi|vegzelma|zirabev
+drug,bexagliflozin,brenzavvy
+drug,bexarotene,targretin
+drug,bezlotoxumab,zinplava
+drug,bicalutamide,casodex
+drug,bictegravir,biktarvy|bixlenvo
+drug,bimatoprost,durysta|latisse|lumigan|zolymbus
+drug,bimekizumab,bimzelx
+drug,binimetinib,mektovi
+drug,biotin,appearex|concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|hemax|infuvite|infuvite pediatric|irospan tablet|lexinal
+drug,birch triterpenes,filsuvez
+drug,bisacodyl,alophen reformulated jan 2008|bisac-evac|correct (new formula)|correctol laxative reformulated feb 2008|dulcolax|evac-u-gen reformulated jan 2008|ex-lax ultra|feen-a-mint reformulated jan 2008|the magic bullet
+drug,bismuth subcitrate,pylera
+drug,bismuth subgallate,devrom
+drug,bismuth subsalicylate,bismarex|kaopectate reformulated aug 2006|pepto-bismol|percy medicine
+drug,bivalirudin,angiomax
+drug,blinatumomab,blincyto
+drug,boron,folgard os
+drug,bortezomib,boruzu|velcade
+drug,bosentan,tracleer
+drug,bosutinib,bosulif
+drug,botulinum toxin type a,botox|botox cosmetic|daxxify|dysport|jeuveau|letybo|xeomin
+drug,botulinum toxin type b,myobloc
+drug,botulism immune globulin iv human,babybig
+drug,bremelanotide,vyleesi
+drug,brensocatib,brinsupri
+drug,brentuximab vedotin,adcetris
+drug,brepocitinib,lisraya
+drug,brexanolone,zulresso
+drug,brexpiprazole,rexulti
+drug,brexucabtagene autoleucel,tecartus
+drug,brigatinib,alunbrig
+drug,brimonidine,alphagan|combigan|lumify|mirvaso|simbrinza|yuvezzi
+drug,brincidofovir,tembexa
+drug,brinzolamide,azopt|simbrinza
+drug,brivaracetam,briviact
+drug,brodalumab,siliq
+drug,brolucizumab,beovu
+drug,bromfenac,bromsite|prolensa
+drug,bromocriptine,cycloset|parlodel
+drug,brompheniramine,bromfed dm|brovex cb|brovex pbc|m-end pe|respa-br
+drug,budesonide,airsupra|breyna|breztri|eohilia|ortikos|pulmicort|rhinocort|symbicort|tarpeyo|uceris
+drug,bulevirtide,hepcludex
+drug,bumetanide,bumex|enbumyst
+drug,bupivacaine,exparel|marcaine|marcaine with epinephrine|posimir|sensorcaine|sensorcaine with epinephrine|vivacaine|xaracoll|zynrelef
+drug,buprenorphine,belbuca|brixadi|butrans|bunavail|buprenex|sublocade|suboxone|zubsolv
+drug,bupropion,aplenzin|auvelity|contrave|forfivo|wellbutrin
+drug,burosumab,crysvita
+drug,buspirone,bucapsol|buspar
+drug,busulfan,busulfex|myleran
+drug,butalbital,allzital|ascomp|bupap|capacet|esgic|fioricet|fioricet with codeine|marten-tab|repan|tencon|vanatol|vtol
+drug,butamben,cetacaine
+drug,butoconazole,gynazole-1
+drug,cabazitaxel,jevtana
+drug,cabotegravir,apretude|vocabria
+drug,cabozantinib,cabometyx|cometriq|omcazio
+drug,cadexomer iodine,iodoflex|iodosorb
+drug,caffeine,anacin|anacin advanced headache formula|arthriten inflammatory pain|ascomp|bc arthritis|bc original formula|backaid ipf|backprin|cafcit|cafergot|capacet|esgic|exaprin|excedrin|excedrin mild headache|excedrin quick tab|excedrin tension headache|fioricet|fioricet with codeine|jet-alert|migergot|no doz|norgesic|orphengesic|pamprin max formula|panadol extra|pep-back|repan|saleto|stanback headache powder reformulated jan 2011|trezix|vanatol|vanquish|vivarin|vtol
+drug,calamine,baby anti monkey butt diaper rash cream|caladryl|calagesic|lantiseptic multi-purpose
+drug,calaspargase pegol,asparlas
+drug,calcifediol,rayaldee
+drug,calcipotriene,attero|calcitrene|dovonex|enstilar|pellix|sorilux|taclonex|wynzora
+drug,calcitriol,rocaltrol|vectical
+drug,calcium acetate,calphron|domeboro|nutrilyte|phoslo|phoslyra
+drug,calcium ascorbate,encora am tablet|encora pm tablet|ferrex 150 forte plus|multigen|multigen plus
+drug,calcium carbonate,alka-mints|alkums|cal gest|caltrate|caltrate plus d|chooz|duo fusion|encora am tablet|encora pm tablet|florical|folbecal|folgard os|gas-x total relief|gas-x with maalox|healthy mama|lactocal|maalox max quick dissolve|magnebind|monocal|mylicon children's|nutralox|os-cal 500 with d|oscal 500|osteo-poretical|oysco 500 with d|oysco d|pepcid complete|pepto-bismol children's|phazyme gas & acid|rolaids reformulated aug 2006|slow-mag reformulated feb 2012|titralac|tums|tums dual action|tums with gas relief|viactiv calcium plus d
+drug,calcium chloride,bss ophthalmic solution|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|dianeal low calcium 1.5|dianeal low calcium 2.5|dianeal low calcium 4.25|dianeal pd-2/1.5|dianeal pd-2/2.5|dianeal pd-2/4.25|extraneal
+drug,calcium citrate,calcet
+drug,calcium gluconate,calgonate
+drug,calcium glycerophosphate,prelief
+drug,calcium phosphate,medi-lyte
+drug,calcium polycarbophil,equalactin|fiber tab|fibercon
+drug,calcium threonate,ferrex 150 forte plus|multigen|multigen plus
+drug,calfactant,infasurf
+drug,camizestrant,etcamah
+drug,camphor,anbesol cold sore therapy|benadryl children's anti-itch|boroleum|campho-phenique|camphor ice|dermasarra|dragon|fast freeze|flexall ultra plus|freeze it|ivy dry super continuous spray|ivy-dry cream|mentholatum|ortho-nesic|polar freeze|rhuli|sombra warm pain relieving gel|vaporex
+drug,canagliflozin,invokamet|invokana
+drug,canakinumab,ilaris
+drug,candesartan,atacand|atacand hct
+drug,cangrelor,kengreal
+drug,cannabidiol,epidiolex
+drug,cantharidin,ycanth
+drug,capecitabine,xeloda
+drug,capivasertib,truqap
+drug,caplacizumab,cablivi
+drug,capmatinib,tabrecta
+drug,capsaicin,capzasin quick relief|capzasin-hp|capzasin-p|castiva warming|dendracin neurodendraxcin|doloracin with lidocaine|lidopro|medi-derm|medi-derm with lidocaine|medrox|menthac arthritis cream with capsaicin|qutenza|sloan's liniment|xoten-c|ziks pain relief|zostrix|zostrix sports
+drug,carbachol,isopto carbachol|miostat|yuvezzi
+drug,carbamazepine,carbatrol|epitol|equetro|tegretol
+drug,carbamide peroxide,auraphene-b|clearcanal|debrox|e-r-o|gly-oxide|mollifene|murine ear
+drug,carbidopa,crexont|dhivy|duopa|lodosyn|rytary|sinemet|stalevo|vyalev
+drug,carbinoxamine,carbzah|karbinal|ryvent
+drug,carbocysteine,availnex
+drug,carboplatin,kyxata|paraplatin
+drug,carboprost,hemabate
+drug,carboxymethylcellulose,eyes alive lubricating|theratears
+drug,carfilzomib,kyprolis
+drug,carglumic acid,carbaglu
+drug,cariprazine,vraylar
+drug,carisoprodol,soma|vanadom
+drug,carmustine,bicnu|gliadel
+drug,carvedilol,coreg
+drug,casimersen,amondys 45
+drug,caspofungin,cancidas
+drug,castor oil,venelex
+drug,cedazuridine,inqovi
+drug,cefepime,exblifep|zaynich
+drug,cefiderocol,fetroja
+drug,cefixime,suprax
+drug,cefotaxime,claforan
+drug,cefotetan,cefotan
+drug,ceftaroline fosamil,teflaro
+drug,ceftazidime,avycaz|fortaz|tazicef
+drug,ceftobiprole,zevtera
+drug,ceftolozane,zerbaxa
+drug,celecoxib,celebrex|consensi|elyxyb|seglentis|vyscoxa
+drug,cellulose,unifiber
+drug,cemdisiran,livsayis
+drug,cemiplimab,libtayo
+drug,cenegermin,oxervate
+drug,cenobamate,xcopri
+drug,centanafadine,simtriyo
+drug,ceritinib,zykadia
+drug,cerliponase,brineura
+drug,certolizumab pegol,cimzia
+drug,cetirizine,aller-tec|aller-tec d|quzyttir|wal zyr 24 hour allergy|wal zyr d|wal-zyr|zerviate|zyrtec|zyrtec-d
+drug,cetrorelix,cetrotide
+drug,cetuximab,erbitux
+drug,cetylpyridinium,bucalsep|cepacol antibacterial mouthwash|crest mouthwash|orasep reformulated dec 2013
+drug,cevimeline,evoxac
+drug,chenodeoxycholate,chenodal|ctexli
+drug,"chikungunya virus antigen, live attenuated lr2006 opy1 strain",ixchiq
+drug,"chikungunya virus antigen, recombinant senegal strain 37997",vimkunya
+drug,chlophedianol,ninjacof|ninjacof a|vanacof ac
+drug,chlorambucil,leukeran
+drug,chlorcyclizine,ahist antihistamine|dallergy reformulated nov 2011|stahist ad
+drug,chlordiazepoxide,librax
+drug,chlorhexidine,avagard|bactoshield|betasept|chloraprep|dyna-hex|exidine|hibiclens|nupro chlorhexidine|oro clense|paroex|peridex|periochip|periogard
+drug,chlorophyll,derifil
+drug,chloroprocaine,clorotekal|iheezo|nesacaine
+drug,chlorothiazide,diuril
+drug,chloroxylenol,cortane-b|foille|perigiene
+drug,chlorpheniramine,aller-chlor|chlor-trimeton|poly hist pd|tuxarin|wal-finate
+drug,chlorthalidone,edarbyclor|hemiclor|tenoretic|thalitone
+drug,chlorzoxazone,lorzone
+drug,cholecalciferol,animi-3 with vitamin d|calcet|caltrate gummy bites|caltrate plus d|d-vi-sol|decara|delta d3|dialyvite vitamin d3 max|encora am tablet|encora pm tablet|folditam|folgard os|folixate|fosamax plus d|infuvite|infuvite pediatric|lactocal|mvc-fluoride|maximum d3|multi-delyn|os-cal 500 with d|osteo-poretical|oysco 500 with d|oysco d|poly-vi-sol|relion glucose|replesta nx|thera-d|tri-vi-sol|viactiv calcium plus d|vitafol-one
+drug,cholestyramine resin,prevalite|questran
+drug,cholic acid,cholbam
+drug,chondroitin sulfates,cidaflex|cosamin|discovisc|optiflex-c|schiff|viscoat
+drug,chorionic gonadotropin,novarel|ovidrel|pregnyl
+drug,chromic chloride,multitrace-4|multitrace-5
+drug,chromium picolinate,fiber choice weight management
+drug,ciclesonide,alvesco|omnaris|zetonna
+drug,ciclopirox,ciclodan|loprox
+drug,cilastatin,primaxin|recarbrio
+drug,ciltacabtagene autoleucel,carvykti
+drug,cimetidine,tagamet
+drug,cinacalcet,sensipar
+drug,cipaglucosidase alfa,pombiliti
+drug,ciprofloxacin,cetraxal|ciloxan|cipro|cipro hc|ciprodex|otovel
+drug,cisatracurium,nimbex
+drug,cisplatin,axycis
+drug,citalopram,celexa
+drug,citicoline,ceraxon
+drug,citric acid,alka-seltzer|clenpiq|cytra 2|cytra-3|cytra-k|e-z-gas ii|oracit|phexx|phexxi|renacidin
+drug,cladribine,mavenclad
+drug,clascoterone,winlevi
+drug,clavulanate,augmentin
+drug,clemastine,clemasz|clemsza|dayhist-1|tavist|wal-hist 12 hr relief
+drug,clesrovimab,enflonsia
+drug,clevidipine,cleviprex
+drug,clidinium,librax
+drug,clindamycin,acanya|cabtreo|cleocin|cleocin-t|clindacin|clindagel|clindamax|clindesse|neuac|onexton|veltin|xaciato|ziana
+drug,clobazam,onfi|sympazan
+drug,clobetasol,byqlovi|clobex|clodan|impoyz|temovate|tovet
+drug,clocortolone,cloderm
+drug,clofarabine,clolar
+drug,clofazimine,lamprene
+drug,clomiphene,clomid|milophene
+drug,clomipramine,anafranil
+drug,clonazepam,klonopin
+drug,clonidine,catapres|duraclon|javadin|kapvay|nexiclon|onyda|qlonilik
+drug,clopidogrel,plavix
+drug,clorazepate,tranxene
+drug,clotrimazole,alevazol|clotic|cruex antifungal|fungicure solution|lasolex liquid|lotrimin|trimazole
+drug,clozapine,clozaril|versacloz
+drug,coagulation factor ix recombinant immunoglobulin g1 fusion protein,alprolix
+drug,coal tar,ala seb t|balnetar|cutar|dhs tar shampoo|denorex therapeutic reformulated mar 2013|ionil t|mg 217 psoriasis|medicasp|oxipor vhc|psoriasin|scytera|tarsum reformulated|x-seb t pearl|x-seb t plus
+drug,cobicistat,evotaz|genvoya|prezcobix|stribild|symtuza|tybost
+drug,cobimetinib,cotellic
+drug,cocaine,goprelto|numbrino
+drug,cocoa butter,calmol
+drug,codeine,ascomp|brovex cb|brovex pbc|cheratussin|fioricet with codeine|lortuss ex|m-clear wc|m-end max d|m-end pe|mar-cof cg|ninjacof xg|tuxarin|tylenol with codeine
+drug,colchicine,colcrys|gloperba|lodoco|mitigare
+drug,colesevelam,welchol
+drug,colestipol,colestid
+drug,colistin,coly mycin m|cortisporin-tc
+drug,collagenase,santyl
+drug,collagenase clostridium histolyticum,xiaflex
+drug,colloidal oatmeal,eucerin eczema relief
+drug,concizumab,alhemo
+drug,conivaptan,vaprisol
+drug,copanlisib,aliqopa
+drug,copper,miudella|paragard
+drug,copper histidinate,zycubo
+drug,copper sulfate,concept ob|hemax|hemocyte plus|lactocal|macuvite with lutein|multitrace-4|multitrace-5|multrys|tandem plus|tralement
+drug,corn starch,mexsana|soothe & cool powder
+drug,corticotropin,acthar|cortrophin
+drug,cosibelimab,unloxcyt
+drug,crinecerfont,crenessity
+drug,crisaborole,eucrisa
+drug,crizanlizumab,adakveo
+drug,crizotinib,xalkori
+drug,crofelemer,mytesi
+drug,cromolyn,gastrocrom|nasalcrom
+drug,crotamiton,crotan|eurax
+drug,crovalimab,piasky
+drug,cupric oxide,nicazel|nicomide
+drug,cuprous oxide,ocuvite|ocuvite lutein|preservision|preservision with lutein|vitafol-one
+drug,cyclobenzaprine,amrix|fexmid|tonmya
+drug,cyclopentolate,cyclogyl|cyclomydril|cylate
+drug,cyclophosphamide,frindovyx
+drug,cycloserine,seromycin
+drug,cyclosporine,cequa|gengraf|neoral|restasis|sandimmune|verkazia|vevye
+drug,cyproheptadine,cyprolara
+drug,cysteamine,cystadrops|cystagon|cystaran|procysbi
+drug,cysteine,elcys|nouress|premasol|trophamine 10 %|trophamine 6 %
+drug,cytarabine,vyxeos
+drug,cytomegalovirus immune globulin,cytogam
+drug,dabigatran etexilate,pradaxa
+drug,dabrafenib,tafinlar
+drug,dacomitinib,vizimpro
+drug,dactinomycin,cosmegen
+drug,dalbavancin,dalvance
+drug,dalfampridine,ampyra
+drug,dalteparin,fragmin
+drug,damoctocog alfa pegol,jivi
+drug,danicopan,voydeya
+drug,dantrolene,dantrium|revonto|ryanodex
+drug,dapagliflozin,farxiga|qtern|xigduo
+drug,daprodustat,jesduvroq
+drug,dapsone,aczone
+drug,daptomycin,dapzura
+drug,daratumumab,darzalex|darzalex faspro
+drug,daraxonrasib,rasonque
+drug,darbepoetin alfa,aranesp
+drug,daridorexant,quviviq
+drug,darifenacin,enablex
+drug,darolutamide,nubeqa
+drug,darunavir,prezcobix|prezista|symtuza
+drug,dasatinib,phyrago|sprycel
+drug,dasiglucagon,zegalogue
+drug,datopotamab deruxtecan,datroway
+drug,daunorubicin,vyxeos
+drug,decitabine,dacogen|inqovi
+drug,defactinib,fakzynja
+drug,deferasirox,exjade|jadenu
+drug,deferiprone,ferriprox
+drug,deferoxamine,desferal
+drug,defibrotide,defitelio
+drug,deflazacort,emflaza|jaythari|kymbee|pyquvi
+drug,degarelix,firmagon
+drug,delafloxacin,baxdela
+drug,delandistrogene moxeparvovec,elevidys
+drug,delgocitinib,anzupgo
+drug,"dengue virus live antigen, cyd serotype 1",dengvaxia
+drug,"dengue virus live antigen, cyd serotype 2",dengvaxia
+drug,"dengue virus live antigen, cyd serotype 3",dengvaxia
+drug,"dengue virus live antigen, cyd serotype 4",dengvaxia
+drug,denileukin diftitox,lymphir
+drug,denosumab,aukelso|bildyos|bilprevda|bomyntra|boncresa|bosaya|conexxence|enoby|jubbonti|jubereq|osenvelt|ospomyv|osvyrti|oziltus|prolia|stoboclo|wyost|xbryk|xgeva|xtrenbo
+drug,deoxycholate,kybella
+drug,depemokimab,exdensur
+drug,desflurane,suprane
+drug,desipramine,norpramin
+drug,desloratadine,clarinex|clarinex-d
+drug,desmopressin,ddavp|desmoda|nocdurna|noctiva|stimate
+drug,desonide,desowen|tridesilon|verdeso
+drug,desoximetasone,topicort
+drug,desvenlafaxine,khedezla|pristiq
+drug,deucravacitinib,sotyktu
+drug,deuruxolitinib,leqselvi
+drug,deutetrabenazine,austedo
+drug,deutivacaftor,alyftrek
+drug,dexamethasone,ciprodex|decadron|dexlyt|dextenza|dexycu|hemady|maxidex|maxitrol|ozurdex|poly-dex|tobradex
+drug,dexbrompheniramine,ala-hist ir|m-end max d
+drug,dexchlorpheniramine,ryclora
+drug,dexlansoprazole,dexilant
+drug,dexmedetomidine,igalmi|precedex
+drug,dexmethylphenidate,azstarys|focalin
+drug,dexpanthenol,eldertonic|ellis tonic|infuvite|infuvite pediatric
+drug,dexrazoxane,totect
+drug,dextran 70,bion tears|tears naturale forte
+drug,dextroamphetamine,adderall|dexedrine|mydayis|procentra|xelstrym|zenzedi
+drug,dextromethorphan,auvelity|babee cof|bromfed dm|buckley's cough suppressant|cepacol sore throat plus cough|cepastat sore throat & cough|chloraseptic sore throat + cough|creomulsion|dayquil cough|delsym|elixsure cough|nuedexta|robafen cough|scot-tussin dm cough chasers|scot-tussin diabetic cf
+drug,diazepam,diastat|libervant|valium|valtoco
+drug,diazoxide,proglycem|vykat
+drug,dibasic potassium phosphate,clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|isolyte p
+drug,dibucaine,nupercainal
+drug,dichlorphenamide,keveyis|ormalvi
+drug,diclofenac,aleve arthritis pain|arthrotec|cambia|cataflam|flector|licart|lofena|pennsaid|trifena|voltaren|xiclo|zipsor|zorvolex
+drug,dicyclomine,bentyl
+drug,diethylpropion,tenuate
+drug,difamilast,adquey
+drug,difelikefalin,korsuva
+drug,difenoxin,motofen
+drug,diflorasone,apexicon|psorcon
+drug,diflunisal,dolobid
+drug,difluprednate,durezol
+drug,digoxin,digox|lanoxin
+drug,digoxin antibodies fab fragments,digifab
+drug,dihematoporphyrin ether,photofrin
+drug,dihydrocodeine,trezix
+drug,dihydroergotamine,atzumi|brekiya|migranal|trudhesa
+drug,dihydroxyacetone,chromelin
+drug,diltiazem,cardizem|cartia|dilt|diltzac|matzim|taztia|tiadylt|tiazac
+drug,dimenhydrinate,dramamine|driminate|triptone|wal-dram
+drug,dimercaprol,bal in oil
+drug,dimethicone,a+d diaper rash|baza cleanse and protect|baza-protect|comfort shield|cool bottoms|dermasil|mederma pm|mederma stretch mark therapy|moisturel therapeutic|monistat soothing care|neutraphor|normlshield|rash relief antibacterial|rash relief antifungal|rash relief clear|rash relief with zinc oxide|theraseal hand protection
+drug,dimethyl fumarate,tecfidera
+drug,dimethyl sulfoxide,fungizyl|rimso-50
+drug,dinoprostone,cervidil|prepidil
+drug,dinutuximab,unituxin
+drug,diosmin,vasoflex d1
+drug,diphenhydramine,acetadryl|aleve pm|banophen|banophen cream|benadryl|benadryl allergy plus congestion|benadryl itch stopping|benadryl-d allergy and sinus|calagel|calagel reformulated jun 2019|dermamycin|diphedryl|diphenhist|doans pm|dormin|excedrin pm|excedrin pm triple action|genahist|legatrin pm|motrin pm|nytol|panadol pm|pediaclear cough|percogesic reformulated jan 2011|siladryl|simply sleep|sleepinal|sominex|the itch eraser|twilite|tylenol pm|unisom sleep|unisom with pain relief|vanamine|wal-dryl|wal-dryl allergy|wal-dryl childrens|wal-dryl pe|wal-dryl-d|wal-sleep z|wal-som|wal-som maximum strength|z-sleep|zzzquil
+drug,diphenoxylate,lomotil
+drug,"diphtheria toxoid vaccine, inactivated",adacel|boostrix|daptacel|infanrix|kinrix|pediarix|pentacel|quadracel|tdvax|tenivac|vaxelis
+drug,diroximel fumarate,vumerity
+drug,disopyramide,norpace
+drug,disulfiram,antabuse
+drug,docetaxel,beizray|docivyx
+drug,docosahexaenoate,ocean blue nutritionals omega-3 1450
+drug,docosanol,abreva
+drug,docusate,colace|colace w/sennosides|dok|doculase|docusol|enemeez|enemeez plus|ferralet 90|ferraplus|hemax|laxacin|pedia-lax liquid|phillips stool softener|prolaxa|promolaxin|senokot-s|senexon s|senosol-ss|surfak stool softener
+drug,dodecyl sulfate,trimo san
+drug,dofetilide,tikosyn
+drug,dolasetron,anzemet
+drug,dolutegravir,dovato|juluca|tivicay|triumeq
+drug,donanemab,kisunla
+drug,donepezil,adlarity|aricept|namzaric
+drug,donidalorsen,dawnzera
+drug,donislecel,lantidra
+drug,doravirine,delstrigo|idvynso|pifeltro
+drug,dordaviprone,modeyso
+drug,dornase alfa,pulmozyme
+drug,dorzolamide,cosopt
+drug,dostarlimab,jemperli
+drug,dotatate,bexlutry|lutathera
+drug,doxapram,dopram
+drug,doxazosin,cardura
+drug,doxecitine,kygevvi
+drug,doxepin,prudoxin|silenor|zonalon
+drug,doxercalciferol,hectorol
+drug,doxorubicin,adriamycin|caelyx|doxil|oxderys
+drug,doxribtimine,kygevvi
+drug,doxycycline,acticlate|adoxa|alodox|avidoxy|doryx|doxy|mondoxyne|morgidox|oracea|periostat|targadox|vibramycin
+drug,doxylamine,aldex an|bonjesta|diclegis|unisom|wal-som (doxylamine)
+drug,dronabinol,marinol|syndros
+drug,dronedarone,multaq
+drug,droxidopa,northera
+drug,dulaglutide,trulicity
+drug,duloxetine,cymbalta|drizalma|irenka
+drug,dupilumab,dupixent
+drug,durlobactam,xacduro
+drug,durvalumab,imfinzi
+drug,dutasteride,avodart|jalyn
+drug,duvelisib,copiktra
+drug,dyclonine,dyclopro|sucrets|sucrets sore throat
+drug,ecallantide,kalbitor
+drug,econazole,ecoza
+drug,ecothiopate,phospholine iodide
+drug,eculizumab,bkemv|epysqli|soliris
+drug,edaravone,radicava
+drug,edoxaban,savaysa
+drug,efavirenz,atripla|symfi
+drug,efbemalenograstim alfa,ryzneuta
+drug,efgartigimod alfa,vyvgart|vyvgart hytrulo
+drug,efinaconazole,jublia
+drug,eflapegrastim,rolvedon
+drug,eflornithine,iwilfin
+drug,efmoroctocog alfa,eloctate
+drug,eicosapentaenoate,ocean blue nutritionals omega-3 1450
+drug,elacestrant,orserdu
+drug,eladocagene exuparvovec,kebilidi
+drug,elafibranor,iqirvo
+drug,elagolix,orilissa
+drug,elamipretide,forzinity
+drug,elapegademase,revcovi
+drug,elbasvir,zepatier
+drug,eletriptan,relpax
+drug,eliglustat,cerdelga
+drug,elinzanetant,lynkuet
+drug,elivaldogene autotemcel,skysona
+drug,elosulfase alfa,vimizim
+drug,elotuzumab,empliciti
+drug,elranatamab,elrexfio
+drug,eltrombopag,alvaiz|promacta
+drug,eluxadoline,viberzi
+drug,elvitegravir,genvoya|stribild
+drug,emapalumab,gamifant
+drug,emicizumab,hemlibra
+drug,empagliflozin,glyxambi|jardiance|synjardy|trijardy
+drug,emtricitabine,atripla|biktarvy|complera|descovy|emtriva|genvoya|odefsey|stribild|symtuza|truvada
+drug,enalapril,epaned|vaseretic|vasotec
+drug,enasidenib,idhifa
+drug,encorafenib,braftovi
+drug,enfortumab,padcev
+drug,enfuvirtide,fuzeon
+drug,enlicitide,lipfendra
+drug,enmetazobactam,exblifep
+drug,enoxaparin,lovenox
+drug,ensartinib,ensacove
+drug,ensifentrine,ohtuvayre
+drug,ensitrelvir,xocova
+drug,entacapone,comtan|stalevo
+drug,entecavir,baraclude
+drug,entrectinib,rozlytrek
+drug,enzalutamide,xtandi
+drug,epcoritamab,epkinly
+drug,ephedrine,akovaz|bronkaid|bronkaid max|emerphed|primatene with ephedrine|primatene with ephedrine & guaifenesin|rezipres
+drug,epinephrine,adrenalin|articadent|auvi-q|citanest forte|epipen|flavalta|lignospan|marcaine with epinephrine|neffy|orabloc|primatene mist inhaler|sensorcaine with epinephrine|septocaine|symjepi|ultacan|vivacaine|xylocaine with epinephrine|zorcaine
+drug,epirubicin,ellence
+drug,eplerenone,inspra
+drug,eplontersen,wainua
+drug,epoetin alfa,epogen|procrit|retacrit
+drug,epoprostenol,flolan|veletri
+drug,eptinezumab,vyepti
+drug,eravacycline,xerava
+drug,erdafitinib,balversa
+drug,erenumab,aimovig
+drug,ergocalciferol,calcidol|drisdol
+drug,ergotamine,cafergot|ergomar|migergot
+drug,eribulin,halaven
+drug,erlotinib,tarceva
+drug,ertapenem,invanz
+drug,ertugliflozin,segluromet|steglatro|steglujan
+drug,erythromycin,benzamycin|e.e.s.|emcin clear|emgel|ery|ery-tab|eryped|erygel|erythrocin|erythrocin stearate|eyemycin|theramycin
+drug,escitalopram,lexapro
+drug,esketamine,spravato
+drug,eslicarbazepine,aptiom
+drug,esmolol,brevibloc
+drug,esomeprazole,nexium|vimovo
+drug,estradiol,alora|bijuva|climara|climara pro|combipatch|delestrogen|depo-estradiol|divigel|dotti|elestrin|estrace|estring|estrogel|evamist|femring|imvexxy|lyllana|menostar|minivelle|myfembree|vagifem|vivelle|yuvafem
+drug,estramustine,emcyt
+drug,"estrogens, conjugated (usp)",duavee|premarin
+drug,"estrogens, esterified (usp)",covaryx|estratest|menest
+drug,eszopiclone,lunesta
+drug,etanercept,enbrel|eticovo
+drug,etelcalcetide,parsabiv
+drug,eteplirsen,exondys
+drug,ethacrynate,edecrin
+drug,ethambutol,myambutol
+drug,ethanol,avagard
+drug,ethanolamine oleate,ethamolin
+drug,ethinyl estradiol,annovera|eluryng|enilloring|fyavolv|gwyn lo|haloette|jevantique|jinteli|nuvaring|twirla|xulane|zafemy
+drug,ethionamide,trecator
+drug,ethosuximide,zarontin
+drug,etodolac,lodine
+drug,etomidate,amidate
+drug,etonogestrel,eluryng|enilloring|haloette|nexplanon|nuvaring
+drug,etoposide,avopef|etopophos|toposar|vepesid
+drug,etranacogene dezaparvovec,hemgenix
+drug,etrasimod,velsipity
+drug,etravirine,intelence
+drug,etripamil,cardamyst
+drug,etuvetidigene autotemcel,waskyra
+drug,eucalyptol,listerine antiseptic|listerine ultraclean
+drug,everolimus,afinitor|torpenz|yulithira|zortress
+drug,evinacumab,evkeeza
+drug,evolocumab,repatha
+drug,exagamglogene autotemcel,casgevy
+drug,exemestane,aromasin
+drug,exenatide,bydureon|byetta
+drug,ezetimibe,nexlizet|roszet|vytorin|zetia
+drug,factor ix,alphanine sd|balfaxar|benefix|idelvion|ixinity|kcentra|rebinyn|rixubis
+drug,factor ix complex,profilnine
+drug,factor vii,balfaxar|kcentra
+drug,factor viii,advate|adynovate|afstyla|alphanate|esperoct|hemofil|humate-p|koate|kogenate|kovaltry|novoeight|nuwiq|obizur|recombinate|wilate|xyntha
+drug,factor viia,novoseven|sevenfact
+drug,factor x,balfaxar|coagadex|kcentra
+drug,factor xiii,corifact|tretten
+drug,famotidine,duexis|duo fusion|pepcid|pepcid complete|tums dual action|zantac reformulated aug 2022
+drug,faricimab,vabysmo
+drug,febuxostat,uloric
+drug,"fecal microbiota spores, live",vowst
+drug,"fecal microbiota, live",rebyota
+drug,fedratinib,inrebic
+drug,felbamate,felbatol
+drug,fenfluramine,fintepla
+drug,fenofibrate,antara|fenoglide|fibricor|lipofen|tricor|trilipix
+drug,fenoprofen,fenopron|nalfon
+drug,fentanyl,abstral|actiq|fentora|ionsys
+drug,ferric carboxymaltose,injectafer
+drug,ferric citrate,auryxia
+drug,ferric derisomaltose,monoferric
+drug,ferric maltol,accrufer
+drug,ferric pyrophosphate,triferic
+drug,ferric subsulfate solution,astringyn
+drug,ferrous asparto glycinate,ferrex 150 forte plus|multigen|multigen plus
+drug,ferrous bisglycinate,irospan tablet
+drug,ferrous fumarate,concept ob|dialyvite 800 with iron|ferocon|ferrimin 150|ferrocite|folivane-f|hematogen|hemocyte|hemocyte plus|hemocyte-f|integra f|lactocal|multigen plus|tandem|tandem plus
+drug,ferrous gluconate,ferate|fergon
+drug,ferrous sulfate,feosol|fer-in-sol|folitab|slow-fe
+drug,ferumoxytol,feraheme
+drug,fesoterodine,toviaz
+drug,fexofenadine,allegra|allegra-d|wal-fex|wal-fex d
+drug,fezolinetant,veozah
+drug,fibrinogen,artiss|evarrest|evicel|fesilty|fibryga|riastap|tachosil|tisseel|vistaseal
+drug,fidanacogene elaparvovec,beqvez
+drug,fidaxomicin,dificid
+drug,filgrastim,filkri|granix|neupogen|nivestym|nypozi|releuko|zarxio
+drug,finafloxacin,xtoro
+drug,finasteride,entadfi|propecia|proscar
+drug,finerenone,kerendia
+drug,fingolimod,gilenya|tascenso
+drug,fish oil (containing omega-3 acids),omegaven
+drug,fitusiran,qfitlia
+drug,flibanserin,addyi
+drug,fluconazole,diflucan
+drug,flucytosine,ancobon
+drug,fluocinolone,derma-smoothe fs|dermotic|flac|iluvien|neo-synalar|otovel|retisert|synalar|tri-luma|yutiq
+drug,fluocinonide,vanos
+drug,fluorescein,altafluor|flucaine|fluoracaine
+drug,fluorometholone,fml|fml forte liquifilm|flarex
+drug,fluorouracil,adrucil|carac|efudex|favlyxa|fluoroplex|tolak
+drug,fluoxetine,prozac|symbyax
+drug,flurandrenolide,cordran
+drug,flurbiprofen,ansaid|lurbipr|lurbiro|ocufen
+drug,flutamide,eulexin
+drug,fluticasone,advair|airduo|aller-flo|armonair|arnuity|beser|breo|clarispray|cutivate|dymista|flonase|flonase sensimist|flovent|fluticare|trelegy|wixela|xhance
+drug,fluvastatin,lescol
+drug,folic acid,animi-3 with vitamin d|concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|encora am tablet|encora pm tablet|ferocon|ferralet 90|ferraplus|ferrex 150 forte|ferrex 150 forte plus|folacin|folbecal|folbee|folbic|folditam|folgard|folgard os|folitab|folivane-f|foltabs|foltrate|hematogen|hemax|hemocyte plus|hemocyte-f|icar-c plus|iferex 150 forte|infuvite|infuvite pediatric|integra f|irospan tablet|lactocal|mtx support|mvc-fluoride|multigen plus|nicazel|nicomide|poly iron 150 forte|pregnitude|quiofic|rena-vite|tandem plus|vita-respa|vitafol-one
+drug,follicle stimulating hormone,menopur
+drug,follitropin alfa,gonal f
+drug,follitropin beta,follistim
+drug,fondaparinux,arixtra
+drug,formic acid,irospan tablet
+drug,formoterol,bevespi|breyna|breztri|duaklir|dulera|perforomist|symbicort|trimbow
+drug,fosamprenavir,lexiva
+drug,fosaprepitant,emend injection|focinvez|navitrux
+drug,foscarnet,foscavir
+drug,fosdenopterin,nulibry
+drug,fosfomycin,contepo
+drug,fosphenytoin,cerebyx
+drug,fostamatinib,tavalisse
+drug,fostemsavir,rukobia
+drug,fremanezumab,ajovy
+drug,frovatriptan,frova
+drug,fructose,emetrol
+drug,fruquintinib,fruzaqla
+drug,fulvestrant,cligavyx|faslodex
+drug,furosemide,furoscix|lasix
+drug,futibatinib,lytgobi
+drug,gabapentin,gabarone|gralise|horizant|neurontin|relgaabi
+drug,galcanezumab,emgality
+drug,galsulfase,naglazyme
+drug,ganaxolone,ztalmy
+drug,ganciclovir,zirgan
+drug,ganirelix,fyremadel
+drug,garadacimab,andembry
+drug,garetosmab,pasatru
+drug,gatifloxacin,zymaxid
+drug,gedatolisib,revtorpyk
+drug,gefitinib,iressa
+drug,gefurulimab,klygefa
+drug,gemcitabine,avgemsi|infugem|inlexzo
+drug,gemfibrozil,lopid
+drug,gemtuzumab ozogamicin,mylotarg
+drug,gentamicin,gentak
+drug,gepirone,exxua
+drug,gepotidacin,blujepa
+drug,gilteritinib,xospata
+drug,giredestrant,wilserdly
+drug,givinostat,duvyzat
+drug,givosiran,givlaari
+drug,glasdegib,daurismo
+drug,glatiramer,copaxone|glatopa
+drug,glecaprevir,mavyret
+drug,glimepiride,duetact
+drug,glipizide,glucotrol
+drug,glofitamab,columvi
+drug,glucagon,baqsimi|glucagen|gvoke
+drug,glucarpidase,voraxaze
+drug,gluconolactone,renacidin
+drug,glucosamine,cidaflex|cosamin|optiflex-g|schiff
+drug,glucose,clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|dex4|dianeal low calcium 1.5|dianeal low calcium 2.5|dianeal low calcium 4.25|dianeal pd-2/1.5|dianeal pd-2/2.5|dianeal pd-2/4.25|emetrol|enfamil glucose|glucoburst|glutose|insta-glucose|ionosol-mb|isolyte p|normosol-m|normosol-r in 5 % dextrose|relion glucose
+drug,glutamate,"aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinisol 15|glutamic-500|plenamine|premasol|prosol|trophamine 10 %|trophamine 6 %"
+drug,glutamine,endari
+drug,glyburide,glynase
+drug,glycerin,abreva rapid pain relief|blink dry eye|chloraseptic max spray|oasis tears|pedia-lax liquid glycerin suppositories|pretz|recticare wipes|regener-eyes|soothe lubricant eye drops|tears naturale forte
+drug,glycerol phenylbutyrate,ravicti
+drug,glyceryl phosphate,glycophos
+drug,glycine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,glycolate,aqua glycolic shampoo and body cleanser
+drug,glycopyrronium,bevespi|breztri|cuvposa|dartisla|glycate|glyrx|lonhala|prevduo|qbrexza|robinul|trimbow
+drug,golimumab,simponi
+drug,golodirsen,vyondys 53
+drug,goserelin,zoladex
+drug,granisetron,granisol|sancuso|sustol
+drug,grazoprevir,zepatier
+drug,griseofulvin,fulvicin p/g
+drug,guaiacol,methagual
+drug,guaifenesin,allfen jr|bidex|bronkaid|cheratussin|diabetic tussin ex|liquibid|lortuss ex|m-clear wc|mar-cof cg|mucinex|ninjacof xg|obredon|primatene with ephedrine & guaifenesin|refenesen|robafen|scot-tussin|siltussin
+drug,guanfacine,intuniv
+drug,guselkumab,tremfya
+drug,halcinonide,halog
+drug,halobetasol,bryhali|duobrii|lexette|ultravate
+drug,haloperidol,haldol
+drug,hemin,panhematin
+drug,heparin,defencath
+drug,hepatitis a vaccine (inactivated) strain hm175,havrix|twinrix
+drug,"hepatitis a virus strain cr 326f antigen, inactivated",vaqta
+drug,hepatitis b immune globulin,hepagam b|hyperhep b|nabi-hb
+drug,hepatitis b surface antigen vaccine,engerix-b|heplisav-b|pediarix|prehevbrio|recombivax|twinrix|vaxelis
+drug,"herpesvirus 1, human",imlygic
+drug,hesperidin,vasoflex d1
+drug,hetastarch,hespan|hextend
+drug,hexylresorcinol,st-37|sucrets original
+drug,histamine,activon arthritis
+drug,histidine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,histrelin,supprelin
+drug,homatropine,homatropaire|hycodan|hydromet
+drug,human vaccinia immune globulin,cnj-016
+drug,human-bovine reassortant rotavirus strain g1 vaccine,rotateq
+drug,human-bovine reassortant rotavirus strain g2 vaccine,rotateq
+drug,human-bovine reassortant rotavirus strain g3 vaccine,rotateq
+drug,human-bovine reassortant rotavirus strain g4 vaccine,rotateq
+drug,human-bovine reassortant rotavirus strain p1a[8] vaccine,rotateq
+drug,hyaluronate,amvisc|biolon|bionect|discovisc|durolane|euflexxa|gel-one|gel-syn|genvisc|healon|healon5|hyalgan|hymovis|ipm wound|monovisc|orthovisc|provisc|supartz|triluron|trivisc|visco-3|viscoat
+drug,hyaluronidase,amphadase|darzalex faspro|herceptin hylecta|hylenex|ocrevus zunovo|opdivo qvantig|phesgo|rituxan hycela|rybrevant faspro|tecentriq hybreza|vyvgart hytrulo
+drug,hydralazine,bidil
+drug,hydrochlorothiazide,accuretic|atacand hct|avalide|benicar hct|diovan hct|dyazide|exforge hct|hyzaar|inzirqo|lopressor hct|lotensin hct|maxzide|micardis-hct|tekturna hct|tribenzor|vaseretic|zestoretic
+drug,hydrocodone,hycet|hycodan|hydromet|hysingla|ibudone|norco|obredon|reprexain|verdrocet|vicoprofen|zohydro
+drug,hydrocortisone,ala-cort|ala-scalp|alcortin|alcortin a|alkindi|ana-lex|analpram hc|anucort-hc|anusol hc|aquanil hc|aquaphor itch relief|beta-hc|caldecort|cipro hc|cortaid|cortane-b|cortef|cortenema|corticool|cortifoam|cortisporin|cortisporin-tc|cortizone|dermacort|dermazene|dermtex hc|epifoam|evesse|gynecort|hemmorex|hemril|instacort|khindivi|locoid|micort-hc|monistat itch relief|neo-polycin hc|novacort|nucort|oticin hc|pandel|pramosone|procort 1.85/1.15|procto-kit|procto-med|procto-pak|proctocort|proctofoam-hc|proctosol|proctozone hc|recort plus|sarnol-hc|scalacort|scalpicin itch relief|solu-cortef|texacort|u-cort|vagisil satin|vanoxide-hc|vytone|westcort|xerese
+drug,hydrogen peroxide,eskata|peroxyl
+drug,hydromorphone,dilaudid
+drug,hydroquinone,tri-luma
+drug,hydroxocobalamin,cyanokit
+drug,hydroxychloroquine,plaquenil|sovuna
+drug,hydroxypropylcellulose,lacrisert
+drug,hydroxyurea,droxia|hydrea|siklos|xromi
+drug,hydroxyzine,vistaril
+drug,hylan g-f 20,synvisc
+drug,hyoscyamine,anaspaz|digenyx|digex|donnatal|ed spaz|hyophen|levbid|levsin|nulev|oscimin|phenohytro|phosphasal|symax|urelle|uretron ds|uribel|uribel tabs|urimar reformulated oct 2013|uro-blue|urogesic blue reformulated apr 2012|ustell
+drug,hypochlorite,anasept|di-dak-sol|hysept
+drug,hypromellose,bion tears|cellugel|genteal|goniosoft|goniovisc|isopto alkaline|tears naturale forte
+drug,ibalizumab,trogarzo
+drug,ibandronate,boniva
+drug,iberdomide,zenbexus
+drug,ibrexafungerp,brexafemme
+drug,ibrutinib,imbruvica
+drug,ibuprofen,addaprin|advil|caldolor|combogesic|duexis|genpril|ibu|ibudone|ibuprohm|motrin|motrin pm|neoprofen|proprinal|reprexain|samson 8|vicoprofen|wal-profen
+drug,ibutilide,corvert
+drug,icatibant,firazyr|sajazir
+drug,icodextrin,extraneal
+drug,icosapent ethyl,vascepa
+drug,icotrokinra,icotyde
+drug,idarubicin,idamycin
+drug,idarucizumab,praxbind
+drug,idecabtagene vicleucel,abecma
+drug,idelalisib,zydelig
+drug,idursulfase,elaprase
+drug,ifosfamide,ifex
+drug,iloperidone,fanapt
+drug,iloprost,aurlumyn|ventavis
+drug,imatinib,gleevec|imkeldi
+drug,imetelstat,rytelo
+drug,imiglucerase,cerezyme
+drug,imipenem,primaxin|recarbrio
+drug,imiquimod,zyclara
+drug,imlunestrant,inluriyo
+drug,immunoglobulin g,alyglo|asceniv|bivigam|cutaquig|cuvitru|flebogamma|gamastan|gammagard|gammagard erc|gammaked|gammaplex|gamunex|hizentra|octagam|panzyga|privigen|qivigy|xembify|yimmugo
+drug,inavolisib,itovebi
+drug,inclisiran,leqvio
+drug,indapamide,widaplik
+drug,indomethacin,indocin|tivorbex
+drug,inebilizumab,uplizna
+drug,infigratinib,truseltiq
+drug,infliximab,avsola|inflectra|remicade|renflexis|zymfentra
+drug,influenza a virus (h1n1) antigen,afluria 2025-2026|flumist 2025-2026|flumist 2026-2027|fluad 2025-2026|fluad 2026-2027|fluarix 2025-2026|fluarix 2026-2027|flublok 2025-2026|flublok 2026-2027|flucelvax 2025-2026|flucelvax 2026-2027|flulaval 2025-2026|flulaval 2026-2027|fluzone 2025 southern hemisphere|fluzone 2025-2026|fluzone 2026 southern hemisphere|fluzone 2026-2027
+drug,influenza a virus (h3n2) antigen,afluria 2025-2026|flumist 2025-2026|flumist 2026-2027|fluad 2025-2026|fluad 2026-2027|fluarix 2025-2026|fluarix 2026-2027|flublok 2025-2026|flublok 2026-2027|flucelvax 2025-2026|flucelvax 2026-2027|flulaval 2025-2026|flulaval 2026-2027|fluzone 2025 southern hemisphere|fluzone 2025-2026|fluzone 2026 southern hemisphere|fluzone 2026-2027
+drug,influenza a virus (h5n1) antigen,audenz
+drug,influenza a virus (h5n8) antigen,arepanrix
+drug,influenza b virus antigen,afluria 2025-2026|flumist 2025-2026|flumist 2026-2027|fluad 2025-2026|fluad 2026-2027|fluarix 2025-2026|fluarix 2026-2027|flublok 2025-2026|flublok 2026-2027|flucelvax 2025-2026|flucelvax 2026-2027|flulaval 2025-2026|flulaval 2026-2027|fluzone 2025 southern hemisphere|fluzone 2025-2026|fluzone 2026 southern hemisphere|fluzone 2026-2027
+drug,"influenza vaccine, mrna hemagglutinin glycoprotein",mflusiva 2026-2027
+drug,inositol,pregnitude
+drug,inotersen,tegsedi
+drug,inotuzumab ozogamicin,besponsa
+drug,"insulin aspart protamine, human",novolog mix
+drug,"insulin aspart, human",fiasp|garzulys|kirsty|merilog|novolog|novolog mix
+drug,insulin degludec,tresiba|xultophy
+drug,insulin detemir,levemir
+drug,insulin efsitora alfa,onswik
+drug,insulin glargine,basaglar|langlara|lantus|rezvoglar|semglee|soliqua|toujeo
+drug,"insulin glulisine, human",apidra
+drug,insulin icodec,awiqli
+drug,insulin isophane,humulin|humulin n|novolin|novolin n
+drug,insulin lispro,admelog|humalog|humalog mix|lyumjev
+drug,"insulin lispro protamine, human",humalog mix
+drug,insulin regular,afrezza|humulin|humulin r|myxredlin|novolin|novolin r
+drug,interferon alfa-n3,alferon n
+drug,interferon beta-1a,avonex|rebif
+drug,interferon beta-1b,betaseron|extavia
+drug,interferon gamma-1b,actimmune
+drug,inulin,fiber choice|fiber choice weight management
+drug,iodine povacrylex,duraprep
+drug,iodoquinol,alcortin|alcortin a|dermazene|quinja|vytone
+drug,ipilimumab,yervoy
+drug,ipratropium,atrovent|combivent
+drug,iptacopan,fabhalta
+drug,irbesartan,avalide|avapro
+drug,irinotecan,camptosar|onivyde
+drug,iron carbonyl,feosol caplet|ferralet 90|ferraplus|hemax|icar|icar c|icar-c plus|vitron-c reformulated jul 2016
+drug,iron succinyl milk protein complex,ferretts ips
+drug,iron sucrose,venofer
+drug,iron-dextran complex,infed|irospan tablet
+drug,isatuximab,sarclisa
+drug,isavuconazonium,cresemba
+drug,islatravir,idvynso
+drug,isocarboxazid,marplan
+drug,isoflurane,forane|terrell
+drug,isoleucine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,isopropyl alcohol,chloraprep|duraprep
+drug,isoproterenol,isuprel
+drug,isosorbide dinitrate,bidil|isoditrate|isochron|isordil
+drug,isotretinoin,absorica|accutane|amnesteem|claravis|myorisan|sotret|zenatane
+drug,istradefylline,nourianz
+drug,itraconazole,sporanox|tolsura
+drug,ivabradine,corlanor
+drug,ivacaftor,kalydeco|orkambi
+drug,ivermectin,sklice|soolantra|stromectol
+drug,ivosidenib,tibsovo
+drug,ixabepilone,ixempra
+drug,ixazomib,ninlaro
+drug,ixekizumab,taltz
+drug,ketamine,ketalar
+drug,ketoconazole,ketodan|kuric|nizoral|recorlev|xolegel
+drug,ketoprofen,kiprofen|orudis
+drug,ketorolac,acular|acuvail|omidria|sprix
+drug,ketotifen,alaway|claritin eye|wal-zyr itchy eye|zaditor
+drug,labetalol,trandate
+drug,lacosamide,motpoly|vimpat
+drug,lactase,lactaid
+drug,lactate,amlactin|atrac-tain|dianeal low calcium 1.5|dianeal low calcium 2.5|dianeal low calcium 4.25|dianeal pd-2/1.5|dianeal pd-2/2.5|dianeal pd-2/4.25|extraneal|geri-hydrolac|ionosol-mb|lac-hydrin|lacticare|lactinol|phexx|phexxi|u-lactin
+drug,lactulose,constulose|enulose|generlac|kristalose
+drug,lamivudine,cimduo|combivir|delstrigo|dovato|epivir|epzicom|symfi|temixys|triumeq
+drug,lamotrigine,lamictal|subvenite
+drug,lanadelumab,takhzyro
+drug,landiolol,rapiblyk
+drug,lanolin,a+d original|calmoseptine|lanashield|lansinoh|lantiseptic
+drug,lanreotide,somatuline
+drug,lansoprazole,prevacid
+drug,lanthanum carbonate,fosrenol
+drug,lapatinib,tykerb
+drug,laronidase,aldurazyme
+drug,larotrectinib,vitrakvi
+drug,lasmiditan,reyvow
+drug,latanoprost,iyuzeh|rocklatan|xalatan|xelpros
+drug,latanoprostene bunod,vyzulta
+drug,lazertinib,lazcluze
+drug,lebrikizumab,ebglyss
+drug,lecanemab,leqembi
+drug,ledipasvir,harvoni
+drug,lefamulin,xenleta
+drug,leflunomide,arava
+drug,lemborexant,dayvigo
+drug,lenacapavir,bixlenvo|sunlenca|yeztugo
+drug,lenalidomide,revlimid
+drug,leniolisib,joenja
+drug,lenvatinib,lenvima
+drug,lerodalcibep,lerochol
+drug,letermovir,prevymis
+drug,letrozole,femara
+drug,leucine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,leucovorin,vykoura
+drug,leuprolide,camcevi|eligard|fensolvi|lupron|lutrate|vabrinty
+drug,levacetylleucine,aqneursa
+drug,levalbuterol,xopenex
+drug,levamlodipine,conjupri
+drug,levetiracetam,elepsia|keppra|roweepra|spritam
+drug,levobunolol,betagan
+drug,levocarnitine,carnitor
+drug,levocetirizine,xyzal
+drug,levodopa,crexont|dhivy|duopa|inbrija|rytary|sinemet|stalevo|vyalev
+drug,levoleucovorin,fusilev|khapzory
+drug,levomefolate,folixate
+drug,levomilnacipran,fetzima
+drug,levonordefrin,carbocaine with neocobefrin
+drug,levonorgestrel,aftera|afterpill|climara pro|curae|econtra|her style|julie|kyleena|liletta|mirena|morning after|my choice|my way|new day|next choice one dose|opcicon one-step|option 2|plan b one-step|preventeza|react|shewise|skyla|take action|twirla|your choice
+drug,levorphanol,xyvona
+drug,levothyroxine,ermeza|euthyrox|levo-t|levoxyl|synthroid|thyquidity|thyrolar|tirosint|unithroid
+drug,lidocaine,abreva rapid pain relief|akten|alocane|alocane max strength|alocane plus|ana-lex|anecream|bactine|band-aid hurt-free|bondlido|bruselix|burn jel plus|doloracin with lidocaine|flavalta|glydo|lmx|lenzagel|lenzapatch|lido king|lidopro|lidopro pain relieving patch|lidopro patch|lidocan|lidocream|lidoderm|lidoguard|lidoguard pain relief|lidopatch|lidotral|lidotran|lidozen|lignospan|lipocaine|lydexa|medi-derm with lidocaine|oraqix|pliaglis|radiaguard|recticare advance cream|recticare|recticare wipes|regenecare|relador|solarcaine|staphaseptic|synera|topicaine|topicaine ultra|tranzarel|tridacaine|trifena|xolido|xylocaine|xylocaine with epinephrine|ztlido|zingo|zionodil
+drug,lifileucel,amtagvi
+drug,lifitegrast,xiidra
+drug,linaclotide,linzess
+drug,linagliptin,glyxambi|jentadueto|tradjenta|trijardy
+drug,lincomycin,lincocin
+drug,linerixibat,lynavoy
+drug,linezolid,zyvox
+drug,linoleate,encora capsule
+drug,linvoseltamab,lynozyfic
+drug,liothyronine,cytomel|liomny|thyrolar
+drug,lipase,creon|pancreaze|pertzye|viokace|zenpep
+drug,liraglutide,saxenda|victoza|xultophy
+drug,lisdexamfetamine,arynta|vyvanse
+drug,lisinopril,prinivil|qbrelis|zestoretic|zestril
+drug,lisocabtagene maraleucel,breyanzi
+drug,lithium carbonate,lithobid
+drug,liver extract,nexavir
+drug,liver stomach concentrate,ferocon|multigen
+drug,lixisenatide,soliqua
+drug,lodoxamide,alomide
+drug,lofexidine,lucemyra
+drug,lomitapide,juxtapid
+drug,lomustine,gleostine
+drug,lonafarnib,zokinvy
+drug,lonapegsomatropin,skytrofa
+drug,loncastuximab tesirine,zynlonta
+drug,loperamide,diamode|imodium|imodium advanced|imodium multi-symptom relief
+drug,lopinavir,kaletra
+drug,loratadine,alavert|alavert d|allerclear|claritin|claritin-d|cleartime indoor & outdoor allergies|loradamed|tavist non-sedating|wal-itin|wal-itin d|wal-vert
+drug,lorazepam,ativan|loreev
+drug,lorlatinib,lorbrena
+drug,losartan,arbli|cozaar|hyzaar
+drug,loteprednol etabonate,alrex|eysuvis|inveltys|lotemax|zylet
+drug,lotilaner,xdemvy
+drug,lovastatin,altoprev
+drug,lovotibeglogene autotemcel,lyfgenia
+drug,loxapine,adasuve
+drug,lubiprostone,amitiza
+drug,luliconazole,luzu
+drug,lumacaftor,orkambi
+drug,lumasiran,oxlumo
+drug,lumateperone,caplyta
+drug,lumefantrine,coartem
+drug,lunsotogene parvec,otarmeni
+drug,lurasidone,latuda
+drug,lurbinectedin,zepzelca
+drug,luspatercept,reblozyl
+drug,lusutrombopag,mulpleta
+drug,lutein,macuvite with lutein|ocuvite|ocuvite lutein|preservision with lutein
+drug,luteinizing hormone,menopur
+drug,"lymphocyte immune globulin, anti-thymocyte globulin",atgam|thymoglobulin
+drug,lysine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|l-formula|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,macitentan,opsumit|opsynvi
+drug,mafenide,sulfamylon
+drug,maftivimab,inmazeb
+drug,magaldrate,ri-mag plus
+drug,magnesium acetate,"aminosyn 3.5 % m, sulfite free|normosol-m|nutrilyte"
+drug,magnesium amino acid chelate,mg plus protein
+drug,magnesium aspartate,maginex
+drug,magnesium carbonate,acid gone|gaviscon|magnebind|magonate reformulated may 2022|medi-lyte|renacidin
+drug,magnesium chloride,"aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 % with electrolytes, sulfite-free|bss ophthalmic solution|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|dianeal low calcium 1.5|dianeal low calcium 2.5|dianeal low calcium 4.25|dianeal pd-2/1.5|dianeal pd-2/2.5|dianeal pd-2/4.25|extraneal|ionosol-mb|isolyte p|isolyte s|mag 64|normosol-r|normosol-r in 5 % dextrose|physiolyte|physiosol|plasma-lyte 148|plasmalyte a|slow-mag reformulated feb 2012"
+drug,magnesium citrate,citroma
+drug,magnesium gluconate,mag-g|magtrate
+drug,magnesium hydroxide,almacone|comfort gel|duo fusion|gelusil|maalox max|maalox plus|mintox plus|mirafast|pedia-lax chewable|pepcid complete|phillips milk of magnesia|rolaids reformulated aug 2006|tums dual action
+drug,magnesium lactate,mag-tab
+drug,magnesium oxide,beelith|clenpiq|folgard os|lactocal|mag-ox 400|phillips' cramp-free|somnicin|uro-mag|vitafol-one
+drug,magnesium salicylate,backprin|doans|doans pm|mst 600|nuprin backache|pamprin cramp formula|percogesic backache
+drug,magnesium sulfate,concept ob|eldertonic|ellis tonic|hemocyte plus|sutab|tis-u-sol
+drug,magnesium trisilicate,gaviscon chewable
+drug,malathion,ovide
+drug,manganese sulfate,concept ob|eldertonic|ellis tonic|hemocyte plus|multitrace-4|multitrace-5|multrys|tandem plus|tralement
+drug,mannitol,bronchitol|osmitrol
+drug,maralixibat,livmarli
+drug,maraviroc,selzentry
+drug,margetuximab,margenza
+drug,maribavir,livtencity
+drug,marnetegragene autotemcel,kresladi
+drug,marstacimab,hympavzi
+drug,mavacamten,camzyos
+drug,mavorixafor,xolremdi
+drug,"measles virus vaccine live, enders' attenuated edmonston strain",m-m-r ii|proquad
+drug,"measles virus vaccine live, attenuated schwarz strain",priorix
+drug,mebendazole,emverm|vermox
+drug,mecamylamine,vecamyl
+drug,mecasermin,increlex
+drug,mechlorethamine,valchlor
+drug,meclizine,antivert|bonine|dramamine less drowsy|dramamine nausea relief|pepto nausea|wal-dram 2
+drug,mecobalamin,dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc
+drug,medroxyprogesterone,depo-provera|provera|depo-subq provera
+drug,melatonin,melatonex|somnicin
+drug,meloxicam,anjeso|mobic|qamzova|qmiiz|symbravo|vivlodex|xifyrm|zybic|zynrelef
+drug,melphalan,alkeran|evomela|hepzato|ivra
+drug,memantine,namenda|namzaric
+drug,meningococcal group b vaccine,bexsero|penbraya|penmenvy|trumenba
+drug,menthol,absorbine jr.|activice|activon arthritis|activon joint & muscle|arthritis hot pain relief|biofreeze|boroleum|bucalsep|calmoseptine|calprotect|capzasin quick relief|castiva cooling|cepacol sore throat pain relief|cepacol sore throat from post nasal drip|cepastat sore throat & cough|chloraseptic sore throat|chloraseptic sore throat + cough|dendracin neurodendraxcin|denorex therapeutic reformulated mar 2013|dermasarra|dermoplast pain|doloracin with lidocaine|dragon|eucerin calming itch relief|fast freeze|fisherman's friend|flexall|flexall ultra plus|freeze it|halls|ivy dry super continuous spray|ivy-dry cream|koldets cough drop|lantiseptic multi-purpose|lenzagel|lenzapatch|lidopro|lidopro pain relieving patch|lidopro patch|lidopatch|lidozen|listerine antiseptic|listerine ultraclean|luden's|luden's dual relief|lysine plus|medi-derm|medi-derm with lidocaine|medicaine sting|medrox|mentholatum|mineral ice|n'ice|numotizine|orasep reformulated dec 2013|ortho-nesic|perform|polar freeze|polar frost|pramegel reformulated apr 2012|rhuli|ricola|risamine|sombra warm pain relieving gel|sting-kill|stopain|sucrets sore throat|thera-gesic|thera-gesic plus|therastat|thoracol|tricylate|trifena|vaporex|xoten|xoten-c|ziks pain relief
+drug,meperidine,demerol
+drug,mepivacaine,carbocaine|carbocaine with neocobefrin|polocaine|scandonest
+drug,mepolizumab,nucala
+drug,mercaptopurine,purixan
+drug,meropenem,vabomere
+drug,mesalamine,apriso|canasa|delzicol|lialda|pentasa|rowasa
+drug,mesna,mesnex
+drug,metaxalone,skelaxin
+drug,metformin,actoplus met|glucophage|glumetza|invokamet|janumet|jentadueto|kazano|kombiglyze|riomet|segluromet|synjardy|trijardy|xigduo|zituvimet
+drug,methadone,diskets|dolophine|methadose
+drug,methamphetamine,desoxyn
+drug,methenamine,azo urinary tract defense|cystex|hiprex|hyophen|phosphasal|urelle|uretron ds|urex|uribel|uribel tabs|urimar reformulated oct 2013|uro-blue|urogesic blue reformulated apr 2012|uroqid-acid no.2|ustell
+drug,methionine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,methocarbamol,atmeksi|robaxin|tanlor
+drug,methohexital,brevital
+drug,methotrexate,jylamvo|otrexup|rasuvo|reditrex|trexall|xatmep
+drug,methoxsalen,uvadex
+drug,methoxy polyethylene glycol-epoetin beta,mircera
+drug,methscopolamine,pamine
+drug,methsuximide,celontin
+drug,methyl 5-aminolevulinate,metvixia
+drug,methyl salicylate,arthritis hot pain relief|castiva cooling|dendracin neurodendraxcin|doloracin with lidocaine|dragon|flexall ultra plus|gordogesic|lidopro|lidopro patch|listerine antiseptic|listerine ultraclean|medi-derm|medi-derm with lidocaine|medrox|methagual|thera-gesic|thera-gesic plus|tricylate|xoten|xoten-c|ziks pain relief
+drug,methylcellulose,citrucel
+drug,methylene blue,hyophen|phosphasal|provayblue|urelle|uretron ds|uribel|uribel tabs|urimar reformulated oct 2013|uro-blue|urogesic blue reformulated apr 2012|ustell
+drug,methylergonovine,methergine
+drug,methylnaltrexone,relistor
+drug,methylphenidate,aptensio|concerta|cotempla|daytrana|jornay|metadate|methylin|quillichew|quillivant|relexxii|ritalin
+drug,methylprednisolone,depo-medrol|hybrisil|medrol|solu-medrol
+drug,methyltestosterone,covaryx|estratest|methitest
+drug,metoclopramide,gimoti|metozolv|reglan
+drug,metoprolol,kapspargo|lopressor|lopressor hct|toprol
+drug,metreleptin,myalept
+drug,metronidazole,flagyl|likmez|metrocream|metrogel|metrolotion|noritate|nuvessa|nydamax|pylera|rosadan|vandazole
+drug,metyrapone,metopirone
+drug,metyrosine,demser
+drug,micafungin,mycamine
+drug,miconazole,aloe vesta antifungal|baza|critic-aid clear|cruex prescription strength|dermafungal|dermagran|desenex|fungizyl|fungoid|inzo|lagicam|lasolex|micaderm|micatin|micro-guard|monistat|oravig|rash relief antifungal|tetterine|triple paste af|vagistat|vusion|zeasorb
+drug,midazolam,nayzilam
+drug,midostaurin,rydapt
+drug,mifepristone,korlym|mifeprex
+drug,migalastat,galafold
+drug,miglustat,opfolda|yargesa|zavesca
+drug,milnacipran,savella
+drug,milsaperidone,bysanti
+drug,miltefosine,impavido
+drug,mineral oil,altalube|lubrifresh p.m.|recticare advance cream|soothe mineral oil|soothe night time|stye|tears naturale pm
+drug,"mineral oil, light",soothe mineral oil
+drug,minocycline,amzeeq|arestin|cleeravue-m|emrosi|minocin|minolira|solodyn|ximino|zilxi
+drug,minoxidil,regoxidine|rogaine
+drug,mirabegron,myrbetriq
+drug,mirdametinib,gomekli
+drug,mirikizumab,omvoh
+drug,mirtazapine,remeron
+drug,mirvetuximab soravtansine,elahere
+drug,misoprostol,arthrotec|cytotec
+drug,mitapivat,aqvesme|pyrukynd
+drug,mitomycin,jelmyto|mitosol|mutamycin|zusduri
+drug,mitotane,lysodren
+drug,mobocertinib,exkivity
+drug,modafinil,provigil
+drug,mogamulizumab,poteligeo
+drug,molnupiravir,lagevrio
+drug,momelotinib,ojjaara
+drug,mometasone,asmanex|dulera|nasonex|propel|ryaltris|sinuva
+drug,monofluorophosphate,monocal
+drug,monomethyl fumarate,bafiertam
+drug,montelukast,singulair
+drug,morphine,duramorph|infumorph|kadian|ms contin|mitigo
+drug,mosunetuzumab,lunsumio
+drug,motixafortide,aphexda
+drug,moxetumomab pasudotox,lumoxiti
+drug,moxifloxacin,avelox|vigamox
+drug,"mumps virus vaccine live, jeryl lynn strain",m-m-r ii|priorix|proquad
+drug,mupirocin,bactroban|centany|pirnuo
+drug,mycophenolate mofetil,cellcept|myhibbin
+drug,mycophenolic acid,myfortic
+drug,nabilone,cesamet
+drug,nabumetone,relafen
+drug,nadofaragene firadenovec,adstiladrin
+drug,nadolol,corgard
+drug,nafarelin,synarel
+drug,naftifine,naftin
+drug,naldemedine,symproic
+drug,nalmefene,opvee|zurnai
+drug,naloxegol,movantik
+drug,naloxone,bunavail|kloxxado|narcan|rextovy|rezenopy|suboxone|zimhi|zubsolv
+drug,naltrexone,contrave|revia|vivitrol
+drug,naphazoline,naphcon a|opcon-a|privine
+drug,naproxen,aleve|aleve pm|anaprox|naprelan|naprosyn|treximet|vimovo|wal-proxen
+drug,narsoplimab,yartemlea
+drug,natalizumab,tyruko|tysabri
+drug,natamycin,natacyn
+drug,navepegritide,yuviwel
+drug,naxitamab,danyelza
+drug,nebivolol,bystolic|byvalson
+drug,necitumumab,portrazza
+drug,nedocromil,alocril
+drug,nedosiran,rivfloza
+drug,neladalkib,nelkarmi
+drug,nelarabine,arranon
+drug,nelfinavir,viracept
+drug,nemolizumab,nemluvio
+drug,neomycin,cortisporin|cortisporin-tc|lanabiotic|maxitrol|mycitracin plus pain reliever|neo-polycin|neo-polycin hc|neo-synalar|oticin hc|poly-dex|tri biozene
+drug,neostigmine,bloxiverz|prevduo
+drug,nepafenac,ilevro|nevanac
+drug,nerandomilast,jascayd
+drug,neratinib,nerlynx
+drug,netarsudil,rhopressa|rocklatan
+drug,netupitant,akynzeo
+drug,nevirapine,viramune
+drug,niacin,concept ob|endur-acin|folivane-f|irospan tablet|mvc-fluoride|niacor|niaspan|poly-vi-sol|slo-niacin|vitafol-one
+drug,niacinamide,dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|eldertonic|ellis tonic|hemocyte plus|infuvite|infuvite pediatric|integra f|lactocal|multi-delyn|nicazel|nicomide|rena-vite|tandem plus
+drug,nicardipine,cardene
+drug,nicotine,habitrol|nicoderm c-q|nicorelief|nicorette|nicotrol|thrive
+drug,nifedipine,procardia
+drug,nifurtimox,lampit
+drug,nilotinib,cavhanza|danziten|tasigna
+drug,nilutamide,nilandron
+drug,nimodipine,nimotop|nymalize
+drug,nintedanib,ofev
+drug,nipocalimab,imaavy
+drug,niraparib,akeega|zejula
+drug,nirogacestat,ogsiveo
+drug,nirsevimab,beyfortus
+drug,nisoldipine,sular
+drug,nitazoxanide,alinia
+drug,nitisinone,harliku|nityr|orfadin
+drug,nitric oxide,inomax|noxivent|ulspira
+drug,nitrofurantoin,furadantin|macrobid|macrodantin
+drug,nitrogen,inomax|noxivent|ulspira
+drug,nitroglycerin,gonitro|nitro-bid|nitro-dur|nitromist|nitrolingual|nitrostat|rectiv
+drug,nitroprusside,nipride
+drug,nivolumab,opdivo|opdivo qvantig|opdualag
+drug,nogapendekin alfa inbakicept,anktiva
+drug,nonoxynol-9,conceptrol|gynol ii|vcf contraceptive
+drug,norelgestromin,gwyn lo|xulane|zafemy
+drug,norepinephrine,levophed
+drug,norethindrone,combipatch|fyavolv|gallifrey|jevantique|jinteli|myfembree
+drug,nortriptyline,pamelor
+drug,nusinersen,spinraza
+drug,nystatin,bio-statin|nyamyc|nystop
+drug,obecabtagene autoleucel,aucatzyl
+drug,obeticholic acid,ocaliva
+drug,obiltoxaximab,anthim
+drug,obinutuzumab,gazyva
+drug,ocrelizumab,ocrevus|ocrevus zunovo
+drug,octreotide,bynfezia|mycapssa|sandostatin
+drug,odesivimab,inmazeb
+drug,odevixibat,bylvay
+drug,ofatumumab,arzerra|kesimpta
+drug,ofloxacin,ocuflox
+drug,olanzapine,lybalvi|symbyax|weltruza|zyprexa
+drug,olaparib,lynparza
+drug,olezarsen,tryngolza
+drug,oliceridine,olinvyk
+drug,olipudase alfa,xenpozyme
+drug,olive oil,clinolipid
+drug,olmesartan,azor|benicar|benicar hct|tribenzor
+drug,olodaterol,stiolto|striverdi
+drug,olopatadine,pataday|ryaltris
+drug,olsalazine,dipentum
+drug,olutasidenib,rezlidhia
+drug,omacetaxine mepesuccinate,synribo
+drug,omadacycline,nuzyra
+drug,omalizumab,omlyclo|xolair
+drug,omaveloxolone,skyclarys
+drug,omega-3 acid ethyl esters (usp),animi-3 with vitamin d|encora capsule|lovaza|ocean blue nutritionals omega-3 1450
+drug,omeprazole,konvomep|prilosec|talicia|yosprala|zegerid reformulated aug 2006
+drug,omidenepag,omlonti
+drug,onasemnogene abeparvovec,itvisma|zolgensma
+drug,opicapone,ongentys
+drug,orchard grass pollen extract,oralair 100|oralair 300
+drug,orforglipron,foundayo
+drug,oritavancin,kimyrsa|orbactiv
+drug,orlistat,alli|xenical
+drug,orphenadrine,norgesic|orphengesic
+drug,oseltamivir,tamiflu
+drug,osilodrostat,isturisa
+drug,osimertinib,tagrisso
+drug,ospemifene,osphena
+drug,oteseconazole,vivjoa
+drug,oveporexton,orzeyful
+drug,oxaprozin,coxanto|daypro
+drug,oxcarbazepine,oxtellar|trileptal
+drug,oxiconazole,oxistat
+drug,oxybate,lumryz|xyrem|xywav
+drug,oxybutynin,gelnique|oxytrol
+drug,oxychlorosene,clorpactin wcs-90
+drug,oxycodone,endocet|nalocet|oxaydo|oxycontin|percocet|primlev|prolate|roxicodone|roxybond|xtampza
+drug,oxymetazoline,afrin|allerest 12 hour nasal spray|dristan 12-hour nasal spray|duramist plus|kovanaze|neo-synephrine 12 hour|nostrilla|qlearquil nasal decongestant|rhofade|sinex long-acting|sudafed om|upneeq|zicam sinus relief
+drug,oxyquinoline,fem ph|relagard|trimo san
+drug,oxytocin,pitocin
+drug,ozanimod,zeposia
+drug,ozenoxacin,xepi
+drug,p-hydroxyamphetamine,paremyd
+drug,paclitaxel,abraxane
+drug,pacritinib,vonjo
+drug,palbociclib,ibrance
+drug,palifermin,kepivance
+drug,paliperidone,erzofri|invega
+drug,palivizumab,synagis
+drug,palonosetron,akynzeo|posfrea
+drug,palovarotene,sohonos
+drug,paltusotine,palsonify
+drug,pamabrom,aqua-ban|pamprin cramp formula|pamprin multi-symptom|premsyn pms
+drug,panitumumab,vectibix
+drug,panobinostat,farydak
+drug,pantoprazole,protonix
+drug,pantothenate,concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|irospan tablet|rena-vite|tandem plus
+drug,pantothenic acid,hemocyte plus
+drug,parathyroid hormone,natpara
+drug,paricalcitol,zemplar
+drug,pariglasgene brecaparvovec,genglycos
+drug,paromomycin,humatin
+drug,paroxetine,brisdelle|paxil
+drug,pasireotide,signifor
+drug,patiromer,veltassa
+drug,patisiran,onpattro
+drug,pazopanib,votrient
+drug,peanut allergenic extract,palforzia
+drug,pectin,luden's drops|luden's dual relief
+drug,pegaspargase,oncaspar
+drug,pegcetacoplan,empaveli|syfovre
+drug,pegfilgrastim,armlupeg|fulphila|fylnetra|neulasta|nyvepria|stimufend|udenyca|ziextenzo
+drug,peginterferon alfa-2a,pegasys
+drug,peginterferon beta-1a,plegridy
+drug,pegloticase,krystexxa
+drug,pegunigalsidase alfa,elfabrio
+drug,pegvaliase,palynziq
+drug,pegvisomant,somavert
+drug,pegzilarginase,loargys
+drug,pembrolizumab,keytruda|keytruda qlex
+drug,pemetrexed,alimta|axtle|pemfexy|pemrydi rtu
+drug,pemigatinib,pemazyre
+drug,pemivibart,pemgarda
+drug,penciclovir,denavir
+drug,penicillamine,aagylur|cuprimine|depen
+drug,penicillin g,bicillin|bicillin l-a|extencilline|lentocilin|pfizerpen
+drug,pentamidine,nebupent|pentam
+drug,pentobarbital,nembutal
+drug,pentosan polysulfate,elmiron
+drug,pentostatin,nipent
+drug,pentoxifylline,trental
+drug,peramivir,rapivab
+drug,perampanel,fycompa
+drug,perennial rye grass pollen extract,oralair 100|oralair 300
+drug,perfluorohexyloctane,miebo
+drug,perindopril,aceon|prestalia
+drug,permethrin,acticin|elimite|nix cream rinse
+drug,pertuzumab,perjeta|phesgo
+drug,petrolatum,a+d original|aloe vesta protective barrier|altalube|anbesol cold sore therapy|aquaphor|balmex ointment|baza clear|boroleum|calmoseptine|critic-aid clear moisture|dermacerin|dermaphor|dermafix|desitin clear|ilex skin|lubrifresh p.m.|periguard ointment|rash relief clear|recticare advance cream|resinol|soothe & cool moisture barrier|soothe night time|stye|tears naturale pm|vaseline|vusion|z-guard
+drug,pexidartinib,turalio
+drug,phenazopyridine,azo urinary pain relief|baridium|pyridium|uricalm|uristat
+drug,phendimetrazine,melfiat
+drug,phenelzine,nardil
+drug,pheniramine,alahist d|naphcon a|opcon-a
+drug,phenobarbital,donnatal|phenohytro|sezaby
+drug,phenol,campho-phenique|castellani paint|chloraseptic max spray|chloraseptic spray|mycinette sore throat spray|ora relief|ulcerease|unguentine
+drug,phenoxybenzamine,dibenzyline
+drug,phentermine,adipex-p|lomaira|qsymia
+drug,phentolamine,oraverse|ryzumvi
+drug,phenyl salicylate,hyophen|phosphasal|urelle|uretron ds|uribel|uribel tabs|urimar reformulated oct 2013|ustell
+drug,phenylacetate,ammonul
+drug,phenylalanine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,phenylbutyrate,buphenyl|olpruva|pheburane
+drug,phenylephrine,alahist d|benadryl allergy plus congestion|benadryl-d allergy and sinus|biorphen|brovex pbc|cyclomydril|dallergy reformulated nov 2011|immphentiv|little noses decongestant|m-end pe|medicone hemorrhoidal|mydcombi|nasopen pe|neo-synephrine|omidria|poly hist pd|recticare advance cream|rhinall|sudafed pe|sudo-tab|vazculep|wal-dryl pe|wal-dryl-d|wal-four|wal-phed pe
+drug,phenyltoloxamine,anabar|contragesic|digex|ed flex|relagesic
+drug,phenytoin,dilantin|phenytek
+drug,phosphoric acid,"aminosyn 3.5 % m, sulfite free|emetrol"
+drug,physostigmine,anticholium
+drug,phytosterols,animi-3 with vitamin d
+drug,pibrentasvir,mavyret
+drug,picosulfurate,clenpiq
+drug,pilocarpine,isoptocarpine|pilocar|qlosi|salagen|vuity
+drug,pimavanserin,nuplazid
+drug,pimecrolimus,elidel
+drug,pimicotinib,pimjetmi
+drug,pioglitazone,actoplus met|actos|duetact|oseni
+drug,piperacillin,zosyn
+drug,piperonyl butoxide,pronto|pronto plus|rid|tegrin-lt shampoo|vanalice
+drug,pirfenidone,esbriet
+drug,piroxicam,feldene
+drug,pirtobrutinib,jaypirca
+drug,pitavastatin,livalo|nikita|zypitamag
+drug,pitolisant,wakix
+drug,pivekimab sunirine,decnupaz
+drug,plasma protein fraction,plasmanate
+drug,plasminogen,ryplazim
+drug,plazomicin,zemdri
+drug,plecanatide,trulance
+drug,plerixafor,mozobil
+drug,plozasiran,redemplo
+drug,podofilox,condylox
+drug,podophyllin,podocon
+drug,polatuzumab vedotin,polivy
+drug,polidocanol,asclera|varithena
+drug,"poliovirus vaccine inactivated, type 1 (mahoney)",ipol|kinrix|pediarix|pentacel|quadracel|vaxelis
+drug,"poliovirus vaccine inactivated, type 2 (mef-1)",ipol|kinrix|pediarix|pentacel|quadracel|vaxelis
+drug,"poliovirus vaccine inactivated, type 3 (saukett)",ipol|kinrix|pediarix|pentacel|quadracel|vaxelis
+drug,polyethylene glycol 3350,clearlax|gavilyte-c|gavilyte-n|gavilax|gavilyte-g|gavilyte-h|gentlelax|golytely|healthylax|miralax|moviprep|purelax|trilyte
+drug,polyethylene glycol 400,blink tears
+drug,polyethylene glycols,hypotears
+drug,polymyxin b,cortisporin|lanabiotic|maxitrol|mycitracin plus pain reliever|neo-polycin|neo-polycin hc|oticin hc|poly-dex|polycin|polysporin|tri biozene
+drug,polysaccharide iron complex,bifera|concept ob|ezfe|ferrex 150 forte|ferrex 150 forte plus|ferrex 150 plus|ferrex-150|folivane-f|hematex|iferex|iferex 150 forte|integra f|nu-iron 150|poly iron 150 forte|tandem|tandem plus|vitafol-one
+drug,polysorbate 80,viva-drops lubricating eye drops
+drug,polyvinyl alcohol,freshkote|hypotears|minidrops|murine dry eyes
+drug,pomalidomide,pomalyst
+drug,ponatinib,iclusig
+drug,ponesimod,ponvory
+drug,poractant alfa,curosurf
+drug,posaconazole,noxafil
+drug,potassium acetate,"aminosyn 3.5 % m, sulfite free|normosol-m|nutrilyte"
+drug,potassium bicarbonate,effer-k|klor-con/ef
+drug,potassium bitartrate,ceo-two|phexx|phexxi
+drug,potassium chloride,"aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 % with electrolytes, sulfite-free|bss ophthalmic solution|gavilyte-c|gavilyte-n|gavilyte-g|gavilyte-h|golytely|ionosol-mb|isolyte p|isolyte s|klor-con|medi-lyte|moviprep|normosol-r|normosol-r in 5 % dextrose|nutrilyte|physiolyte|physiosol|plasma-lyte 148|plasmalyte a|pokonza|sutab|tis-u-sol|trilyte"
+drug,potassium citrate,cytra-3|cytra-k|urocit-k
+drug,potassium iodide,iosat|lactocal|sski brand of potassium iodide|thyrosafe|vitafol-one
+drug,potassium nitrate,avoca|fluoridex daily defense sensitivity|fluorimax sensitive|prevident 5000 sensitive|styptstix
+drug,potassium phosphate,ionosol-mb|isolyte s|k-phos|k-phos neutral|k-phos no 2|phospha 250 neutral|tis-u-sol
+drug,povidone,freshkote|minidrops|murine dry eyes|ivizia
+drug,povidone-iodine,betadine|clinidine|summer's eve medicated
+drug,pozelimab,veopoz
+drug,prademagene zamikeracel,zevaskyn
+drug,pralatrexate,folotyn
+drug,pralidoxime,duodote|protopam
+drug,pralsetinib,gavreto
+drug,pramipexole,mirapex
+drug,pramlintide,symlin
+drug,pramoxine,analpram hc|calaclear|caladryl|caladryl clear|calagesic|cortane-b|eczemin|epifoam|itch-x|lanabiotic|mycitracin plus pain reliever|novacort|pramegel reformulated apr 2012|pramosone|prax|procort 1.85/1.15|proctofoam|proctofoam-hc|summers eve anti-itch|tri biozene|tronolane anesthetic|vagisil wipes
+drug,prasterone,intrarosa
+drug,prasugrel,effient
+drug,pravastatin,pravachol
+drug,praziquantel,biltricide
+drug,prazosin,minipress
+drug,prednicarbate,dermatop
+drug,prednisolone,blephamide|millipred|orapred|pediapred|pred forte|pred mild|veripred
+drug,prednisone,deltasone|rayos
+drug,pregabalin,lyrica
+drug,prilocaine,citanest|citanest forte|oraqix|relador
+drug,primidone,mysoline
+drug,probenecid,orlynvah
+drug,procarbazine,matulane
+drug,prochlorperazine,compazine|compro
+drug,progesterone,bijuva|crinone|endometrin|prometrium
+drug,proguanil,malarone
+drug,proline,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,promethazine,phenadoz|phenergan|promethegan
+drug,propafenone,rythmol
+drug,propantheline,probanthine
+drug,proparacaine,alcaine|flucaine|fluoracaine
+drug,propofol,diprivan
+drug,propranolol,hemangeol|inderal|innopran
+drug,propylene glycol,soothe lubricant eye drops
+drug,propylhexedrine,benzedrex
+drug,protease,creon|pancreaze|pertzye|viokace|zenpep
+drug,protein c,balfaxar|ceprotin|kcentra
+drug,protein s,balfaxar|kcentra
+drug,prothrombin,balfaxar|kcentra
+drug,prucalopride,motegrity
+drug,prussian blue insoluble,radiogardase
+drug,pseudoephedrine,alavert d|allegra-d|aller-tec d|allerclear|bromfed dm|clarinex-d|claritin-d|contac cold|genac brand of pseudoephedrine/triprolidine|genaphed|lortuss ex|m-end max d|nexafed|stahist ad|sudafed|sudogest|wal zyr d|wal-act|wal-fex d|wal-phed|wal-itin d|zephrex-d|zyrtec-d
+drug,psyllium,hydrocil|konsyl|metamucil|mucilin|reguloid|wal-mucil
+drug,purified protein derivative of tuberculin,aplisol|tubersol
+drug,pyrantel,ascarel
+drug,pyrethrins,pronto|pronto plus|rid|tegrin-lt shampoo|vanalice
+drug,pyridostigmine,mestinon|regonol
+drug,pyridoxine,animi-3 with vitamin d|beelith|bonjesta|concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|diclegis|eldertonic|ellis tonic|encora am tablet|encora pm tablet|folbecal|folgard os|hemocyte plus|infuvite|infuvite pediatric|irospan tablet|lactocal|melatonex|multi-delyn|nicazel|rena-vite|tandem plus|vita-respa|vitafol-one
+drug,pyrilamine,ninjacof|ninjacof a|pamprin multi-symptom|pediaclear|poly hist pd|premsyn pms|vanacof ac
+drug,pyrimethamine,daraprim
+drug,quazepam,doral
+drug,quetiapine,seroquel
+drug,quinapril,accupril|accuretic
+drug,quinidine,nuedexta
+drug,quinine,qualaquin
+drug,quizartinib,vanflyta
+drug,rabeprazole,aciphex
+drug,"rabies immune globulin, human",hyperrab|imogam|kedrab
+drug,rabies virus vaccine flury-lep strain,rabavert
+drug,"rabies virus vaccine wistar strain pm-1503-3m (human), inactivated",imovax
+drug,racepinephrine,asthmanefrin|s-2
+drug,radium,xofigo
+drug,raloxifene,evista
+drug,raltegravir,isentress
+drug,ramelteon,rozerem
+drug,ramipril,altace|vostally
+drug,ramucirumab,cyramza
+drug,ranibizumab,byooviz|cimerli|lucamzi|lucentis|nufymco|susvimo
+drug,ranolazine,aspruzyo|ranexa
+drug,rasagiline,azilect
+drug,rasburicase,elitek
+drug,ravulizumab,ultomiris
+drug,rebisufligene etisparvovec,fayuvi
+drug,regorafenib,stivarga
+drug,relacorilant,lifyorli
+drug,relatlimab,opdualag
+drug,relebactam,recarbrio
+drug,relugolix,myfembree|orgovyx
+drug,remdesivir,veklury
+drug,remestemcel-l,ryoncil
+drug,remibrutinib,rhapsido
+drug,remifentanil,ultiva
+drug,remimazolam,byfavo
+drug,repotrectinib,augtyro
+drug,reslizumab,cinqair
+drug,resmetirom,rezdiffra
+drug,resorcinol,acnomel|r a acne|resinol|rezamid|vagisil original formula
+drug,respiratory syncytial virus pre-fusion f glycoprotein mrna,mresvia
+drug,respiratory syncytial virus pre-fusion f protein,abrysvo|arexvy
+drug,retapamulin,altabax
+drug,reteplase,retavase
+drug,retifanlimab,zynyz
+drug,revakinagene taroretcel,encelto
+drug,revefenacin,yupelri
+drug,revumenib,revuforj
+drug,rezafungin,rezzayo
+drug,ribavirin,virazole
+drug,ribociclib,kisqali
+drug,riboflavin,concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|eldertonic|ellis tonic|hemocyte plus|infuvite|infuvite pediatric|irospan tablet|lactocal|mvc-fluoride|multi-delyn|poly-vi-sol|rena-vite|tandem plus|vitafol-one
+drug,riboflavin 5'-phosphate,epioxa|photrexa
+drug,rifabutin,mycobutin|talicia
+drug,rifampin,rifadin
+drug,rifamycin sv,aemcolo
+drug,rifapentine,priftin
+drug,rifaximin,xifaxan
+drug,rilonacept,arcalyst
+drug,rilpivirine,complera|edurant|juluca|odefsey
+drug,riluzole,exservan|rilutek|teglutik|tiglutik
+drug,rilzabrutinib,wayrilz
+drug,rimantadine,flumadine
+drug,rimegepant,nurtec
+drug,riociguat,adempas
+drug,ripretinib,qinlock
+drug,risankizumab,skyrizi
+drug,risdiplam,evrysdi
+drug,risedronate,actonel
+drug,risperidone,perseris|risperdal|rykindo|uzedy
+drug,ritlecitinib,litfulo
+drug,ritonavir,kaletra|norvir
+drug,rituximab,riabni|rituxan|rituxan hycela|ruxience|truxima
+drug,rivaroxaban,xarelto
+drug,rivastigmine,exelon
+drug,rizatriptan,maxalt|rizafilm|symbravo
+drug,roflumilast,daliresp|zoryve
+drug,rolapitant,varubi
+drug,romidepsin,istodax
+drug,romiplostim,nplate
+drug,romosozumab,evenity
+drug,ropeginterferon alfa-2b,besremi
+drug,ropivacaine,naropin
+drug,rosuvastatin,crestor|ezallor|roszet
+drug,"rotavirus vaccine, live attenuated, g1p[8] human 89-12 strain",rotarix
+drug,rotigotine,neupro
+drug,rozanolixizumab,rystiggo
+drug,rubella virus vaccine live (wistar ra 27-3 strain),m-m-r ii|priorix|proquad
+drug,rucaparib,rubraca
+drug,rufinamide,banzel
+drug,rusfertide,mimrylo
+drug,ruxolitinib,jakafi|opzelura
+drug,sacituzumab,trodelvy
+drug,sacrosidase,sucraid
+drug,sacubitril,entresto
+drug,safinamide,xadago
+drug,salicylamide,anabar|ed flex|exaprin|saleto
+drug,salicylic acid,acnevir|ala seb t|azo urinary tract defense|bensal|compound w brand of salicylic acid|cystex|dhs salicylic acid 3%|denorex extra strength reformulated aug 2012|dermalzone|differin acne clearing|duofilm|duoplant|exoderm|freezone|gordofilm|inova 8-2|ionil plus|keralyt|keralyt 5|mg217 psoriasis salicylic acid|mediplast|mosco corn & callus remover|nizoral psoriasis|noxzema clean|p & s|pernox scrub cleanser|propa p.h.|propa p.h. acne mask|psoriasin wash|rayasal|salinocaine|salvax|salycim|salyntra|scalpicin scalp relief|sebasorb|sebex|sebulex|selsun blue naturals|st. ives blemish & blackhead control|stri-dex|stri-dex clear gel|stridex|ultrasal|versiclear|virasal|x-seb t pearl|xalix
+drug,salmeterol,advair|airduo|serevent|wixela
+drug,salmon calcitonin,miacalcin
+drug,salsalate,disalcid
+drug,samarium,quadramet
+drug,samidorphan,lybalvi
+drug,sapropterin,javygtor|kuvan|zelvysia
+drug,sarecycline,seysara
+drug,sargramostim,leukine
+drug,sarilumab,kevzara
+drug,satralizumab,enspryng
+drug,saxagliptin,kombiglyze|onglyza|qtern
+drug,scopolamine,donnatal|phenohytro|transderm scop
+drug,sebelipase alfa,kanuma
+drug,sebetralstat,ekterly
+drug,secnidazole,solosec
+drug,"secretin human, synthetic",chirhostim
+drug,secukinumab,cosentyx
+drug,segesterone,annovera
+drug,seladelpar,livdelzi
+drug,selegiline,emsam|zelapar
+drug,selenious acid,multitrace-5|multrys|tralement
+drug,selenite,macuvite with lutein
+drug,selenium sulfide,dandrex|selrx|selsun blue
+drug,selexipag,uptravi
+drug,selinexor,xpovio
+drug,selpercatinib,retevmo
+drug,selumetinib,koselugo
+drug,semaglutide,ozempic|rybelsus|wegovy
+drug,"sennosides, usp",colace w/sennosides|ex-lax chocolated|ex-lax maximum relief formula|ex-lax regular strength pills|fletchers castoria|laxacin|pedia-lax|perdiem overnight|senokot-s|senaklear|senexon|senexon s|senna-time|senosol|senosol-ss|senokot
+drug,sepiapterin,sephience
+drug,serdexmethylphenidate,azstarys
+drug,serine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,sertaconazole,ertaczo
+drug,sertraline,finjozy|zoloft
+drug,setmelanotide,imcivree
+drug,sevabertinib,hyrnuo
+drug,sevelamer,renagel|renvela
+drug,sevoflurane,sojourn|ultane
+drug,short ragweed pollen extract,ragwitek
+drug,sibeprenlimab,voyxact
+drug,sildenafil,liqrev|revatio|viagra|vybrique
+drug,silodosin,rapaflo
+drug,siltuximab,sylvant
+drug,silver nitrate,avoca|styptstix
+drug,silver sulfadiazine,ssd|silvadene|thermazene
+drug,simethicone,almacone|bicarsim|comfort gel|e-z-gas ii|gas aide|gas-x|gas-x total relief|gas-x with maalox|gelusil|imodium advanced|imodium multi-symptom relief|little tummys|maalox max|maalox max quick dissolve|maalox plus|mi-acid gas relief|mintox plus|mylicon|mylicon children's|phazyme|phazyme gas & acid|ri-mag plus|tums with gas relief
+drug,simvastatin,flolipid|vytorin|zocor
+drug,sincalide,kinevac
+drug,sinecatechins,veregen
+drug,siponimod,mayzent
+drug,sipuleucel-t,provenge
+drug,sirolimus,fyarro|hyftor|rapamune
+drug,sitagliptin,brynovin|janumet|januvia|steglujan|zituvimet|zituvio
+drug,"smallpox vaccine live, new york city board of health vaccinia strain",acam2000
+drug,sodium acetate,bss ophthalmic solution|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|isolyte p|isolyte s|normosol-r|normosol-r in 5 % dextrose|nutrilyte|physiolyte|physiosol|plasma-lyte 148|plasmalyte a|trophamine 10 %|trophamine 6 %
+drug,sodium ascorbate,hemocyte plus|moviprep|tandem plus
+drug,sodium bicarbonate,alka-seltzer|ceo-two|e-z-gas ii|gavilyte-c|gavilyte-n|gavilyte-g|gavilyte-h|golytely|konvomep|neut brand of sodium bicarbonate|trilyte|zegerid reformulated aug 2006
+drug,sodium chloride,"altamist|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 % with electrolytes, sulfite-free|ayr saline nasal|bss ophthalmic solution|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|deep sea|dianeal low calcium 1.5|dianeal low calcium 2.5|dianeal low calcium 4.25|dianeal pd-2/1.5|dianeal pd-2/2.5|dianeal pd-2/4.25|entsol|extraneal|gavilyte-c|gavilyte-n|gavilyte-g|gavilyte-h|golytely|hyper-sal|isolyte s|little noses|moviprep|muro 128|mycinaire|na-zone|nebusal|normosol-m|normosol-r|normosol-r in 5 % dextrose|ocean brand of sodium chloride|physiolyte|physiosol|plasma-lyte 148|plasmalyte a|pretz|pulmosal|regiocit|rhinaris|saljet|saltaire|sea soft|simply saline|tis-u-sol|trilyte|trophamine 10 %|trophamine 6 %"
+drug,sodium citrate,bss ophthalmic solution|cytra 2|cytra-3|emetrol chewables|oracit|regiocit
+drug,sodium ferric gluconate complex,ferrlecit
+drug,sodium fluoride,act fluoride rinse|allday|clinpro 5000|denta 5000 plus|dentagel|denticare neutral|duraflor|epiflur|florical|fluorabon|fluoridex|fluoridex daily defense sensitivity|fluorimax|fluorimax sensitive|fluorinse|fluoritab|gelato sodium fluoride|kolorz|listerine|ludent|mvc-fluoride|nafrinse|neutragard|neutracare|neutramaxx|pcxx neutral foam|pcxx neutral rinse|phos-flur|prevident|prevident 5000 sensitive|prevident dental rinse|prodenrx rinse|zooby fluoride foam
+drug,sodium gluconate,isolyte s|normosol-r|normosol-r in 5 % dextrose|nutrilyte|physiolyte|physiosol|plasma-lyte 148|plasmalyte a
+drug,sodium iodide,iodopen
+drug,sodium metabisulfite,trophamine 10 %|trophamine 6 %
+drug,sodium phosphate,"aminosyn 8.5 % with electrolytes, sulfite-free|tis-u-sol"
+drug,"sodium phosphate, dibasic","aminosyn ii 8.5 % with electrolytes, sulfite-free|isolyte s|k-phos neutral|phospha 250 neutral"
+drug,"sodium phosphate, monobasic",ionosol-mb|k-phos neutral|k-phos no 2|phospha 250 neutral|phosphasal|urelle|uretron ds|uribel|urimar reformulated oct 2013|uro-blue|urogesic blue reformulated apr 2012|uroqid-acid no.2|ustell
+drug,sodium polystyrene sulfonate,kionex|sps
+drug,sodium selenate,ocuvite
+drug,sodium sulfate,gavilyte-c|gavilyte-g|golytely|moviprep|sutab
+drug,sodium tetradecyl sulfate,sotradecol
+drug,sodium zirconium cyclosilicate,lokelma
+drug,sofosbuvir,epclusa|harvoni|sovaldi|vosevi
+drug,sofpironium,sofdra
+drug,solifenacin,vesicare
+drug,solriamfetol,sunosi
+drug,somapacitan,sogroya
+drug,somatrogon,ngenla
+drug,somatropin,genotropin|humatrope|norditropin|nutropin|omnitrope|saizen|serostim|zomacton|zorbtive
+drug,sonidegib,odomzo
+drug,sonrotoclax,beqalzi
+drug,sorafenib,nexavar
+drug,sotagliflozin,inpefa
+drug,sotalol,betapace|sotylize
+drug,sotatercept,winrevair
+drug,sotorasib,lumakras
+drug,soybean oil,clinolipid|intralipid|nutrilipid
+drug,sparsentan,filspari
+drug,spesolimab,spevigo
+drug,spinosad,natroba
+drug,spironolactone,aldactone|carospir
+drug,stannous fluoride,dental resources perio maintenance rinse|dental resources brand of stannous fluoride|doctor's choice|gel-kam|gelato perio rinse|gingi med|kid's choice|omni gel|perfect choice|perio med|stangard
+drug,starch,caldesene
+drug,stiripentol,diacomit
+drug,streptozocin,zanosar
+drug,succimer,chemet
+drug,succinic acid,ferrex 150 forte plus|multigen|multigen plus
+drug,succinylcholine,anectine|quelicin
+drug,sucralfate,carafate
+drug,sucroferric oxyhydroxide,velphoro
+drug,sufentanil,dsuvia
+drug,sugammadex,bridion
+drug,sulbactam,unasyn|xacduro
+drug,sulconazole,exelderm
+drug,sulfacetamide,avar|bp 10-wash|bp cleansing wash|blephamide|clenia|klaron|ovace|plexion|rosanil|rosula|sumadan wash|sumaxin
+drug,sulfamethoxazole,bactrim|sulfatrim
+drug,sulfasalazine,azulfidine
+drug,sulfonated phenol,debacterol
+drug,sulfur,acnomel|ala seb t|avar|bp 10-wash|bp cleansing wash|clenia|liquimat|nuox|pernox scrub cleanser|plexion|rezamid|rosanil|rosula|sebex|sebulex|sulfo-lo|sulfoam|sulpho-lac|sumadan wash|sumaxin
+drug,sulfuric acid,debacterol
+drug,sulopenem,orlynvah
+drug,sumatriptan,imitrex|onzetra|tosymra|treximet|zembrace
+drug,sunitinib,sutent
+drug,sunvozertinib,zegfrovy
+drug,sutimlimab,enjaymo
+drug,suvorexant,belsomra
+drug,suzetrigine,journavx
+drug,sweet vernal grass pollen extract,oralair 100|oralair 300
+drug,tacrolimus,astagraf|envarsus|prograf
+drug,tadalafil,adcirca|alyq|cialis|entadfi|opsynvi|tadliq
+drug,tafamidis,vyndamax|vyndaqel
+drug,tafasitamab,monjuvi
+drug,tafenoquine,arakoda|kodatef|krintafel
+drug,tafluprost,zioptan
+drug,tagraxofusp,elzonris
+drug,talazoparib,talzenna
+drug,talc,sclerosol|steritalc
+drug,taletrectinib,ibtrozi
+drug,taliglucerase alfa,elelyso
+drug,talquetamab,talvey
+drug,tamoxifen,soltamox
+drug,tamsulosin,flomax|jalyn
+drug,tapentadol,nucynta
+drug,tapinarof,vtama
+drug,tarlatamab,imdelltra
+drug,tasimelteon,hetlioz
+drug,taurine,"aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|premasol|trophamine 10 %|trophamine 6 %"
+drug,taurolidine,defencath
+drug,tavaborole,kerydin
+drug,tavapadon,juvmo
+drug,tazarotene,arazlo|duobrii|fabior|tazorac|trilitas
+drug,tazemetostat,tazverik
+drug,tazobactam,zerbaxa|zosyn
+drug,tebentafusp,kimmtrak
+drug,tebipenem pivoxil,utebzi
+drug,teclistamab,tecvayli
+drug,tecovirimat,tpoxx
+drug,tedizolid,sivextro
+drug,teduglutide,gattex
+drug,tegaserod,zelnorm
+drug,telavancin,vibativ
+drug,telisotuzumab,emrelis
+drug,telmisartan,micardis|micardis-hct|twynsta|widaplik
+drug,telotristat ethyl,xermelo
+drug,temazepam,restoril
+drug,temozolomide,temodar
+drug,temsirolimus,torisel
+drug,tenapanor,ibsrela|xphozah
+drug,tenecteplase,tnkase
+drug,tenofovir alafenamide,biktarvy|descovy|genvoya|odefsey|symtuza|vemlidy
+drug,tenofovir disoproxil,atripla|cimduo|complera|delstrigo|stribild|symfi|temixys|truvada|viread
+drug,teplizumab,tzield
+drug,tepotinib,tepmetko
+drug,teprotumumab,tepezza
+drug,terazosin,tezruly
+drug,terbinafine,lamisil|silka cream
+drug,teriflunomide,aubagio
+drug,teriparatide,bonsity|forteo|yorvipath
+drug,terlipressin,terlivaz
+drug,tesamorelin,egrifta
+drug,testosterone,androgel|aveed|azmiro|depo-testosterone|fortesta|jatenzo|kyzatrex|natesto|testim|testopel|tlando|undecatrex|vogelxo|xyosted
+drug,tetanus immune globulin,hypertet
+drug,"tetanus toxoid vaccine, inactivated",adacel|boostrix|daptacel|infanrix|kinrix|pediarix|pentacel|quadracel|tdvax|tenivac|vaxelis
+drug,tetrabenazine,xenazine
+drug,tetracaine,altacaine|cetacaine|kovanaze|pliaglis|pontocaine|synera|tetcaine
+drug,tetracycline,pylera|viabecline
+drug,tetrahydrozoline,altazine|optigene|visine
+drug,tezacaftor,alyftrek
+drug,tezepelumab,tezspire
+drug,thalidomide,thalomid
+drug,theophylline,elixophyllin|theo-24
+drug,thiamine,concept ob|dialyvite 800|dialyvite 800 with iron|dialyvite 800 with zinc|eldertonic|ellis tonic|hemocyte plus|infuvite|infuvite pediatric|irospan tablet|lactocal|mvc-fluoride|multi-delyn|poly-vi-sol|rena-vite|tandem plus|vitafol-one
+drug,thioguanine,tabloid
+drug,thiosulfate,exoderm|pedmark|versiclear
+drug,thiotepa,tepadina|tepylute
+drug,thonzonium,cortisporin-tc
+drug,thonzylamine,nasopen pe
+drug,threonine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,thrombin,artiss|evarrest|evicel|recothrom|tachosil|thrombin-jmi|tisseel|vistaseal
+drug,thymol,listerine antiseptic|listerine ultraclean
+drug,thyroid (usp),adthyza|amerithroid|armour thyroid|evexithroid|np thyroid|nature-throid|niva thyroid|renthyroid|wp thyroid|westhroid
+drug,thyrotropin alfa,thyrogen
+drug,tiagabine,gabitril
+drug,ticagrelor,brilinta
+drug,tick-borne encephalitis purified antigen,ticovac
+drug,tigecycline,tygacil
+drug,tildrakizumab,ilumya
+drug,timolol,betimol|combigan|cosopt|istalol|timoptic
+drug,tinidazole,tindamax
+drug,tioconazole,monistat simple therapy|vagistat-1
+drug,tiopronin,thiola|tiocystin|venxxiva
+drug,tiotropium,spiriva|stiolto
+drug,tipiracil,lonsurf
+drug,tipranavir,aptivus
+drug,tiratricol,emcitate
+drug,tirbanibulin,klisyri
+drug,tirofiban,aggrastat
+drug,tirzepatide,mounjaro|zepbound
+drug,tisagenlecleucel,kymriah
+drug,tislelizumab,tevimbra
+drug,tisotumab,tivdak
+drug,tividenofusp alfa,avlayah
+drug,tivozanib,fotivda
+drug,tizanidine,ontralfy|zanaflex
+drug,tobramycin,bethkis|kitabis|tobi|tobradex|tobrex|zylet
+drug,tocilizumab,actemra|avtozma|tofidence|tyenne
+drug,tofacitinib,xeljanz
+drug,tofersen,qalsody
+drug,tolcapone,tasmar
+drug,tolmetin,tolectin 600|tolectin ds
+drug,tolnaftate,absorbine jr. antifungal|blis-to-sol|clarus|fungi-guard|fungifoam|lamisil defense|mycocide ns|proclearz|tinactin|tinaderm|tolcylen|tritolnacide
+drug,tolterodine,detrol
+drug,tolvaptan,jynarque|samsca
+drug,topiramate,eprontia|qsymia|qudexy|topamax|trokendi
+drug,topotecan,hycamtin
+drug,toremifene,fareston
+drug,toripalimab,loqtorzi
+drug,torsemide,soaanz
+drug,tovorafenib,ojemda
+drug,trabectedin,evdi|yondelis
+drug,tradipitant,nereus
+drug,tralokinumab,adbry
+drug,tramadol,conzip|qdolo|seglentis|ultracet|ultram
+drug,trametinib,mekinist
+drug,tranexamic acid,cyklokapron|lysteda
+drug,tranylcypromine,parnate
+drug,trastuzumab,enhertu|herceptin|herceptin hylecta|hercessi|herzuma|kadcyla|kanjinti|ogivri|ontruzant|phesgo|trazimera
+drug,travoprost,travatan|idose
+drug,trazodone,raldesy
+drug,tremelimumab,imjudo
+drug,treosulfan,grafapex
+drug,treprostinil,orenitram|remodulin|tyvaso|yutrepia
+drug,tretinoin,altreno|atralin|refissa|renova|retin-a|tretin x|tri-luma|twyneo|veltin|ziana
+drug,triamcinolone,aller-cort|allernaze|hexatrione|kenalog|kourzeq|nasacort|oralone|trianex|triderm|triesence|xipere|zilretta
+drug,triamterene,dyazide|dyrenium|maxzide
+drug,triazolam,halcion
+drug,tricalcium phosphate,caltrate gummy bites
+drug,trichloroacetate,tri-chlor|trichlor fresh pak
+drug,triclabendazole,egaten
+drug,trientine,cuvrior|syprine
+drug,trifarotene,aklief
+drug,trifluridine,lonsurf
+drug,triheptanoin,dojolvi
+drug,trilaciclib,cosela
+drug,trimethobenzamide,tigan
+drug,trimethoprim,bactrim|primsol|sulfatrim
+drug,triprolidine,flonase nighttime|genac brand of pseudoephedrine/triprolidine|pediaclear childrens|wal-act
+drug,triptorelin,trelstar|triptodur
+drug,trofinetide,daybue
+drug,trolamine salicylate,aspercreme|mobisyl|myoflex|salicor|sportscreme|tru-micin
+drug,tropicamide,mydcombi|mydriacyl|paremyd
+drug,trospium,cobenfy
+drug,tryptophan,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|somnicin|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,tucatinib,tukysa
+drug,turpentine,sloan's liniment
+drug,"typhoid vi polysaccharide vaccine, s typhi ty2 strain",typhim vi
+drug,tyrosine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,ubidecarenone,liqsorb|neoq10|q-sorb co q-10|quinzyme
+drug,ubiquinol,active q
+drug,ublituximab,briumvi
+drug,ubrogepant,ubrelvy
+drug,ulipristal,ella
+drug,umeclidinium,anoro|incruse|trelegy
+drug,undecylenate,blis-to-sol powder|elon dual defense|fungi-nail|fungicure maximum strength|tineacide antifungal|tripenicol
+drug,upadacitinib,rinvoq
+drug,urea,aluvea|aqua care|aquaphilic with urea|atrac-tain|cem-urea|carmol|epimide 50|gormel|gormel 10|hydro 35|hydro 40|kera nail|kera-42|keralac|nutraplus|rea-lo|u-lactin|ultra mide|umecta|uramaxin|ureacin-10|ureacin-20|utopic
+drug,uridine triacetate,vistogard|xuriden
+drug,ursodeoxycholate,reltone|urso|urso forte|ursolign
+drug,ustekinumab,imuldosa|otulfi|pyzchiva|selarsdi|starjemza|stelara|steqeyma|wezlana|yesintek
+drug,vaborbactam,vabomere
+drug,vaccinia virus,jynneos
+drug,vadadustat,vafseo
+drug,valacyclovir,valtrex
+drug,valbenazine,ingrezza
+drug,valganciclovir,valcyte
+drug,valine,"aminosyn 10%, sulfite-free|aminosyn 3.5 % m, sulfite free|aminosyn 8.5 % with electrolytes, sulfite-free|aminosyn 8.5%, sulfite-free|aminosyn ii 10 %|aminosyn ii 15%|aminosyn ii 8.5 % with electrolytes, sulfite-free|aminosyn ii 8.5 %, sulfite-free|aminosyn-pf 10 %, sulfite-free|aminosyn-pf 7%|clinimix 4.25/10|clinimix 4.25/5|clinimix 5/15|clinimix 5/20|clinimix e 2.75/5|clinimix e 4.25/10|clinimix e 4.25/5|clinimix e 5/15|clinimix e 5/20|clinisol 15|plenamine|premasol|prosol|travasol 10|trophamine 10 %|trophamine 6 %"
+drug,valoctocogene roxaparvovec,roctavian
+drug,valproate,depakote
+drug,valrubicin,valstar
+drug,valsartan,byvalson|diovan|diovan hct|entresto|exforge|exforge hct
+drug,vamorolone,agamree
+drug,vancomycin,firvanq|tyzavan|vancocin
+drug,vandetanib,caprelsa
+drug,vanzacaftor,alyftrek
+drug,vardenafil,levitra|staxyn
+drug,varenicline,chantix|tyrvaya
+drug,varicella zoster virus glycoprotein e,shingrix
+drug,varicella-zoster immune globulin,varizig
+drug,varicella-zoster virus vaccine live (oka-merck) strain,proquad|varivax
+drug,vasopressin (usp),vasostrict
+drug,vedolizumab,entyvio
+drug,velaglucerase alfa,vpriv
+drug,veligrotug,lumvoa
+drug,velmanase alfa,lamzede
+drug,velpatasvir,epclusa|vosevi
+drug,vemurafenib,zelboraf
+drug,venetoclax,venclexta
+drug,venglustat,infilbray
+drug,venlafaxine,effexor
+drug,vepdegestrant,veppanu
+drug,verapamil,calan|isoptin|verelan
+drug,vericiguat,verquvo
+drug,verteporfin,visudyne
+drug,vestronidase alfa,mepsevii
+drug,vibegron,gemtesa
+drug,vigabatrin,sabril|vigadrone|vigafyde|vigpoder
+drug,vilanterol,anoro|breo|trelegy
+drug,vilazodone,viibryd
+drug,vilobelimab,gohibic
+drug,viloxazine,qelbree
+drug,viltolarsen,viltepso
+drug,vimseltinib,romvimza
+drug,vincristine,marqibo|vincasar
+drug,vinorelbine,navelbine
+drug,vipivotide tetraxetan,pluvicto
+drug,vismodegib,erivedge
+drug,vitamin a,aquasol a|infuvite|infuvite pediatric|lactocal|mvc-fluoride|multi-delyn|poly-vi-sol|tri-vi-sol|vitafol-one
+drug,vitamin b12,animi-3 with vitamin d|concept ob|dodex|eldertonic|ellis tonic|ferocon|ferralet 90|ferraplus|ferrex 150 forte|ferrex 150 forte plus|folbecal|folbee|folbic|folgard|folgard os|foltabs|foltrate|hematogen|hemax|hemocyte plus|icar-c plus|iferex 150 forte|infuvite|infuvite pediatric|irospan tablet|lactocal|mtx support|mvc-fluoride|multi-delyn|multigen|multigen plus|nascobal|poly iron 150 forte|poly-vi-sol|rena-vite|tandem plus|vita-respa|vitafol-one
+drug,vitamin b6,folbee|folbic|folgard|foltabs|mvc-fluoride|poly-vi-sol|somnicin
+drug,vitamin e,aquasol e|encora capsule|hemax|lactocal|mvc-fluoride|macuvite with lutein|multi-delyn|neoq10|ocuvite|ocuvite lutein|poly-vi-sol|preservision|preservision with lutein|replesta nx|vitafol-one
+drug,vitamin k,viactiv calcium plus d
+drug,vitamin k1,infuvite|infuvite pediatric|mephyton
+drug,voclosporin,lupkynis
+drug,von willebrand factor,alphanate|humate-p|wilate
+drug,vonicog alfa,vonvendi
+drug,vonoprazan,voquezna
+drug,vorapaxar,zontivity
+drug,vorasidenib,voranigo
+drug,voretigene neparvovec,luxturna
+drug,voriconazole,vfend
+drug,vorinostat,zolinza
+drug,vortioxetine,trintellix
+drug,vosoritide,voxzogo
+drug,voxilaprevir,vosevi
+drug,vusolimogene oderparepvec,tudriqev
+drug,vutrisiran,amvuttra
+drug,warfarin,jantoven
+drug,water,eye stream
+drug,wheat dextrin,benefiber
+drug,witch hazel,a.e.r. witch hazel|tucks
+drug,xanomeline,cobenfy
+drug,yellow fever virus strain 17d-204 live antigen,stamaril|yf-vax
+drug,zafirlukast,accolate
+drug,zanamivir,relenza
+drug,zanidatamab,ziihera
+drug,zanubrutinib,brukinsa
+drug,zavegepant,zavzpret
+drug,zenocutuzumab,bizengri
+drug,ziconotide,prialt
+drug,zidebactam,zaynich
+drug,zidesamtinib,jideytro
+drug,zidovudine,combivir|retrovir
+drug,ziftomenib,komzifti
+drug,zileuton,zyflo
+drug,zilganersen,zanvastro
+drug,zilucoplan,zilbrysq
+drug,zilurgisertib,atebrioz
+drug,zinc acetate,banophen cream|benadryl itch stopping|calaclear|caladryl clear|calagel|derma gran spray|galzin|wal-dryl|wilzin
+drug,zinc chloride,bucalsep
+drug,zinc citrate,dialyvite 800 with zinc
+drug,zinc oxide,a+d diaper rash|aquaphor diaper rash|baby anti monkey butt diaper rash cream|balmex|baza-protect|caldesene|calmol|calmoseptine|calprotect|critic-aid skin|desitin|dr. smith's diaper rash|dynashield zo|lantiseptic multi-purpose|macuvite with lutein|nicazel|nicomide|ocuvite|ocuvite lutein|periguard|preservision|preservision with lutein|rash relief antibacterial|rash relief antifungal|rash relief with zinc oxide|risamine|triple paste|tronolane anesthetic|vitafol-one|vusion|z-bum|z-guard
+drug,zinc pyrithione,dhs zinc|dermazinc|head & shoulders|selsun blue sensitive scalp|theraplex z|zincon
+drug,zinc sulfate,concept ob|eldertonic|ellis tonic|hemocyte plus|lactocal|multitrace-4|multitrace-5|multrys|orazinc|tandem plus|tralement
+drug,ziprasidone,geodon
+drug,zolbetuximab,vyloy
+drug,zoledronic acid,reclast
+drug,zoliflodacin,nuzolvence
+drug,zolmitriptan,zomig
+drug,zolpidem,ambien|edluar
+drug,zongertinib,hernexeos
+drug,zonisamide,zonegran|zonisade
+drug,zopapogene imadenovec,papzimeos
+drug,zuranolone,zurzuvae
