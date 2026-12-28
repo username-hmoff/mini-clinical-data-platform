@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tantos: count patients</title>
+<title>Tally: count patients</title>
 <meta name="description" content="Counts patients in cleaned hospital records without showing who they are.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -4 32 32' fill='none' stroke-linecap='round' stroke-width='3'%3E%3Crect x='-3' y='-4' width='32' height='32' rx='7' fill='%230a4331'/%3E%3Cpath d='M5 3v18M10.3 3v18M15.7 3v18M21 3v18' stroke='white'/%3E%3Cpath d='M1 17 25 7' stroke='%23f4b63f'/%3E%3C/svg%3E">
 <style>
@@ -36,6 +36,8 @@
   .about { max-width: 72rem; margin: auto; padding: 3.5rem 2rem 1rem; }
   .about h2, .about + .about h2 { font-size: 1.625rem; margin-bottom: 1rem; }
   dl { margin: 0; } dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding: .625rem 0; }
+  .about .lead { font-size: 1.375rem; line-height: 1.45; max-width: 46rem; margin: 0 0 1.75rem; text-wrap: pretty; }
+  .about dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; } .about dl div { display: block; padding: 0; }
   dt { font-weight: 600; } dd { margin: 0; max-width: 68ch; }
   .languages summary { display: flex; justify-content: space-between; align-items: center; gap: .75rem; list-style: none; cursor: pointer; padding: .5rem .75rem; border: 1px solid var(--edge); border-radius: 6px; }
   .languages summary::-webkit-details-marker { display: none; }
@@ -87,25 +89,25 @@
   caption { text-align: start; font-weight: 600; padding-bottom: .25rem; }
   td { border-top: 1px solid var(--line); padding: .375rem 0; } td + td { text-align: end; }
   #export { margin: 1.5rem 0 .5rem; }
-  @media (max-width: 52rem) { header { padding-inline: 1.25rem; } .hero > div { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 3rem; } .hero h1 { font-size: 2.25rem; } .about { padding: 2.5rem 1.25rem .5rem; } .about dl div { grid-template-columns: 1fr; } footer.hint { padding-inline: 1.25rem; } #tool { display: block; } #answer { position: static; } form { min-height: 0; border: 0; padding: 1.25rem; } #answer { padding: 1.5rem 1.25rem; } }
+  @media (max-width: 52rem) { header { padding-inline: 1.25rem; } .hero > div { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 3rem; } .hero h1 { font-size: 2.25rem; } .about { padding: 2.5rem 1.25rem .5rem; } .about dl { grid-template-columns: 1fr; } .about .lead { font-size: 1.1875rem; } footer.hint { padding-inline: 1.25rem; } #tool { display: block; } #answer { position: static; } form { min-height: 0; border: 0; padding: 1.25rem; } #answer { padding: 1.5rem 1.25rem; } }
 </style>
-<header><a href="#home"><svg viewBox="0 0 26 24" width="26" height="24" aria-hidden="true"><path d="M5 3v18M10.3 3v18M15.7 3v18M21 3v18"/><path class="cross" d="M1 17 25 7"/></svg>Tantos</a>
+<header><a href="#home"><svg viewBox="0 0 26 24" width="26" height="24" aria-hidden="true"><path d="M5 3v18M10.3 3v18M15.7 3v18M21 3v18"/><path class="cross" d="M1 17 25 7"/></svg>Tally</a>
   <details class="languages"><summary>English</summary><div class="panel"><input type="search"><ul></ul><div role="status"><p class="hint" hidden data-t>No language matches</p></div></div></details></header>
 <main id="home">
   <div class="hero"><div>
     <div><h1 data-t>How many patients match?</h1>
-      <p data-t>Tantos counts patients in cleaned hospital records by disease, drug, lab test, age and sex. It never shows who they are.</p>
+      <p data-t>Tally counts patients in cleaned hospital records by disease, drug, lab test, age and sex. It never shows who they are.</p>
       <div class="buttons"><a class="cta" href="#find" data-t>Start searching</a><button type="button" class="cta quiet" id="tour" data-t>Take the tour</button></div></div>
     <figure id="live" style="visibility:hidden"><p class="hint" data-t>An example, counted from the data on this computer</p><dl></dl><p id="liveAnswer"></p>
       <figcaption data-t>A group smaller than 10 stays hidden, because it could point to one person.</figcaption></figure>
   </div></div>
-  <section class="about"><h2 data-t>About Tantos</h2><dl>
-    <div><dt data-t>What it does</dt><dd data-t>Hospital data staff clean the raw files once, on their own computer. Researchers then ask questions here in everyday words and get a number with a short summary.</dd></div>
-    <div><dt data-t>How it protects patients</dt><dd data-t>Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. This page only gives out counts, and nothing you type is saved.</dd></div>
-    <div><dt data-t>What to be careful about</dt><dd data-t>Comparing several counts can still reveal a small group, so share results with care. This is a counting tool, not medical advice.</dd></div>
-    <div><dt data-t>The name</dt><dd data-t>Tantos is a Filipino word for tally.</dd></div></dl></section>
+  <section class="about"><h2 data-t>About Tally</h2><p class="lead" data-t>Before a study starts, researchers need to know how many patients fit it. Tally tells them without showing anyone's record.</p><dl>
+    <div><dt data-t>How it works</dt><dd data-t>The hospital's data staff clean the raw files once. Researchers then ask in everyday words and get a number, split by sex and age when the groups are large enough.</dd></div>
+    <div><dt data-t>How it protects patients</dt><dd data-t>Names, addresses, ID numbers and birth dates are removed, and other dates are shifted. The data stays on this computer, and nothing you type is saved.</dd></div>
+    <div><dt data-t>Where AI helps</dt><dd data-t>AI helps match your words to medical names, such as "sugar disease" to diabetes. It never cleans the data or counts patients.</dd></div>
+    <div><dt data-t>What to be careful about</dt><dd data-t>Comparing several counts can still reveal a small group, so share results with care. This is a counting tool, not medical advice.</dd></div></dl></section>
   <section class="about"><h2 data-t>Languages</h2><p class="hint" data-t>Choose the language of this page. Medical words are still typed in English. AI wrote the translations, and no expert has checked them yet.</p><details class="languages"><summary>English</summary><div class="panel"><input type="search"><ul></ul><div role="status"><p class="hint" hidden data-t>No language matches</p></div></div></details></section>
-  <footer class="hint">Built for the Dumroo Hackathon 2026. Demo data: Coherent Data Set, MITRE, CC BY 4.0. All its patients are synthetic.</footer>
+  <footer class="hint" lang="en" dir="ltr">Built for the Dumroo Hackathon 2026. Demo data: Coherent Data Set, MITRE, CC BY 4.0. All its patients are synthetic.</footer>
 </main>
 <main id="tool" hidden>
   <form id="form" autocomplete="off" novalidate>

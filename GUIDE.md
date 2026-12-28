@@ -1,4 +1,4 @@
-# How to use Tantos
+# How to use Tally
 
 The page has its own short tour: open it and press **Take the tour**. This guide covers the same steps, plus setup and what to do when something goes wrong.
 

@@ -1,8 +1,8 @@
-# Tantos: a mini clinical data platform
+# Tally: a mini clinical data platform
 
 ![The home screen](screenshots/1-home.jpg)
 
-"Tantos" is a Filipino word for "tally". It turns four raw patient files into one clean, private dataset, then answers "how many patients...?" without
+Tally turns four raw patient files into one clean, private dataset, then answers "how many patients...?" without
 showing any patient. Built for Problem 3 of the Dumroo Hackathon 2026.
 
 **Research question:** how many patients aged 18 or over when they started metformin, with type 2 diabetes,
