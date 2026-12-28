@@ -147,9 +147,14 @@ def check_patients(db):
         raise DataError("Two patients got the same made-up ID. Delete the secret key and run again.")
 
 
-def check_events(db, name, extra="", source=None, no_code="WHEN code IS NULL THEN 'Code is blank'"):
+def check_events(db, name, extra="", source=None, no_code="""WHEN typed_code IS NULL THEN 'Code is blank'
+                WHEN code IS NULL THEN 'Code is not a code: it could be typed text'"""):
     """Rules shared by conditions, medications and observations. The first rule that fails is the reason."""
     when = EVENTS[name]
+    # A name could be typed into the code too. Keep what looks like a code (44054006, 4548-4, E11.9) or what enough known patients share (QALY).
+    safe_code = f"""CASE WHEN regexp_full_match(filled("CODE"), '[A-Za-z]?[0-9][0-9A-Za-z.]{{0,17}}(-[0-9]{{1,2}})?') OR filled("CODE") IN (
+        SELECT filled("CODE") FROM raw_{name} JOIN people ON id = filled("PATIENT") GROUP BY ALL HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE})
+        THEN filled("CODE") END"""
     split_rejects(db, name, f"""CASE
             WHEN copy > 1 THEN 'Repeated row: exact copy of an earlier row'
             WHEN patient IS NULL THEN 'Patient ID is blank'
@@ -164,7 +169,7 @@ def check_events(db, name, extra="", source=None, no_code="WHEN code IS NULL THE
             {extra}
         END""", f"""(
             SELECT r.*, p.*, filled(r."{when}") AS date_written, as_day(r."{when}") AS d
-            FROM (SELECT * EXCLUDE ("PATIENT", "CODE"), filled("PATIENT") AS patient, filled("CODE") AS code,
+            FROM (SELECT * EXCLUDE ("PATIENT", "CODE"), filled("PATIENT") AS patient, filled("CODE") AS typed_code, {safe_code} AS code,
                          {repeat_number(db, name)} AS copy FROM {source or "raw_" + name}) r
             LEFT JOIN people p ON p.id = r.patient)""")
 
@@ -186,8 +191,10 @@ def clean_drug_names(db):
     with open(RULES / "drugs.csv", encoding="utf-8", newline="") as f:
         rules = [(re.compile(rf"\b{re.escape(r['word'])}\b"), r["generic"]) for r in csv.DictReader(f)]
     db.execute("CREATE TABLE drug_names (written VARCHAR, drug VARCHAR, known BOOLEAN)")
-    for (written,) in db.execute('SELECT DISTINCT "DESCRIPTION" FROM raw_medications '
-                                 'WHERE filled("DESCRIPTION") IS NOT NULL').fetchall():
+    real_drugs = {generic for _, generic in rules}
+    names, people = [], {}  # people: who takes each drug that is not in the rules
+    for written, patients in db.execute('SELECT "DESCRIPTION", list(DISTINCT pid) FROM good_medications '
+                                        'WHERE filled("DESCRIPTION") IS NOT NULL GROUP BY ALL').fetchall():
         text = " ".join(written.lower().split())
         found, known, parts = set(), True, text.split(" / ")  # "a 5 MG / b 20 MG" is one pill with two drugs
         for part in parts:
@@ -195,7 +202,11 @@ def clean_drug_names(db):
             if not generics:  # keep the unknown ingredient's own name, without its strength
                 known = False
                 generics = {re.sub(r"\s[\d.].*", "", part) if len(parts) > 1 else text}
+                people.setdefault(*generics, set()).update(patients)
             found |= generics
+        names.append((written, found, known))
+    for written, found, known in names:  # free text again: an unknown name needs enough patients behind it
+        found = {name if name in real_drugs or len(people[name]) >= ENOUGH_PEOPLE else "not named" for name in found}
         db.execute("INSERT INTO drug_names VALUES (?, ?, ?)", [written, " + ".join(sorted(found)), known])
 
 
@@ -246,8 +257,11 @@ def write_clean(db, out_file):
     db.execute("""CREATE TABLE clean.patients AS SELECT pid, sex FROM people ORDER BY pid""")
 
     # One name per code: the longest wording, then alphabetical, so every run picks the same one.
-    names = """(SELECT code, arg_max("DESCRIPTION", (length("DESCRIPTION"), "DESCRIPTION")) AS name
-               FROM good_{0} GROUP BY code)"""
+    # Someone may have typed a patient's name into a description, so a wording needs enough patients behind it.
+    names = f"""(SELECT code, coalesce(arg_max(text, (length(text), text)) FILTER (people >= {ENOUGH_PEOPLE}), 'not named') AS name
+               FROM (SELECT code, "DESCRIPTION" AS text, count(DISTINCT pid) AS people FROM good_{{0}} GROUP BY ALL) GROUP BY code)"""
+    db.execute(f"""CREATE TABLE common_units AS
+        SELECT unit FROM good_observations GROUP BY unit HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}""")
     # Age is worked out from the real dates before shifting, because shifting can move a birthday.
     shared = "pid, made_up_id('VS-', filled(\"ENCOUNTER\")) AS visit"
     stop = """CASE WHEN as_day("STOP") >= d THEN as_day("STOP") + shift END AS stop_date"""
@@ -266,7 +280,8 @@ def write_clean(db, out_file):
         GROUP BY ALL HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}""")
     db.execute(f"""CREATE TABLE clean.observations AS
         SELECT {shared}, d + shift AS date, code, coalesce(l.name, n.name) AS name,
-               CASE WHEN numeric THEN number END AS value, o.unit,
+               CASE WHEN numeric THEN number END AS value,
+               CASE WHEN o.unit IN (SELECT unit FROM labs UNION ALL SELECT to_unit FROM unit_rules UNION ALL SELECT unit FROM common_units) THEN o.unit END AS unit,
                CASE WHEN common THEN written_value END AS text_value,
                CASE WHEN numeric AND rule IS NOT NULL THEN written_value END AS original_value,
                CASE WHEN numeric AND rule IS NOT NULL THEN written_unit END AS original_unit, rule,
@@ -291,13 +306,17 @@ def count_rules(db):
         add(file, "KEPT, REPORTED: stop date is blank, which means still ongoing", count(db, f"good_{file}", 'filled("STOP") IS NULL'))
     add("patients", "KEPT, REPORTED: death date is blank, which means alive", count(db, "good_patients", "died IS NULL"))
     add("medications", "KEPT, REPORTED: code is blank, but the drug name is there", count(db, "good_medications", "code IS NULL"))
-    add("observations", "KEPT, REPORTED: unit is blank", count(db, "clean.observations", "unit IS NULL"))
+    add("observations", "KEPT, REPORTED: unit is blank", count(db, "good_observations", "unit IS NULL"))
+    add("observations", f"FIXED: unknown unit shared by fewer than {ENOUGH_PEOPLE} patients was blanked",
+        count(db, "clean.observations", "unit IS NULL") - count(db, "good_observations", "unit IS NULL"))
+    for file in ("conditions", "observations"):
+        add(file, f"FIXED: name shared by fewer than {ENOUGH_PEOPLE} patients replaced by 'not named'", count(db, f"clean.{file}", "name = 'not named'"))
     for file in EVENTS:
         add(file, "KEPT, REPORTED: visit ID is blank", count(db, f"good_{file}", 'filled("ENCOUNTER") IS NULL'))
         add(file, "KEPT, REPORTED: dated after the patient died", count(db, f"good_{file}", "d > died"))
     add("medications", "FIXED: drug description replaced by its generic name",
         count(db, "good_medications JOIN drug_names ON written = \"DESCRIPTION\"", "known"))
-    add("medications", "KEPT, REPORTED: a drug not in rules/drugs.csv, so its own description is used",
+    add("medications", "KEPT, REPORTED: a drug not in rules/drugs.csv, so its own description is used, or 'not named' if rare",
         count(db, "good_medications JOIN drug_names ON written = \"DESCRIPTION\"", "NOT known"))
     add("medications", "KEPT, REPORTED: same patient, start time and drug, but another visit, cost or stop time",
         db.execute('SELECT coalesce(sum(n - 1), 0) FROM (SELECT count(*) AS n FROM good_medications '
@@ -358,7 +377,8 @@ def read_key(path):
     path = Path(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(secrets.token_hex(32), encoding="ascii")
+        with open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="ascii") as f:  # Mac and Linux: only this user. Windows: the folder decides
+            f.write(secrets.token_hex(32))
     return path.read_text(encoding="ascii").strip()
 
 
@@ -378,12 +398,12 @@ def run(data, out=HERE / "out", key_file=HERE / "private" / "secret.key"):
             load(db, data)
             check_patients(db)
             load_rules(db)
-            clean_drug_names(db)
             clean_labs(db)
             check_events(db, "conditions")
             # A drug is found by its name, so a blank code alone is no reason to lose a first metformin date.
             check_events(db, "medications", no_code="""WHEN code IS NULL AND filled("DESCRIPTION") IS NULL
                 THEN 'Code and drug name are both blank'""")
+            clean_drug_names(db)
             check_events(db, "observations", LAB_RULES, source="in_labs")
             write_clean(db, building / final.name)
             totals = check_totals(db)

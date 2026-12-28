@@ -1,6 +1,6 @@
-# How to use it
+# How to use Bilang
 
-The search page has its own short tour: open it and press **Next**. This guide covers the same steps, plus setup and what to do when something goes wrong.
+The page has its own short tour: open it and press **Take the tour**. This guide covers the same steps, plus setup and what to do when something goes wrong.
 
 There are two kinds of user:
 
@@ -36,7 +36,8 @@ python app.py
 ```
 
 Open the address it prints, normally `http://127.0.0.1:8000`. It works only on this computer. Press Ctrl+C in the terminal to stop it.
-You can change the language at the top. Medical words still need to be typed in English.
+You land on the home screen. Press **Start searching** to go to the search page, and click the name at the top to come back.
+You can change the language at the top (12 are included). Medical words still need to be typed in English.
 
 ## 4. Fill in the boxes
 

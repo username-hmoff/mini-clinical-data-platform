@@ -1,4 +1,4 @@
-# Write-up: Mini Clinical Data Platform
+# Write-up: Bilang, a mini clinical data platform
 
 **Answer: 66 patients.** Two separate programs agree: the private query tool, and a plain Python count of the raw files.
 
@@ -13,7 +13,7 @@ ask for counts, and counts under 10 are refused. Researchers use a local search 
   [6.0 to 8.3 is normal](https://medlineplus.gov/ency/article/003468.htm). They are g/L, so we divide by 10. Globulin had the opposite fault: right number, wrong label. Originals are kept.
   Odd values we cannot prove wrong are flagged, not changed. In a real hospital, the lab should confirm each fix.
 - **Privacy.** One made-up ID replaces the name, address and all ID numbers. We also drop city, race and birth date: with sex, they
-  made 1,472 of 3,539 people unique. Text answers shared by under 10 patients are removed. Age is worked out before shifting, because a shift can turn an 18-year-old into a 17-year-old.
+  made 1,472 of 3,539 people unique. Typed text shared by under 10 patients is removed. Age is worked out before shifting, because a shift can turn an 18-year-old into a 17-year-old.
 - **Our own feature.** `attack.py` attacks our own output.
 
 ## Several questions that together reveal one person
@@ -37,7 +37,7 @@ A real system should log each person's questions, refuse results within 10 of an
 | Suggested showing patients left at each step, which reveals a group under 10 by subtraction | Rejected |
 | Missed the total protein error, because every label looked consistent | Found after I asked for a medical check |
 | Used a CSV reader that silently lost half a test file after one stray quote | Our bad-input tests caught it. Loader replaced |
-| Kept text answers that only a few patients had, such as causes of death | The second AI's review found it. Now removed |
+| Kept rare typed text: first rare answers, then the longest description, where a name could hide | Two reviews found it. Now removed, and tested |
 | Left one search option unchecked, so it could carry database code and read private files | The same review found it. Now checked, tested, and file access is off |
 
 **Inside the product:** the search box turns "sugar disease" into diabetes and offers three choices. On 150 phrases from a separate AI,

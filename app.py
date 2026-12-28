@@ -72,7 +72,7 @@ def make_server(db, port, model=None):
             self.send_header("Cache-Control", "no-store")
             # The page may only talk to this program, never to the internet.
             self.send_header("Content-Security-Policy", "default-src 'none'; connect-src 'self'; "
-                             "style-src 'unsafe-inline'; script-src 'unsafe-inline'")
+                             "img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'")
             self.end_headers()
             self.wfile.write(body)
 

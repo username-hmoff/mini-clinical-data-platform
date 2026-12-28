@@ -1,6 +1,8 @@
-# Mini Clinical Data Platform
+# Bilang: a mini clinical data platform
 
-Turns four raw patient files into one clean, private dataset, then answers "how many patients...?" without
+![The home screen](screenshots/1-home.jpg)
+
+"Bilang" is Filipino for "count". It turns four raw patient files into one clean, private dataset, then answers "how many patients...?" without
 showing any patient. Built for Problem 3 of the Dumroo Hackathon 2026.
 
 **Research question:** how many patients aged 18 or over when they started metformin, with type 2 diabetes,
@@ -40,7 +42,10 @@ rows it touched, and a list of every removed row with the reason.
 
 ### The search page
 
-The page opens with a short click-through tour, and [GUIDE.md](GUIDE.md) explains every box. It is in English, Filipino, Spanish and Hindi.
+![An answer on the search page](screenshots/3-answer.jpg)
+
+The home screen explains the tool and starts a short click-through tour. [GUIDE.md](GUIDE.md) explains every box. The page comes in 12 languages: English,
+Spanish, Chinese, Arabic, French, Russian, Portuguese, Hindi, German, Japanese, Indonesian and Filipino. Medical words are typed in English.
 
 Fill in any of disease, drug, lab test, age and sex. Everyday words work ("sugar disease"), and you pick from the closest matches.
 A comma separates two items, and patients must match all of them. For age, leave one box blank for "and over" or "and under", or type the same

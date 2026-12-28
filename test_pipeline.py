@@ -224,7 +224,7 @@ class Tests(unittest.TestCase):
 
     def test_rare_or_long_text_never_reaches_the_clean_file(self):
         tables = copy(self.first)
-        note = next(r for r in tables["observations"] if r["TYPE"] == "text") | {"CODE": "note", "DESCRIPTION": "Note"}
+        note = next(r for r in tables["observations"] if r["TYPE"] == "text") | {"CODE": "note1", "DESCRIPTION": "Note"}
         everyone = [r["Id"] for r in tables["patients"]]
         tables["observations"] += [note | {"VALUE": "Patient John Smith of 12 Elm Street", "UNITS": "null"},
                                    note | {"VALUE": "2019-03-14"}, note | {"VALUE": "John Smith " * 60, "UNITS": "null"}]
@@ -233,17 +233,47 @@ class Tests(unittest.TestCase):
         for r in tables["patients"]:
             r.update(BIRTHDATE="1950-01-01", DEATHDATE="")
         with Folder(tables) as db:
-            kept = db.execute("SELECT DISTINCT text_value, original_value FROM observations WHERE code = 'note'").fetchall()
+            kept = db.execute("SELECT DISTINCT text_value, original_value FROM observations WHERE code = 'note1'").fetchall()
             self.assertEqual(set(kept), {("Common", None), (None, None)})
 
-    def test_unknown_drug_in_a_combination_is_kept_and_reported(self):
-        patient, _ = one_answer_patient(self.first)
-        tables = alone(self.first, patient)
-        tables["medications"] = [tables["medications"][0] | {"DESCRIPTION": "newdrug 50 MG / metformin hydrochloride 500 MG Oral Tablet"}]
+    def test_a_patients_name_typed_anywhere_never_reaches_our_files(self):
+        tables = copy(self.first)
+        typed = "Diabetes of patient John Smith, 12 Elm Street, seen at home"
+        for name in ("conditions", "medications", "observations"):
+            tables[name][0]["DESCRIPTION"] = typed
+            tables[name][1]["CODE"], tables[name][2]["CODE"] = "John Smith", "John"
+        no_rule = next(r for r in tables["observations"][3:] if r["CODE"] == "QALY")  # its name does not come from rules/labs.csv
+        text = next(r for r in tables["observations"][3:] if r["TYPE"] == "text")
+        no_rule["DESCRIPTION"] = text["UNITS"] = tables["observations"][3]["UNITS"] = typed
+        tables["medications"] += [tables["medications"][3] | {"PATIENT": f"unknown {n}", "DESCRIPTION": "John pills"} for n in range(9)]
+        tables["medications"][3]["DESCRIPTION"] = "John pills"  # one real patient and nine that do not exist: still under 10
+        folder = Folder(tables)
+        with folder as db:
+            for table, column in db.execute("SELECT table_name, column_name FROM information_schema.columns WHERE data_type = 'VARCHAR'").fetchall():
+                self.assertEqual(db.execute(f'SELECT count(*) FROM "{table}" WHERE "{column}" ILIKE \'%john%\'').fetchall(), [(0,)], (table, column))
+            for file in ("report.md", "rejected_rows.csv"):
+                self.assertNotIn("john", (folder.path / "out" / file).read_text(encoding="utf-8").lower())
+            self.assertGreater(db.execute("SELECT count(*) FROM observations WHERE code = 'QALY'").fetchone()[0], 0)
+
+    def test_one_odd_row_never_hides_a_known_drug(self):
+        tables = copy(self.first)
+        tables["patients"] = [r | {"BIRTHDATE": "1950-01-01", "DEATHDATE": ""} for r in tables["patients"][:11]]
+        row = tables["medications"][0] | {"START": "2020-01-01T00:00:00Z", "STOP": ""}
+        written = ["Camila 28 Day Pack"] * 10 + ["norethindrone"]  # the rules know the brand, not the generic on its own
+        tables["medications"] = [row | {"PATIENT": p["Id"], "DESCRIPTION": w} for p, w in zip(tables["patients"], written)]
         with Folder(tables) as db:
-            self.assertEqual(db.execute("SELECT drug FROM medications").fetchall(), [("metformin + newdrug",)])
-            self.assertEqual(exact(db, drug=["newdrug"]), 1)
-            self.assertEqual(db.execute("SELECT rows_affected FROM rules_report WHERE rule LIKE '%not in rules/drugs.csv%'").fetchall(), [(1,)])
+            self.assertEqual(db.execute("SELECT DISTINCT drug FROM medications").fetchall(), [("norethindrone",)])
+
+    def test_unknown_drug_in_a_combination_is_kept_and_reported(self):
+        for people, name in ((10, "newdrug"), (9, "not named")):  # a rare unknown name is hidden, but the metformin still counts
+            tables = copy(self.first)
+            tables["patients"] = [r | {"BIRTHDATE": "1950-01-01", "DEATHDATE": ""} for r in tables["patients"][:people]]
+            pill = tables["medications"][0] | {"START": "2020-01-01T00:00:00Z", "STOP": "", "DESCRIPTION": "newdrug 50 MG / metformin hydrochloride 500 MG Oral Tablet"}
+            tables["medications"] = [pill | {"PATIENT": r["Id"]} for r in tables["patients"]]
+            with Folder(tables) as db:
+                self.assertEqual(db.execute("SELECT DISTINCT drug FROM medications").fetchall(), [(f"metformin + {name}",)])
+                self.assertEqual((exact(db, drug=[name]), exact(db, drug=["metformin"])), (people, people))
+                self.assertEqual(db.execute("SELECT rows_affected FROM rules_report WHERE rule LIKE '%not in rules/drugs.csv%'").fetchall(), [(people,)])
 
     def test_first_metformin_with_a_blank_code_still_counts_as_first(self):
         patient, started = one_answer_patient(self.first)
