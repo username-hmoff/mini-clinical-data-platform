@@ -309,7 +309,7 @@ const t = (text, name = "") => {
 };
 const digits = n => n.toLocaleString(document.documentElement.lang + "-u-nu-latn");   // 1,561 in English, 1.561 in German
 const countInWords = answer => [make("strong", digits(answer.count)), " " + t("patients") + " ",
-  make("small", t("out of about {} in the data", digits(answer.out_of_about)))];
+  answer.out_of_about ? make("small", t("out of about {} in the data", digits(answer.out_of_about))) : ""];
 const showError = text => { $("error").textContent = t(text); $("error").hidden = !text; };
 
 // Each search box: type words, pick a match, and it becomes a tag.

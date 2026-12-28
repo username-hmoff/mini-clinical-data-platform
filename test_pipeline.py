@@ -418,6 +418,10 @@ class Tests(unittest.TestCase):
                             pairs = [{"Female", "all"} <= n.keys() and None not in n.values() and n["all"] - n["Female"] for n in (inside, outside)]
                             if False not in pairs:
                                 self.assertNotIn(pairs[1] - pairs[0], (1, 2), (item, low, high, wider, "all minus the women"))
+            lab = {"lab": [query.codes(db, "lab")[0]["code"]]}
+            self.assertIn("Age", query.count_patients(db, **lab)["summary"])
+            self.assertNotIn("Age", query.count_patients(db, **lab, max_age=64).get("summary", {}))  # tests at 17 and at 30 are one patient
+            self.assertIsNone(query.count_patients(db, **lab)["out_of_about"])  # 100 patients are too few to hide behind rounding
         self.assertGreater(compared, 50)
         self.assertGreater(refused, 5)
 

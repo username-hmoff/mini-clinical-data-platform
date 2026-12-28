@@ -77,6 +77,7 @@ Press **Search**. You get the number, drawn as tally marks, what was counted, an
 - **One sex is refused** when any group in the split by sex has under 10 people, because subtracting from the total would give their number away. An answer for one sex has no age split for the same reason.
 - **The later-day box starts ticked.** Without it the page often refuses, because earlier tests add under 10 people and subtracting would show them. When it does answer, the age split is left out.
 - **"Try other ages"** means a few people fall just outside your age range. Subtracting two answers would show them, so choose a wider range or no age.
+- **No age groups** are shown for a lab test with an age range and no drug, because one patient can have the test at several ages.
 - **Age groups change** when one has under 10 people. It is joined with its neighbour, or the split is left out.
 - **"If none fits, it is not in this data"**: the page always shows its closest three, even for something it does not have. Pick only a real match.
 

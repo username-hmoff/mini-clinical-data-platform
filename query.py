@@ -184,7 +184,8 @@ def summarise(rows, q):
     summary = {}
     if split_by_sex(rows):
         summary["Sex"] = split_by_sex(rows)
-    if q["age_at"]:
+    # One patient can have the same test at 17 and at 30. Then the age groups of two age ranges overlap and could be subtracted.
+    if not (q["age_at"] == "lab" and q["age_asked"]):
         low, high = q["from_age"], q["to_age"]
         groups = [(max(a, low), min(b, high)) for a, b in AGE_GROUPS if a <= high and b >= low]
         groups = join_small([[a, b, sum(a <= age <= b for _, age in rows)] for a, b in groups])
@@ -253,9 +254,10 @@ def _answer(db, q):
         if any(abs(n - later[group]) < SMALLEST for group, n in shown.items() if group in later):
             return {"question": describe(q), "refused": EARLIER_TESTS}
         summary.pop("Age", None)  # one age group could still differ by a few
-    # Rounded, because "3,535 out of 3,539" would show that 4 patients do not match.
+    # Rounded to 100 or more, because "3,535 out of 3,539" would show that 4 patients do not match. Too few to round: left out.
     in_the_data = db.execute("SELECT count(*) FROM patients").fetchone()[0]
-    return {"question": describe(q), "count": len(rows), "out_of_about": int(float(f"{in_the_data:.2g}")), "summary": summary}
+    return {"question": describe(q), "count": len(rows), "out_of_about": int(float(f"{in_the_data:.2g}")) if in_the_data >= 1000 else None,
+            "summary": summary}
 
 
 # ---------------------------------------------------------------- command line
