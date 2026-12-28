@@ -25,6 +25,7 @@
     border-inline-end: 1px solid var(--line);
   }
   h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h1:focus { outline: none; }   /* focus only lands here so that a screen reader starts at the new screen */
   h2 { font-size: 1.125rem; margin: 0 0 .25rem; }
   header {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 3.5rem;
@@ -46,14 +47,19 @@
   .hero h1 { font-size: 4rem; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; margin: 0; }
   .hero p { font-size: 1.1875rem; margin: 0; max-width: 34rem; text-wrap: pretty; }
   .hero .buttons { margin-top: 1.25rem; }
-  #live { grid-column: 1 / -1; min-height: 19rem; margin: 0; }
-  #live .hint, #live dt { color: var(--on-dark); font-size: .875rem; }
-  #liveAnswer { font-size: 1.5rem; }
+  #live {
+    display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: end; min-height: 20rem; margin: 0;
+    padding-top: 2rem; border-top: 1px solid rgb(255 255 255 / .25);
+  }
+  #live[hidden] { display: none; }
+  #live .hint { color: var(--on-dark); font-size: .875rem; }
+  #live h2 { font-size: 1.75rem; line-height: 1.25; margin: .25rem 0 .375rem; max-width: 46rem; text-wrap: balance; }
+  #live #liveAnswer { font-size: 1.5rem; }
+  #liveMarks { grid-column: 1 / -1; }
+  #live > .hint { align-self: start; }
+  #tryLive { justify-self: start; }
   #liveAnswer strong { font-size: 4.5rem; line-height: 1; letter-spacing: -.03em; }
-  #live .marks { --size: 4.25rem; gap: .75rem 1.0625rem; margin-block: 1rem .625rem; }
-  #live dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-block: 1.75rem 1.25rem; }
-  #live dl div { display: block; padding: 0; }
-  #live dt { font-weight: 400; }
+  #live .marks { --size: 4.25rem; gap: .75rem 1.0625rem; margin-block: 1.75rem .625rem; }
   /* One mark per patient, in groups of five. */
   .marks { --size: 2.25rem; display: flex; flex-wrap: wrap; gap: .625rem .75rem; }
   .marks svg { width: var(--size); height: calc(var(--size) * 24 / 26); overflow: visible; }
@@ -109,6 +115,7 @@
   #guide { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
   #guideText { max-width: 60ch; min-height: 4.5rem; margin: .25rem 0 0; }
   .lit { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+  #warning { border: 1px solid currentColor; border-radius: 6px; padding: .75rem 1rem; margin: .75rem 0 1rem; max-width: 60ch; font-weight: 600; }
   .hint { color: var(--quiet); font-size: .875rem; margin: 0; }
   .field { position: relative; margin-top: .75rem; }
   [data-kind] { display: flex; flex-wrap: wrap; gap: .375rem; }
@@ -163,6 +170,7 @@
   #number { font-size: 1.5rem; line-height: 1.3; margin: 0; max-width: 34rem; text-wrap: balance; }
   #number strong { font-size: 4.5rem; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
   #number.refused { font-weight: 700; }
+  #number small, #liveAnswer small { font-size: 1rem; white-space: nowrap; }
   #answerMarks { color: var(--accent); }
   #answerMarks .marks { margin: .75rem 0 .5rem; }
   #answerMarks .scaled { --size: 3.25rem; }
@@ -186,6 +194,9 @@
     .hero > div { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.5rem 1.25rem 2.5rem; }
     .hero h1 { font-size: 2.75rem; }
     #live .marks { --size: 2.6rem; }
+    #live h2 { font-size: 1.375rem; }
+    #liveAnswer { margin-top: 1.25rem; }
+    #tryLive { margin-top: 1.25rem; }
     #guide:not([hidden]) {
       position: fixed; z-index: 3; inset: auto 0 0; margin: 0; padding: 1rem 1.25rem; background: var(--paper);
       border-top: 2px solid var(--accent);
@@ -193,6 +204,7 @@
     #guideText { min-height: 0; }
     html:has(#guide:not([hidden])) { scroll-padding-bottom: 17rem; }
     #guide .buttons { margin-top: .75rem; }
+    #tool:has(#guide:not([hidden])) form .buttons { position: static; }   /* or the tour covers Search */
     #tool:has(#guide:not([hidden])) { padding-bottom: 16rem; }
     .about { padding: 2.5rem 1.25rem .5rem; }
     .about dl div { grid-template-columns: 1fr; }
@@ -209,14 +221,17 @@
     <ul></ul><div role="status"><p class="hint" hidden data-t>No language matches</p></div></div></details></header>
 <main id="home">
   <div class="hero"><div>
-    <h1 data-t>How many patients match?</h1>
+    <h1 tabindex="-1" data-t>How many patients match?</h1>
     <div><p data-t>Tally counts patients in cleaned hospital records by disease, drug, lab test, age and sex. It never shows who they are.</p>
       <div class="buttons"><a class="cta" href="#find" data-t>Start searching</a><button type="button" class="cta quiet" id="tour" data-t>Take the tour</button></div></div>
-    <figure id="live" style="visibility:hidden"><figcaption class="hint" data-t>An example, counted from the data on this computer</figcaption>
+    <figure id="live" style="visibility:hidden"><figcaption>
+        <p class="hint" data-t>Example question</p>
+        <h2 data-t>How many adults with diabetes had blood sugar above normal after starting metformin?</h2>
+        <p class="hint" data-t>Above normal means a Hemoglobin A1c test above 5.7%, on a later day than the first dose.</p></figcaption>
       <p id="liveAnswer"></p>
       <div id="liveMarks"></div>
-      <dl></dl>
-      <p class="hint" data-t>A group smaller than 10 stays hidden, because it could point to one person.</p></figure>
+      <p class="hint" data-t>Counted just now from the data on this computer.</p>
+      <button type="button" class="cta quiet" id="tryLive" data-t>Try the example</button></figure>
   </div></div>
   <section class="about"><h2 data-t>About Tally</h2>
     <p class="lead" data-t>Before a study starts, researchers need to know how many patients fit it. Tally tells them without showing anyone's record.</p>
@@ -234,11 +249,11 @@
     <details class="languages"><summary>English</summary>
     <div class="panel"><input type="search">
     <ul></ul><div role="status"><p class="hint" hidden data-t>No language matches</p></div></div></details></section>
-  <footer class="hint" lang="en" dir="ltr">Built for the Dumroo Hackathon 2026. Demo data: Coherent Data Set, MITRE, CC BY 4.0. All its patients are synthetic.</footer>
+  <footer class="hint" lang="en" dir="ltr">Built for the Dumroo Hackathon 2026 with the Coherent Data Set (MITRE, CC BY 4.0), whose patients are all synthetic.</footer>
 </main>
 <main id="tool" hidden>
   <form id="form" autocomplete="off" novalidate>
-    <div class="title"><h1 data-t>Count patients</h1><button type="button" class="link" id="openGuide" data-t>Take the tour</button></div>
+    <div class="title"><h1 tabindex="-1" data-t>Count patients</h1><button type="button" class="link" id="openGuide" data-t>Take the tour</button></div>
     <p class="hint" data-t>Fill in what you need and leave the rest blank. Everyday words work. Use a comma between two items: patients must match all of them.</p>
     <div class="field" data-kind="diagnosis"><label for="diagnosis" data-t>Disease</label>
       <div class="tags"></div>
@@ -272,7 +287,7 @@
     <div id="before"><h2 data-t>Your answer will appear here</h2>
       <p class="hint" data-t>You will see how many patients match, never who they are. Groups under 10 are not shown.</p>
         <button type="button" id="tryIt" data-t>Try the example</button></div>
-    <div id="result" hidden><p id="number"></p><div id="answerMarks"></div><dl id="asked"></dl><div id="groups"></div>
+    <div id="result" hidden><p id="number"></p><p id="warning" role="note" hidden></p><div id="answerMarks"></div><dl id="asked"></dl><div id="groups"></div>
       <button id="export" type="button" data-t>Export</button><p class="hint" id="exportHint"></p></div></div>
   </section>
 </main>
@@ -282,8 +297,8 @@ const chosen = { diagnosis: [], drug: [], lab: [] };   // what was picked in eac
 const plain = name => name.replace(/ \((disorder|finding|situation)\)$/, "");
 const make = (tag, text = "", more = {}) => Object.assign(document.createElement(tag), { textContent: text }, more);
 const ask = async (path, pairs) => {
-  const reply = await fetch(path + "?" + new URLSearchParams(pairs)).catch(() => null);
-  return reply ? reply.json() : { error: "The program is not running. Start it again with: python app.py" };
+  const reply = await fetch(path + "?" + new URLSearchParams(pairs)).then(found => found.json()).catch(() => null);
+  return reply || { error: "The program is not running. Start it again with: python app.py" };
 };
 
 // Languages: languages.json holds each English text and its translation. A text with none stays in English.
@@ -293,9 +308,12 @@ const t = (text, name = "") => {
   return (found ? found.replace(/#/g, () => numbers.shift()) : text).replace("{}", () => name);
 };
 const digits = n => n.toLocaleString(document.documentElement.lang + "-u-nu-latn");   // 1,561 in English, 1.561 in German
+const countInWords = answer => [make("strong", digits(answer.count)), " " + t("patients") + " ",
+  make("small", t("out of about {} in the data", digits(answer.out_of_about)))];
 const showError = text => { $("error").textContent = t(text); $("error").hidden = !text; };
 
 // Each search box: type words, pick a match, and it becomes a tag.
+const pickFor = {};
 for (const field of document.querySelectorAll("[data-kind]")) {
   const kind = field.dataset.kind, input = $(kind), list = field.querySelector(".matches");
   let latest = 0, shownFor = "";
@@ -312,7 +330,7 @@ for (const field of document.querySelectorAll("[data-kind]")) {
       ...found.map(item => make("button", plain(item.name) + (item.unit ? ` (${item.unit})` : ""), { type: "button", onclick: () => pick(item) })));
     shownFor = text;
   };
-  const pick = item => {
+  const pick = pickFor[kind] = item => {
     if (!chosen[kind].some(other => other.code === item.code)) chosen[kind].push({ ...item, word: "above", limit: "" });
     input.value = input.value.split(",").slice(1).join(",").trim();
     close(); forget(); draw(); input.focus(); look();
@@ -330,7 +348,7 @@ for (const field of document.querySelectorAll("[data-kind]")) {
     if (shownFor === input.value.split(",")[0].trim()) list.querySelector("button")?.click();
   };
   list.onmousedown = event => event.preventDefault();   // keep the focus in the box, or the list closes before the click counts
-  field.addEventListener("focusout", event => { if (!field.contains(event.relatedTarget)) close(); });
+  field.addEventListener("focusout", event => { if (!field.contains(event.relatedTarget)) { latest++; close(); } });
   input.onfocus = event => { if (!list.contains(event.relatedTarget)) look(); };
 }
 
@@ -347,35 +365,39 @@ function draw() {
       const tag = make("div", "", { className: "tag" });
       tag.append(make("span", plain(item.name)));
       if (kind === "lab") {
-        const word = make("select", "", { ariaLabel: `${t("Lab test")}, ${item.name}`, onchange: () => item.word = word.value });
+        const word = make("select", "", { ariaLabel: `${t("Lab test")}, ${plain(item.name)}` });
+        word.onchange = () => { item.word = word.value; limit.ariaLabel = limitLabel(); };
+        const limitLabel = () => `${t(item.word)}, ${plain(item.name)}`;
         word.append(...["above", "at least", "below", "at most"].map(text => make("option", t(text), { value: text })));
         word.value = item.word;
-        const limit = make("input", "", { ariaLabel: `${t(item.word)}, ${item.name}`, placeholder: t("any"), inputMode: "decimal",
-          value: item.limit, oninput: () => item.limit = limit.value.trim() });
+        const limit = make("input", "", { ariaLabel: limitLabel(), placeholder: t("any"), inputMode: "decimal",
+          value: item.limit, oninput: () => item.limit = limit.value.trim().replace(/\s*%$/, "").replace(/^(\d+),(\d{1,2})$/, "$1.$2") });
         tag.append(word, limit, make("span", item.unit || ""));
       }
-      tag.append(make("button", t("Remove"), { type: "button", ariaLabel: `${t("Remove")} ${item.name}`,
+      tag.append(make("button", t("Remove"), { type: "button", ariaLabel: `${t("Remove")} ${plain(item.name)}`,
         onclick: () => { chosen[kind].splice(chosen[kind].indexOf(item), 1); forget(); draw(); $(kind).focus(); } }));
       return tag;
     }));
   }
   const { drug, lab } = chosen;
-  $("afterRow").hidden = !(drug.length && lab.length);
-  if ($("afterRow").hidden) $("after").checked = false;   // a hidden tick must not carry over to the next drug
-  $("afterText").textContent = t("Only tests on a later day than the first dose of {}", drug[0]?.name);
+  const both = drug.length && lab.length;
+  if (!both || $("afterRow").hidden) $("after").checked = !!both;   // starts ticked: it is the usual question, and always safe to answer
+  $("afterRow").hidden = !both;
+  $("afterText").textContent = t("Only tests on a later day than the first dose of {}", drug.map(item => item.name).join(" + "));
   $("ageHint").textContent = t("Same age in both boxes for one exact age, or leave one blank.") + " " + t(...ageMoment());
 }
 
 // When a patient's age is taken: the first of these that is filled in, the same order as query.py.
 function ageMoment() {
   const { drug, lab, diagnosis } = chosen;
-  return drug[0] ? ["Counted at the first dose of {}.", drug[0].name] : lab[0] ? ["Counted at this test: {}.", lab[0].name]
-    : diagnosis[0] ? ["Counted when this was first recorded: {}.", plain(diagnosis[0].name)] : [""];
+  const names = items => items.map(item => plain(item.name)).join(" + ");
+  return drug[0] ? ["Counted at the first dose of {}.", names(drug)] : lab[0] ? ["Counted at this test: {}.", names(lab)]
+    : diagnosis[0] ? ["Counted when this was first recorded: {}.", names(diagnosis)] : [""];
 }
 
 // What is filled in now. Noted before asking, so later edits to the form cannot change the answer's labels.
 function readForm() {
-  const drug = !$("afterRow").hidden && $("after").checked ? chosen.drug[0].name : "";
+  const drug = !$("afterRow").hidden && $("after").checked ? chosen.drug.map(item => item.name).join(" + ") : "";
   return { ...structuredClone(chosen), from: $("from").value.trim(), to: $("to").value.trim(), sex: $("sex").value,
     after: drug, moment: ageMoment() };
 }
@@ -428,17 +450,31 @@ const listRows = rows => rows.map(([label, text]) => {
   return row;
 });
 
+// Words left in a box: an exact name is picked for you, anything else needs your choice. Returns false if one is left.
+async function pickExactNames() {
+  for (const kind in chosen) {
+    while ($(kind).value.trim()) {
+      const typed = $(kind).value.split(",")[0].trim(), found = await ask("/suggest", { kind, text: typed });
+      const exact = !found.error && found.find(item => plain(item.name).toLowerCase() === typed.toLowerCase());
+      if (!exact) {
+        showError(found.error || t("Pick a match for \"{}\", or clear that box.", typed));
+        $(kind).focus();
+        return false;
+      }
+      pickFor[kind](exact);
+    }
+  }
+  return true;
+}
+
 $("form").onsubmit = async event => {
   event.preventDefault(); showError("");
   if ($("search").disabled) return;   // one search at a time
-  for (const kind in chosen) {
-    const typed = $(kind).value.trim();
-    if (typed) { showError(t("Pick a match for \"{}\", or clear that box.", typed)); return $(kind).focus(); }
-  }
-  const form = readForm(), mine = question;
   $("search").disabled = $("clear").disabled = true;
-  const answer = await ask("/count", toFilters(form));
+  const ready = await pickExactNames(), form = readForm(), mine = question;
+  const answer = ready && await ask("/count", toFilters(form));
   $("search").disabled = $("clear").disabled = false;
+  if (!ready) return;
   if (mine !== question) return;   // the form changed while we waited
   $("result").hidden = !!answer.error; $("before").hidden = !answer.error;
   if (answer.error) return showError(answer.error);
@@ -464,7 +500,8 @@ let render = () => {};   // draws the last answer again when the language change
 function show(answer, fileName, asked) {
   const known = "count" in answer, summary = Object.entries(answer.summary || {});
   $("number").className = known ? "" : "refused";
-  $("number").replaceChildren(...known ? [make("strong", digits(answer.count)), " " + t("patients")] : [t(answer.refused)]);
+  $("number").replaceChildren(...known ? countInWords(answer) : [t(answer.refused)]);
+  $("warning").hidden = !answer.warning; $("warning").textContent = t(answer.warning || "");
   $("answerMarks").replaceChildren(...known ? marks(answer.count) : []);
   $("asked").replaceChildren(...listRows(asked()));
   $("groups").replaceChildren(...summary.map(([title, groups]) => {
@@ -475,11 +512,11 @@ function show(answer, fileName, asked) {
   $("export").disabled = !known;
   $("exportHint").textContent = known
     ? t("Saves this answer as {}. Groups under 10 are joined with the next one or left out.", `\u2066${fileName}\u2069`)
-    : t("Nothing to export, because the group is too small to show.");
+    : t("Nothing to export, because no number is shown.");
   $("export").onclick = () => {
     const rows = [["Question", answer.question], ["Patients", answer.count],
       ...summary.flatMap(([title, groups]) => groups.map(([name, n]) => [`${title}: ${name}`, n])),
-      ["Date", new Date().toLocaleDateString("en-CA")], ["Note", "Groups under 10 are joined or left out"]];
+      ...answer.warning ? [["Warning", answer.warning]] : [], ["Date", new Date().toLocaleDateString("en-CA")], ["Note", "Groups under 10 are joined or left out"]];
     const text = rows.map(row => row.map(cell => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\r\n");
     const link = make("a", "", { href: URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" })), download: fileName });
     link.click(); URL.revokeObjectURL(link.href);
@@ -497,7 +534,7 @@ const steps = [
   ["", "Welcome", "This page answers one kind of question: how many patients match? It never shows who they are. Press Next for a short tour."],
   ["[data-kind=diagnosis]", "Pick a disease", "Type medical or everyday words, such as sugar disease, then pick from the matches. Add a second disease to count only patients who have both."],
   ["[data-kind=drug]", "Pick a drug", "Generic and brand names both work: glucophage finds metformin. Leave any box blank if you do not need it."],
-  ["[data-kind=lab]", "Pick a lab test", "After you pick a test you can set a limit, such as above 5.7. With no limit, any result counts. If you also picked a drug, you can keep only tests done after its first dose."],
+  ["[data-kind=lab]", "Pick a lab test", "After you pick a test you can set a limit, such as above 5.7. With no limit, any result counts. If you also picked a drug, only tests done after its first dose count, unless you untick the box."],
   ["#who", "Choose age and sex", "From 18 with the second box blank means 18 or over. The same number in both boxes means exactly that age. The line below the boxes says when the age is taken."],
   [".main#search", "Search", "The answer appears on this side, split by sex and age. Under 10 patients, you see a message instead of a number, because a small group could point to one person."],
   ["", "Save your answer", "Export saves the question, the numbers and the date as a small file. It never holds patient records. Now try it with a real question."],
@@ -522,12 +559,13 @@ $("closeGuide").onclick = () => { guide(false); $("openGuide").focus(); };
 $("back").onclick = () => { step--; guide(); if (!step) $("next").focus(); };
 $("next").onclick = () => { if (step === steps.length - 1) return tryExample(); step++; guide(); };
 $("tryIt").onclick = tryExample;
+$("tryLive").onclick = () => { history.pushState(null, "", "#find"); view(); tryExample(); };
 async function tryExample() {   // fills in the hackathon's question and searches
   if ($("search").disabled) return;
   $("clear").click();
   $("search").disabled = $("next").disabled = $("tryIt").disabled = true;
   const { items, error } = await example();
-  if (items) for (const kind in chosen) chosen[kind].push(items[kind]);
+  if (items) for (const kind in chosen) chosen[kind] = [items[kind]];
   $("search").disabled = $("next").disabled = $("tryIt").disabled = false;
   draw();
   if (error) return showError(error);
@@ -547,16 +585,13 @@ async function example() {   // { items } or { error }
 // The home screen shows the same question, answered from the data on this computer. With no answer to show, the box stays away.
 let live = () => {};
 example().then(async ({ items }) => {
-  if (!items) return $("live").hidden = true;
+  if (!items) return $("live").hidden = $("tryIt").hidden = true;
   const { diagnosis, drug, lab } = items;
   const answer = await ask("/count", [["diagnosis", diagnosis.code], ["drug", drug.code], ["lab", lab.code + " above 5.7"],
     ["lab_after_drug", "yes"], ["min_age", "18"]]);
   if (!answer.count) return $("live").hidden = true;
   live = () => {
-    const rows = [["Disease", plain(diagnosis.name)], ["Drug", drug.name], ["Lab test", `${lab.name} ${t("above")} 5.7${lab.unit}`],
-      ["Test day", t("after the first dose of {}", drug.name)], ["Age", t("18 or over")]];
-    $("live").querySelector("dl").replaceChildren(...listRows(rows));
-    $("liveAnswer").replaceChildren(make("strong", digits(answer.count)), " " + t("patients"));
+    $("liveAnswer").replaceChildren(...countInWords(answer));
     $("liveMarks").replaceChildren(...marks(answer.count));
     $("live").style.visibility = "";
   };
@@ -613,7 +648,7 @@ function view() {
   const searching = location.hash === "#find";
   $("home").hidden = searching; $("tool").hidden = !searching; scrollTo(0, 0);
 }
-window.onhashchange = view;
+window.onhashchange = () => { view(); document.querySelector("main:not([hidden]) h1").focus(); };
 view(); draw();
 ask("/languages", []).then(found => {
   if (found.error) return showError(found.error);

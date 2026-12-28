@@ -5,6 +5,13 @@ code,from_unit,low,high,factor,offset,decimals,to_unit,why
 *,K/uL,,,1,0,,10*3/uL,K/uL is another spelling of 10*3/uL
 *,ng/dl,,,1,0,,ng/dL,ng/dl is another spelling of ng/dL
 *,percent,,,1,0,,%,percent is another spelling of %
+4548-4,% of total Hgb,,,1,0,,%,% of total Hgb is another spelling of %
+*,mg/dl,,,1,0,,mg/dL,mg/dl is another spelling of mg/dL
+*,MG/DL,,,1,0,,mg/dL,MG/DL is another spelling of mg/dL
+*,g/dl,,,1,0,,g/dL,g/dl is another spelling of g/dL
+*,mmol/l,,,1,0,,mmol/L,mmol/l is another spelling of mmol/L
+*,MMOL/L,,,1,0,,mmol/L,MMOL/L is another spelling of mmol/L
+*,MMOL/MOL,,,1,0,,mmol/mol,MMOL/MOL is another spelling of mmol/mol
 *,%{Hb},,,1,0,,%,%{Hb} is another spelling of %
 2885-2,g/dL,30,150,0.1,0,2,g/dL,Total protein of 30 to 150 can only be g/L so the label is wrong. Divide by 10
 2885-2,g/L,30,150,0.1,0,2,g/dL,g/L to g/dL. Divide by 10

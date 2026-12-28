@@ -32,7 +32,17 @@ FILES = {
 }
 EVENTS = {"conditions": "START", "medications": "START", "observations": "DATE"}
 LONGEST_TEXT = 200  # longer text values are pictures or free notes, which can hide identities
-DATE_INSIDE = r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{4}"  # a real date typed into text would escape the date shift
+# A real date typed into text would escape the date shift: 2014-03-01, 2014/3/1, 1/3/2014, 1/3/14, 1 March 2014, Mar 1,
+# or any year from 1900 but 2000, because "2000 MG" is a dose.
+MONTH = "(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)"
+DATE_INSIDE = "(?i)" + "|".join([
+    r"\d{4}[/.-]\d{1,2}[/.-]\d{1,2}",  # 2014-03-01
+    r"\d{1,2}[/.-]\d{1,2}[/.-]\d{4}",  # 1/3/2014
+    r"\b\d{1,2}(/\d{1,2}/|-\d{1,2}-|[.]\d{1,2}[.])\d{2}\b",  # 1/3/14
+    rf"\d(st|nd|rd|th)?[ -]*{MONTH}\b",  # 1 March
+    rf"\b{MONTH}[. -]*\d",  # Mar 1
+    r"\b(19\d\d|200[1-9]|20[1-4]\d)",  # a year, but not 2000: that is a dose
+])
 ENOUGH_PEOPLE = query.SMALLEST  # typed text shared by fewer patients than this is removed
 
 
@@ -53,22 +63,21 @@ def join_split_records(db, width):
     Only broken lines that follow each other are tried, so one stray quote can never swallow good lines.
     Returns how many records were put back together.
     """
-    joined = 0
-    parts = []  # the lines of a record whose quote is still open
+    csv.field_size_limit(2**31 - 1)  # some values are whole pictures
+    joined, start, texts = 0, 0, []  # texts: the lines of a record whose quote is still open
     for line, text in db.execute("SELECT line, text FROM split WHERE v IS NULL OR len(v) <> ? ORDER BY line", [width]).fetchall():
-        odd_quotes = text.count('"') % 2 == 1  # a quote opens or closes on this line
-        if parts and line != parts[-1][0] + 1:
-            parts = []
-        if not parts and not odd_quotes:
-            continue  # broken in some other way
-        parts.append((line, text))
-        if len(parts) > 1 and odd_quotes:  # the quote closes here
-            values = next(csv.reader(["\n".join(t for _, t in parts)]))
+        odd = text.count('"') % 2 == 1  # a quote opens or closes on this line
+        if not texts or line != start + len(texts):
+            start, texts = line, [text] if odd else []
+            continue
+        texts.append(text)
+        if odd:  # the quote closes here
+            values = next(csv.reader(["\n".join(texts)]))
             if len(values) == width:
-                db.execute("UPDATE split SET v = ? WHERE line = ?", [values, parts[0][0]])
-                db.execute("DELETE FROM split WHERE line BETWEEN ? AND ?", [parts[1][0], line])
+                db.execute("UPDATE split SET v = ? WHERE line = ?", [values, start])
+                db.execute("DELETE FROM split WHERE line > ? AND line <= ?", [start, line])
                 joined += 1
-            parts = []
+            texts = []
     return joined
 
 
@@ -77,6 +86,8 @@ def load(db, folder):
 
     DuckDB's own CSV reader is not used: in our tests one unclosed quote made it silently skip half a file.
     """
+    db.execute("CREATE TABLE rejects (file VARCHAR, line BIGINT, reason VARCHAR)")
+    db.execute("CREATE TABLE lines_read (file VARCHAR, n BIGINT, joined BIGINT)")
     for name, needed in FILES.items():
         path = Path(folder) / f"{name}.csv"
         if not path.is_file():
@@ -125,7 +136,7 @@ def make_helpers(db, key):
         raise DataError("The secret key file is damaged. Restore it, or delete it to make new IDs.")
     db.execute("CREATE MACRO filled(x) AS nullif(trim(x), '')")
     # Use the calendar date exactly as written. Reading it as a moment in time could move it a day.
-    db.execute("""CREATE MACRO as_day(x) AS CASE WHEN regexp_matches(trim(x), '^\\d{4}-\\d{2}-\\d{2}([T ].*)?$')
+    db.execute("""CREATE MACRO as_day(x) AS CASE WHEN regexp_matches(trim(x), '^\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}[0-9:.Z+-]*)?$')
                   THEN try_cast(left(trim(x), 10) AS DATE) END""")
     # Whole birthdays passed.
     db.execute("""CREATE MACRO age_on(born, d) AS year(d) - year(born)
@@ -147,6 +158,7 @@ def quote(text):
     return "'" + text.replace("'", "''") + "'"
 
 
+
 def count(db, table, where="true"):
     return db.execute(f"SELECT count(*) FROM {table} WHERE {where}").fetchone()[0]
 
@@ -158,9 +170,9 @@ def split_rejects(db, name, reason_sql, source):
     db.execute(f"CREATE VIEW good_{name} AS SELECT * FROM checked_{name} WHERE reason IS NULL")
 
 
-def repeat_number(db, name, columns=None):
-    """1 for the first copy of a row, 2 and up for repeats. Compares every column unless told which."""
-    columns = columns or [r[0] for r in db.execute(f"DESCRIBE raw_{name}").fetchall() if r[0] != "line"]
+def repeat_number(db, name):
+    """1 for the first copy of a row, 2 and up for repeats. Compares every column."""
+    columns = [r[0] for r in db.execute(f"DESCRIBE raw_{name}").fetchall() if r[0] != "line"]
     return "row_number() OVER (PARTITION BY " + ", ".join(f'"{c}"' for c in columns) + " ORDER BY line)"
 
 
@@ -175,10 +187,12 @@ def check_patients(db):
             WHEN born > current_date THEN 'Birth date is in the future'
         END""", f"""(
             SELECT *, count(*) FILTER (WHERE copy = 1) OVER (PARTITION BY id) AS versions
-            FROM (SELECT line, filled("Id") AS id, as_day("BIRTHDATE") AS born, as_day("DEATHDATE") AS died, filled("DEATHDATE") AS died_written,
-                         CASE WHEN upper(filled("GENDER")) IN ('F', 'FEMALE') THEN 'F' WHEN upper(filled("GENDER")) IN ('M', 'MALE') THEN 'M' ELSE 'unknown' END AS sex,
-                         {repeat_number(db, "patients", FILES["patients"])} AS copy
-                  FROM raw_patients))""")
+            FROM (SELECT *, row_number() OVER (PARTITION BY id, born, died, sex ORDER BY line) AS copy
+                  FROM (SELECT line, filled("Id") AS id, as_day("BIRTHDATE") AS born,
+                               CASE WHEN as_day("DEATHDATE") BETWEEN as_day("BIRTHDATE") AND current_date THEN as_day("DEATHDATE") END AS died,
+                               filled("DEATHDATE") AS died_written, CASE upper(filled("GENDER"))
+                               WHEN 'F' THEN 'F' WHEN 'FEMALE' THEN 'F' WHEN 'M' THEN 'M' WHEN 'MALE' THEN 'M' ELSE 'unknown' END AS sex
+                        FROM raw_patients)))""")
     db.execute("""CREATE TABLE people AS
         SELECT id, born, died, sex, made_up_id('PT-', id) AS pid, shift_days(id) AS shift FROM good_patients""")
     if count(db, "people") != db.execute("SELECT count(DISTINCT pid) FROM people").fetchone()[0]:
@@ -199,9 +213,12 @@ def check_events(db, name):
     # A name or passport number could be typed into the code too. Keep what looks like a code (44054006, 4548-4, E11.9)
     # or what enough known patients share (QALY).
     looks_like_code = "[0-9]{1,18}|[0-9]{1,7}-[0-9]|[A-Za-z][0-9][0-9A-Za-z]([.][0-9A-Za-z]{1,4})?"
-    safe_code = f"""CASE WHEN regexp_full_match(filled("CODE"), '{looks_like_code}') OR filled("CODE") IN (
-        SELECT filled("CODE") FROM raw_{name} JOIN people ON id = filled("PATIENT") GROUP BY ALL HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE})
-        THEN filled("CODE") END"""
+    common = f"""SELECT filled("CODE") FROM raw_{name} JOIN people ON id = filled("PATIENT")
+                 GROUP BY ALL HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}"""
+    safe_code = f"""CASE
+        WHEN regexp_full_match(filled("CODE"), '{looks_like_code}') THEN filled("CODE")
+        WHEN filled("CODE") IN ({common}) AND NOT regexp_matches("CODE", '{DATE_INSIDE}') THEN filled("CODE")
+    END"""
     split_rejects(db, name, f"""CASE
             WHEN copy > 1 THEN 'Repeated row: exact copy of an earlier row'
             WHEN patient IS NULL THEN 'Patient ID is blank'
@@ -239,8 +256,9 @@ def clean_drug_names(db):
         rules = [(re.compile(rf"\b{re.escape(r['word'])}\b"), r["generic"]) for r in csv.DictReader(f)]
     brands = {}  # one brand can hold two drugs: janumet is metformin and sitagliptin
     for (kind, generic), others in find.read_words("dictionary.csv").items():
-        for brand in others if kind == "drug" else []:
-            brands.setdefault(brand, set()).add(generic)
+        if kind == "drug":
+            for brand in others:
+                brands.setdefault(brand, set()).add(generic)
     brand = re.compile(r"\b(" + "|".join(re.escape(b) for b in sorted(brands, key=len, reverse=True)) + r")\b")
     db.execute("CREATE TABLE drug_names (written VARCHAR, drug VARCHAR, known BOOLEAN)")
     real_drugs = {generic for _, generic in rules}.union(*brands.values())
@@ -322,7 +340,8 @@ def write_clean(db, out_file):
                 FROM (SELECT code, "DESCRIPTION" AS text, count(DISTINCT pid) AS people FROM {table} GROUP BY ALL) GROUP BY code)"""
 
     db.execute(f"""CREATE TABLE common_units AS
-        SELECT unit FROM good_observations GROUP BY unit HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}""")
+        SELECT unit FROM good_observations WHERE NOT regexp_matches(unit, '{DATE_INSIDE}')
+        GROUP BY unit HAVING count(DISTINCT pid) >= {ENOUGH_PEOPLE}""")
     # Age is worked out from the real dates before shifting, because shifting can move a birthday.
     shared = "pid, made_up_id('VS-', filled(\"ENCOUNTER\")) AS visit"
     stop = """CASE WHEN as_day("STOP") >= d THEN as_day("STOP") + shift END AS stop_date"""
@@ -377,15 +396,18 @@ def count_rules(db):
             count(db, f"good_{file}", 'filled("STOP") IS NOT NULL AND (as_day("STOP") IS NULL OR as_day("STOP") < d)'))
         add(file, "KEPT, REPORTED: stop date is blank, which means still ongoing", count(db, f"good_{file}", 'filled("STOP") IS NULL'))
     add("patients", "KEPT, REPORTED: death date is blank, which means alive", count(db, "good_patients", "died_written IS NULL"))
-    add("patients", "KEPT, REPORTED: death date is unreadable, so it is not used", count(db, "good_patients", "died_written IS NOT NULL AND died IS NULL"))
+    add("patients", "KEPT, REPORTED: death date is unreadable, before birth or in the future, so it is not used",
+        count(db, "good_patients", "died_written IS NOT NULL AND died IS NULL"))
     add("patients", "KEPT, REPORTED: sex is blank or not F or M, so it is 'unknown'", count(db, "good_patients", "sex = 'unknown'"))
     add("medications", "KEPT, REPORTED: code is blank, but the drug name is there", count(db, "good_medications", "code IS NULL"))
-    add("observations", "KEPT, REPORTED: type is blank, so a value that is a number is read as a number", count(db, "good_observations", 'filled("TYPE") IS NULL'))
+    add("observations", "KEPT, REPORTED: type is blank, so a value that is a number is read as a number",
+        count(db, "good_observations", 'filled("TYPE") IS NULL'))
     add("observations", "KEPT, REPORTED: unit is blank", count(db, "good_observations", "unit IS NULL"))
     add("observations", f"FIXED: unknown unit shared by fewer than {ENOUGH_PEOPLE} patients was blanked",
         count(db, "clean.observations", "unit IS NULL") - count(db, "good_observations", "unit IS NULL"))
     for file in ("conditions", "observations"):
-        add(file, f"FIXED: name shared by fewer than {ENOUGH_PEOPLE} patients, or holding a date, replaced by 'not named'", count(db, f"clean.{file}", "name = 'not named'"))
+        add(file, f"FIXED: name shared by fewer than {ENOUGH_PEOPLE} patients, or holding a date, replaced by 'not named'",
+            count(db, f"clean.{file}", "name = 'not named'"))
     for file in EVENTS:
         add(file, "KEPT, REPORTED: visit ID is blank", count(db, f"good_{file}", 'filled("ENCOUNTER") IS NULL'))
         add(file, "KEPT, REPORTED: dated after the patient died", count(db, f"good_{file}", "d > died"))
@@ -428,14 +450,15 @@ def check_totals(db):
 
 def find_warnings(db, totals):
     """A folder can be read without errors and still be useless, for example when every HbA1c has an unknown unit. Say so loudly."""
-    found = [f"{removed:,} of {lines:,} rows in {name} were removed" for name, lines, _, removed in totals if removed * 10 > lines]
+    found = [f"{name}.csv has no rows" for name, lines, _, _ in totals if not lines]
+    found += [f"{removed:,} of {lines:,} rows in {name} were removed" for name, lines, _, removed in totals if removed * 10 > lines]
     found += [f"codes in {name} end in .0, so a spreadsheet may have changed them" for name in ("conditions", "medications")
               if count(db, f"raw_{name}", """regexp_full_match(trim("CODE"), '[0-9]+[.]0')""")]
-    useless_tests = [f"most rows of the lab test {name} were removed" for name, in db.execute("""
-        SELECT l.name FROM labs l JOIN raw_observations o ON filled(o."CODE") = l.code
+    useless_tests = [f"{removed:,} of {lines:,} rows of the lab test {name} were removed" for name, removed, lines in db.execute("""
+        SELECT l.name, count(r.line), count(*) FROM labs l JOIN raw_observations o ON filled(o."CODE") = l.code
         LEFT JOIN rejects r ON r.file = 'observations' AND r.line = o.line
-        GROUP BY l.name HAVING 2 * count(r.line) > count(*) ORDER BY l.name""").fetchall()]
-    found += useless_tests[:3] + ["most rows of other lab tests were removed too"] * (len(useless_tests) > 3)
+        GROUP BY l.name HAVING 10 * count(r.line) > count(*) ORDER BY l.name""").fetchall()]
+    found += useless_tests[:3] + ["many rows of other lab tests were removed too"] * (len(useless_tests) > 3)
     if 2 * count(db, "good_patients", "sex = 'unknown'") > count(db, "good_patients"):
         found.append("most patients have no readable sex")
     return found
@@ -452,7 +475,11 @@ def write_reports(db, out, totals, rules):
             "For the data staff only: unlike the query tool, this report can show numbers under 10.", "",
             "| File | Rows read | Kept | Removed |", "|---|---:|---:|---:|"]
     text += [f"| {n} | {a:,} | {b:,} | {c:,} |" for n, a, b, c in totals]
-    text += [line for warning in find_warnings(db, totals) for line in ("", f"**CHECK THIS: {warning}.** The reasons are in the table below.")]
+    warnings = find_warnings(db, totals)
+    db.execute("CREATE TABLE clean.warnings (warning VARCHAR)")  # query.py says so beside every answer
+    for warning in warnings:
+        db.execute("INSERT INTO clean.warnings VALUES (?)", [warning])
+        text += ["", f"**CHECK THIS: {warning}.** The reasons are in the table below."]
     text += ["", "| File | Rule | Rows affected |", "|---|---|---:|"]
     text += [f"| {f} | {r} | {n:,} |" for f, r, n in rules]
     db.execute("USE clean")  # query.codes lists only what 10 or more patients have
@@ -471,7 +498,8 @@ def read_key(path):
     path = Path(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        with open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="ascii") as f:  # Mac and Linux: only this user. Windows: the folder decides
+        # Mac and Linux: only this user can read it. Windows: the folder decides.
+        with open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="ascii") as f:
             f.write(secrets.token_hex(32))
     return path.read_text(encoding="ascii").strip()
 
@@ -489,8 +517,6 @@ def run(data, out=HERE / "out", key_file=HERE / "private" / "secret.key"):
         building = Path(building)
         db = duckdb.connect(config={"temp_directory": scratch})
         try:
-            db.execute("CREATE TABLE rejects (file VARCHAR, line BIGINT, reason VARCHAR)")
-            db.execute("CREATE TABLE lines_read (file VARCHAR, n BIGINT, joined BIGINT)")
             make_helpers(db, read_key(key_file))
             load(db, data)
             check_patients(db)
@@ -506,12 +532,13 @@ def run(data, out=HERE / "out", key_file=HERE / "private" / "secret.key"):
             db.execute("DETACH clean")
         finally:
             db.close()
-        # A failed run never replaces good files. The database goes first because an open one cannot be replaced.
+        # Nothing is replaced until everything worked. The database goes first because an open one cannot be replaced.
         try:
             for name in (final.name, "report.md", "rejected_rows.csv"):
                 os.replace(building / name, out / name)
         except PermissionError:
-            raise DataError(f"{name} in {out} is open in another program. Close it (for example app.py) and run again") from None
+            raise DataError(f"{name} in {out} is open in another program. Close it (for example app.py) and run again, "
+                            "or the files there may come from different runs") from None
     return final
 
 

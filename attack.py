@@ -22,13 +22,12 @@ IDENTIFIERS = ["Id", "SSN", "DRIVERS", "PASSPORT", "FIRST", "LAST", "MAIDEN", "B
 def real_identifiers(folder):
     with open(Path(folder) / "patients.csv", encoding="utf-8-sig", newline="") as f:
         people = list(csv.DictReader(f))
-    secrets = {row[c].strip().lower() for row in people for c in IDENTIFIERS if row.get(c, "").strip()}
-    for name in pipeline.EVENTS:
-        with duckdb.connect() as db:
-            path = pipeline.quote(str(Path(folder) / f"{name}.csv"))
+    secrets = {row[c].strip().lower() for row in people for c in IDENTIFIERS if (row.get(c) or "").strip()}
+    with duckdb.connect() as db:
+        pipeline.load(db, folder)
+        for name in pipeline.EVENTS:
             secrets |= {r[0].lower() for r in db.execute(
-                f"SELECT DISTINCT \"ENCOUNTER\" FROM read_csv({path}, header=true, all_varchar=true) "
-                "WHERE \"ENCOUNTER\" IS NOT NULL").fetchall()}
+                f'SELECT DISTINCT trim("ENCOUNTER") FROM raw_{name} WHERE trim("ENCOUNTER") <> \'\'').fetchall()}
     return people, secrets
 
 
@@ -93,6 +92,8 @@ def one_step_apart(db):
         "The later-day box, off and then on": [({**item, "lab_after_drug": False}, {**item, "lab_after_drug": True})
             for item in [{**drug, "lab": ["4548-4 above 5.7"]} for drug in drugs]
             + [{"drug": ["metformin"], "lab": [option["code"]]} for option in query.codes(db, "lab")]],
+        "An age range, off and then on": [(item, {**item, "min_age": low, "max_age": high})
+                                          for item in diseases + drugs for low, high in ((0, 39), (18, None), (18, 64), (65, None))],
         "The lowest age, one year up": [({**start, "min_age": age}, {**start, "min_age": age + 1}) for age in range(18, 89)],
         "One more disease": [(start, {**start, "diagnosis": start["diagnosis"] + disease["diagnosis"]}) for disease in diseases],
         "Any disease or drug, one whole age group up": [({**item, "min_age": a}, {**item, "min_age": b})

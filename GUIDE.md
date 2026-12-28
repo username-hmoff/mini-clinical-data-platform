@@ -41,14 +41,14 @@ The page opens in English. The language button at the top has a search box and 1
 
 ## 4. Fill in the boxes
 
-Use only the boxes you need. At least one disease, drug, lab test or sex is required.
+Use only the boxes you need. At least one disease, drug or lab test is required.
 
 | Box | How it works | Example |
 |---|---|---|
 | Disease | Type medical or everyday words, then pick a match | `sugar disease` finds Diabetes |
 | Drug | Generic or brand names, then pick a match | `glucophage` finds metformin |
 | Lab test | Pick a match, then set a limit if you want one | Hemoglobin A1c, above, 5.7 |
-| Later-day box | Appears when you pick a drug and a test. Keeps only tests after the day of the first dose | |
+| Later-day box | Appears, already ticked, when you pick a drug and a test. Keeps only tests after the day of the first dose | |
 | Age | See below | |
 | Sex | Any, Female or Male | |
 
@@ -56,7 +56,7 @@ A brand name finds its ingredient, and the count includes everyone who took that
 not only people on Janumet.
 
 Two items in one box: type a comma between them (`diabetes, hypertension`) and pick a match for each. Patients must match **all** of them.
-With two drugs, "first dose" means the first drug you picked.
+With two drugs, "first dose" means the day the patient had started both. The order you pick them in changes nothing.
 
 | Age from | Age to | Means |
 |---|---|---|
@@ -75,7 +75,8 @@ Press **Search**. You get the number, drawn as tally marks, what was counted, an
 
 - **"Fewer than 10 patients match, or none do"** is not an error. A small group could point to one person, so the number stays hidden.
 - **One sex is refused** when any group in the split by sex has under 10 people, because subtracting from the total would give their number away. An answer for one sex has no age split for the same reason.
-- **A lab test without the later-day box can be refused** when earlier tests would add under 10 people. Tick the box to get an answer.
+- **The later-day box starts ticked.** Without it the page often refuses, because earlier tests add under 10 people and subtracting would show them. When it does answer, the age split is left out.
+- **"Try other ages"** means a few people fall just outside your age range. Subtracting two answers would show them, so choose a wider range or no age.
 - **Age groups change** when one has under 10 people. It is joined with its neighbour, or the split is left out.
 - **"If none fits, it is not in this data"**: the page always shows its closest three, even for something it does not have. Pick only a real match.
 
@@ -94,8 +95,6 @@ python query.py --lab "8480-6 at least 120 below 140"      (a range: two limits 
 python query.py --list lab                                 (what you can ask about)
 python find.py lab "three month sugar"                     (find a code from everyday words)
 ```
-
-`--age-at drug`, `lab` or `diagnosis` chooses when age is taken.
 
 ## Using it at another hospital
 

@@ -4,6 +4,7 @@
 """
 import argparse
 import csv
+import itertools
 import json
 import random
 import re
@@ -187,8 +188,7 @@ class Tests(unittest.TestCase):
             for bad in ({}, {"min_age": 18}, {"sex": "X"}, {"lab": ["4548-4 above nan"]}, {"lab": ["4548-4 above lots"]},
                         {"lab": ["4548-4 over 5"]}, {"lab": ["above 5"]}, {"drug": [""]}, {"drug": ["lipitor"]},
                         {"drug": ["metformin"], "max_age": 95}, {"drug": ["metformin"], "lab_after_drug": True},
-                        {"drug": ["metformin"], "min_age": 60, "max_age": 40}, {"drug": ["metformin"], "min_age": 5, "age_at": "lab"},
-                        {"sex": "F", "age_at": "drug"}, {"drug": ["metformin"], "age_at": "1 FROM range(1000) p(sex) --"},
+                        {"drug": ["metformin"], "min_age": 60, "max_age": 40},
                         {"drug": ["metformin"], "sex": "F' --"}, {"drug": ["metformin"], "min_age": "18 OR 1=1"}):
                 with self.assertRaises(query.BadQuestion):
                     query.count_patients(db, **bad)
@@ -347,13 +347,14 @@ class Tests(unittest.TestCase):
             return base | {"PATIENT": people[n], "DATE": "2015-06-01", "TYPE": "numeric", **values}
         tables["observations"] += [lab(n, CODE="777-7", VALUE="55", UNITS="u", TYPE="") for n in range(12)]
         tables["observations"] += [lab(n, CODE="888-8", VALUE="5", UNITS="mmol/L" if n % 2 else "mg/dL") for n in range(24)]
-        tables["observations"] += [lab(n, CODE="999-9", VALUE="2020-03-17", UNITS="", TYPE="text") for n in range(24)]
+        dates = ("2020-03-17", "17/03/20", "17 March 2020", "Mar 17", "20200317", "seen in 2020")
+        tables["observations"] += [lab(n, CODE="999-9", VALUE=day, UNITS="", TYPE="text") for n in range(24) for day in dates]
         pill = tables["medications"][0]
         tables["medications"] += [pill | {"PATIENT": people[n], "START": "2016-01-01", "CODE": "1", "DESCRIPTION": "Janumet 50/1000 Oral Tablet"} for n in range(12)]
         with Folder(tables) as db:
             self.assertEqual(db.execute("SELECT count(value) FROM observations WHERE code = '777-7'").fetchone()[0], 12)
             self.assertEqual(db.execute("SELECT DISTINCT unit FROM observations WHERE code = '888-8'").fetchall(), [("mmol/L",)])
-            self.assertEqual(db.execute("SELECT count(*), count(text_value) FROM observations WHERE code = '999-9'").fetchone(), (24, 0))
+            self.assertEqual(db.execute("SELECT count(*), count(text_value) FROM observations WHERE code = '999-9'").fetchone(), (144, 0))
             self.assertEqual(db.execute("SELECT DISTINCT drug FROM medications WHERE code = '1'").fetchall(), [("metformin + sitagliptin",)])
 
     def test_both_programs_agree_on_odd_values(self):
@@ -375,6 +376,50 @@ class Tests(unittest.TestCase):
             self.assertTrue(0 < added < 10)   # this folder has the weakness
             self.assertEqual(query.count_patients(db, **question)["refused"], query.EARLIER_TESTS)
             self.assertIn("count", query.count_patients(db, **question, lab_after_drug=True))
+            # Any drug with any test: whatever both replies show must not differ by a small number, or one of them is refused.
+            # The folder is small, so the limit is 3 here instead of 10.
+            compared = 0
+            self.enterContext(mock.patch.object(query, "SMALLEST", 3))
+            for drug, lab in itertools.product(query.codes(db, "drug")[::3], query.codes(db, "lab")[::3]):
+                pair = {"drug": [drug["code"]], "lab": [lab["code"]]}
+                every, later = query.count_patients(db, **pair), query.count_patients(db, **pair, lab_after_drug=True)
+                if "count" in every:
+                    self.assertNotIn("Age", every["summary"])
+                    if "count" in later:
+                        compared += 1
+                        self.assertGreaterEqual(abs(every["count"] - later["count"]), 3)
+                        shown = dict(later["summary"].get("Sex", []))
+                        self.assertTrue(all(abs(n - shown[sex]) >= 3 for sex, n in every["summary"].get("Sex", []) if sex in shown))
+            self.assertGreater(compared, 20)
+
+    def test_people_outside_an_age_range_cannot_be_subtracted(self):
+        """Every number shown for an age range, for everyone and for each sex, against the same question with more ages."""
+        self.enterContext(mock.patch.object(query, "SMALLEST", 3))   # the folder is small, so the limit is 3 here instead of 10
+        compared = refused = 0
+        with Folder(self.first) as db:
+            def shown(item, low, high):
+                ask = lambda sex: query.count_patients(db, **item, min_age=low, max_age=None if high == 90 else high, sex=sex)
+                every = ask(None)
+                numbers = {"all": every.get("count"), **dict(every.get("summary", {}).get("Sex", []))}
+                each = {"Female": ask("F"), "Male": ask("M")}
+                return numbers | {name: answer["count"] for name, answer in each.items() if "count" in answer}
+            for kind, step in (("diagnosis", 8), ("drug", 8), ("lab", 20)):
+                for option in query.codes(db, kind)[::step]:
+                    item = {kind: [option["code"]]}
+                    for low, high in ((18, 90), (0, 39), (18, 64), (40, 90)):
+                        inside = shown(item, low, high)
+                        refused += inside["all"] is None
+                        for wider in {(0, high), (low, 90), (0, 90)} - {(low, high)}:
+                            outside = shown(item, *wider)
+                            for group in inside.keys() & outside.keys():
+                                if inside[group] and outside[group]:
+                                    compared += 1
+                                    self.assertNotIn(outside[group] - inside[group], (1, 2), (item, low, high, wider, group))
+                            pairs = [{"Female", "all"} <= n.keys() and None not in n.values() and n["all"] - n["Female"] for n in (inside, outside)]
+                            if False not in pairs:
+                                self.assertNotIn(pairs[1] - pairs[0], (1, 2), (item, low, high, wider, "all minus the women"))
+        self.assertGreater(compared, 50)
+        self.assertGreater(refused, 5)
 
     def test_other_spellings_work_and_a_useless_folder_warns(self):
         tables = copy(self.first)
@@ -382,6 +427,8 @@ class Tests(unittest.TestCase):
             p["GENDER"] = {"F": "Female", "M": "male"}[p["GENDER"]]
         for n, r in enumerate(r for r in tables["observations"] if r["CODE"] == "4548-4"):
             r["UNITS"] = ("percent", "%{Hb}")[n % 2]
+        tables["patients"] += [{**p, "BIRTHDATE": p["BIRTHDATE"] + " "} for p in tables["patients"][:5]]   # the same people again, one space apart
+        tables["conditions"] = [{**r, "CODE": f" {r['CODE']} "} for r in tables["conditions"]]
         folder, wrong = Folder(tables), copy(self.first)
         for r in wrong["observations"]:
             r["UNITS"] = "apples" if r["CODE"] == "4548-4" else r["UNITS"]
@@ -395,7 +442,7 @@ class Tests(unittest.TestCase):
         folder = Folder(wrong)
         with folder:
             report = (folder.path / "out" / "report.md").read_text(encoding="utf-8")
-            self.assertIn("most rows of the lab test Hemoglobin A1c were removed", report)
+            self.assertIn("rows of the lab test Hemoglobin A1c were removed", report)
             self.assertIn("codes in conditions end in .0", report)
 
     def test_a_folder_name_with_brackets_reads_that_folder(self):
@@ -515,11 +562,30 @@ class Tests(unittest.TestCase):
         self.assertNotIn("swimmer's ear", find.other_words("diagnosis", "Otitis media"))
         self.assertIn("bellyache", find.other_words("diagnosis", "Abdominal pain (finding)"))  # not in phrases.csv
 
+    def test_every_command_survives_a_messy_folder(self):
+        """One broken line must not stop the scripts that read the raw files, and every answer must carry the warning."""
+        messy = Folder(self.first)
+        with open(messy.path / "observations.csv", "a", encoding="utf-8") as f:
+            f.write("a,b,c\n" * (len(self.first["observations"]) // 8))
+        with open(messy.path / "patients.csv", "a", encoding="utf-8") as f:
+            f.write("only-an-id\n")
+        with messy as db:
+            self.assertTrue(all(break_it.sample(messy.path).values()))
+            self.assertGreater(len(attack.real_identifiers(messy.path)[1]), 100)
+            answer = query.count_patients(db, **QUESTION)
+            self.assertEqual(answer["warning"], query.CHECK_DATA)
+            self.assertEqual(answer["count"], check_answer.answer(messy.path))
+            self.assertEqual(check_answer.broken, {"observations", "patients"})
+        with Folder(self.first) as db:
+            self.assertNotIn("warning", query.count_patients(db, **query.RESEARCH_QUESTION))
+            with self.assertRaises(query.BadQuestion):  # women plus men would be the exact number of patients
+                query.count_patients(db, sex="F")
+
     def test_every_language_covers_the_whole_page(self):
         page = app.PAGE.read_text(encoding="utf-8")
         used = re.findall(r'data-t>([^<]+)<', page) + [json.loads(f'"{text}"') for text in re.findall(r'\bt\("((?:[^"\\]|\\.)*)"', page)]
         used += [text for step in re.findall(r'^  \["[^"]*", "(.*?)", "(.*?)"\],$', page, re.M) for text in step]
-        used += [query.REFUSED, query.ONE_SEX, query.EARLIER_TESTS]
+        used += [query.REFUSED, query.ONE_SEX, query.EARLIER_TESTS, query.AGE_RANGE, query.CHECK_DATA]
         self.assertGreater(len(used), 40)
         for name, language in json.loads(app.LANGUAGES.read_text(encoding="utf-8")).items():
             self.assertEqual([text for text in used if re.sub(r"\d+", "#", text) not in language["words"]], [], name)
@@ -546,17 +612,24 @@ class Tests(unittest.TestCase):
             start = lambda drug: {p: min((d, a) for q, a, name, d in taken if q == p and drug in name.split(" + "))
                                   for p in {q for q, _, name, _ in taken if drug in name.split(" + ")}}
             metformin, lisinopril = start("metformin"), start("lisinopril")
+            started_both = {p: max(metformin[p], lisinopril[p]) for p in metformin.keys() & lisinopril.keys()}
             first_ill = {p: min(a for q, a in ill if q == p) for p, _ in ill}
             both = {"drug": ["metformin", "lisinopril"], "lab": ["4548-4 above 5.7"], "lab_after_drug": True}
             later = lambda first: {p for p, _, v, d in tests if v and v > 5.7 and p in first and d > first[p][0]}
             for filters, expected in (
                     ({"lab": ["4548-4 above 5.7"], "min_age": 40, "max_age": 60}, {p for p, a, v, _ in tests if v and v > 5.7 and 40 <= a <= 60}),
-                    ({"drug": ["metformin"], "diagnosis": ["44054006"], "max_age": 45, "age_at": "diagnosis"},
-                     {p for p, a in first_ill.items() if a <= 45 and p in metformin}),
+                    ({"diagnosis": ["44054006"], "max_age": 45}, {p for p, a in first_ill.items() if a <= 45}),
                     ({"drug": ["metformin"], "min_age": 40}, {p for p, (_, a) in metformin.items() if a >= 40}),
-                    (both, later(metformin) & set(lisinopril)),
-                    ({**both, "drug": ["lisinopril", "metformin"]}, later(lisinopril) & set(metformin))):
+                    (both, later(started_both)), ({**both, "min_age": 40}, {p for p in later(started_both) if started_both[p][1] >= 40})):
                 self.assertEqual(exact(db, **filters), len(expected), filters)
+            # The order of the words never changes an answer, or two orders could be subtracted.
+            q = lambda **filters: query.count_patients(db, **filters)
+            for kind in ("drug", "lab", "diagnosis"):
+                for one, two in itertools.combinations([o["code"] for o in query.codes(db, kind)][:8], 2):
+                    for more in ({"min_age": 40}, {"lab_after_drug": True, "lab": ["4548-4"]} if kind == "drug" else {}):
+                        first, second = q(**{kind: [one, two]}, **more), q(**{kind: [two, one]}, **more)
+                        first.pop("question"), second.pop("question")
+                        self.assertEqual(first, second)
 
     def test_small_age_groups_join_their_neighbour(self):
         ages = lambda *groups: [("F", age) for age, n in groups for _ in range(n)]

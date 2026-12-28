@@ -36,8 +36,8 @@ rows it touched, and a list of every removed row with the reason.
 | `python query.py --drug lisinopril --lab "6298-4 above 5.0" --lab-after-drug` | Answers your own question: on lisinopril, later potassium above 5.0 |
 | `python query.py --list drug` | Shows what you can ask about (also `diagnosis`, `lab`) |
 | `python check_answer.py --data <folder>` | Counts the answer a second way, from the raw files with plain Python |
-| `python break_it.py --data <folder>` | Feeds in 13 bad inputs and shows each response |
-| `python attack.py --data <folder>` | Attacks our own output and shows which attacks still work (about 20 seconds) |
+| `python break_it.py --data <folder>` | Feeds in 13 bad inputs and shows each response (12 on a very small folder, and it says so) |
+| `python attack.py --data <folder>` | Attacks our own output and shows which attacks still work (about 40 seconds) |
 | `python test_pipeline.py --data <folder>` | Runs the automatic tests (about 4 minutes) |
 
 ### What the cleaning does, and why
@@ -68,8 +68,12 @@ number twice for one exact age. The answer comes with a split by sex and age, an
 
 The page runs only on your computer. It never shows patients, and it does not save what you type. Under 10, the number is not sent to the page
 at all and Export is off. In the summary, a group under 10 is joined with its neighbour or left out.
+An age range is refused if 1 to 9 matching people fall outside it, because subtracting would show them.
 
 `app.py` has three addresses besides the page: `/suggest` (matches for a word), `/count` (the same checks as `query.py`) and `/languages` (the translations).
+
+The research question looks for the codes the brief gives: 44054006 for diabetes and 4548-4 for HbA1c. A hospital that uses other codes
+(such as E11.9) must ask with its own.
 
 Counts under 10 are refused, so on a very small folder the research question may be refused too. That is correct.
 

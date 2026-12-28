@@ -7,6 +7,7 @@ Everything is made in a temporary folder and deleted afterwards. The supplied fi
 """
 import argparse
 import csv
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -22,19 +23,20 @@ HERE = Path(__file__).resolve().parent
 def sample(folder, seed="demo", with_question=60, others=40):
     """Real rows for a few patients, as {file: [row, ...]}. A different seed picks different patients."""
     db = duckdb.connect()
-    read = lambda name: f"read_csv({pipeline.quote(pipeline.exact_path(Path(folder) / f'{name}.csv'))}, header=true, all_varchar=true)"
-    db.execute(f"""CREATE TABLE chosen AS
-        WITH fits AS (SELECT DISTINCT "PATIENT" AS id FROM {read("medications")} WHERE "DESCRIPTION" ILIKE '%metformin%'
-                      INTERSECT SELECT "PATIENT" FROM {read("conditions")} WHERE "CODE" = '44054006')
-        (SELECT id FROM fits ORDER BY sha256(id || ?) LIMIT {with_question}) UNION ALL
-        (SELECT "Id" FROM {read("patients")} WHERE "Id" NOT IN (FROM fits) ORDER BY sha256("Id" || ?) LIMIT {others})""",
-               [seed, seed])
+    pipeline.load(db, folder)
+    db.execute("""CREATE TABLE chosen AS
+        WITH fits AS (SELECT DISTINCT "PATIENT" AS id FROM raw_medications WHERE "DESCRIPTION" ILIKE '%metformin%'
+                      INTERSECT SELECT "PATIENT" FROM raw_conditions WHERE "CODE" = '44054006')
+        (SELECT id FROM fits ORDER BY sha256(id || ?) LIMIT ?) UNION ALL
+        (SELECT "Id" FROM raw_patients WHERE "Id" NOT IN (FROM fits) ORDER BY sha256("Id" || ?) LIMIT ?)""",
+               [seed, with_question, seed, others])
     tables = {}
     for name in pipeline.FILES:
         who = "Id" if name == "patients" else "PATIENT"
-        found = db.execute(f'SELECT * FROM {read(name)} WHERE "{who}" IN (FROM chosen)')
-        columns = [c[0] for c in found.description]
-        tables[name] = [{c: v or "" for c, v in zip(columns, row)} for row in found.fetchall()]
+        found = db.execute(f'SELECT * EXCLUDE line FROM raw_{name} WHERE "{who}" IN (FROM chosen) ORDER BY line').fetchall()
+        with open(Path(folder) / f"{name}.csv", encoding="utf-8-sig", newline="") as f:
+            columns = next(csv.reader(f))
+        tables[name] = [{c: v and " ".join(v.splitlines()) for c, v in zip(columns, row)} for row in found]
     db.close()
     return tables
 
@@ -49,7 +51,7 @@ def write(tables, folder):
 
 def bad_rows(tables):
     """(what is wrong, file, damaged row, text we expect in the response)"""
-    test = next(r for r in tables["observations"] if r["CODE"] == "4548-4")
+    test = next(r for r in tables["observations"] if r["CODE"] == "4548-4" and re.fullmatch(r"[\d.]+", r["VALUE"] or ""))
     drug, born = tables["medications"][0], tables["patients"][0]
     return [
         ("HbA1c of 48 labelled % (really mmol/mol)", "observations", {**test, "VALUE": "48"}, "Impossible value"),
@@ -107,7 +109,8 @@ def run_tests(data):
         ]
         for what, filters in questions:
             if not filters:
-                continue  # a very small folder may have no diagnosis common enough to ask about
+                print(f"SKIPPED: {what}. This folder has no diagnosis common enough to ask about.")
+                continue
             try:
                 answer = query.count_patients(db, **filters)
             except query.BadQuestion as problem:

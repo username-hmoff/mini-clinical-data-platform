@@ -32,7 +32,7 @@ def from_web(pairs):
             if not (value.isdecimal() and len(value) <= 3):
                 raise query.BadQuestion("Ages must be whole numbers")
             filters[key] = int(value)
-        elif key in ("age_at", "sex"):
+        elif key == "sex":
             filters[key] = value
         elif key == "lab_after_drug" and value in ("yes", "no"):
             filters[key] = value == "yes"
